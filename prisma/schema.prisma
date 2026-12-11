@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  role         String        @default("MEMBER")
+  workflows    Workflow[]
+  integrations Integration[]
+  auditLogs    AuditLog[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Workflow {
+  id          String            @id @default(uuid())
+  title       String
+  description String?
+  isPublished Boolean           @default(false)
+  triggerType String            @default("MANUAL") // MANUAL, SCHEDULED, WEBHOOK
+  definition  String            // JSON encoded nodes, edges, viewport
+  userId      String
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versions    WorkflowVersion[]
+  schedules   Schedule[]
+  executions  Execution[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model WorkflowVersion {
+  id            String   @id @default(uuid())
+  workflowId    String
+  workflow      Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  versionNumber Int
+  definition    String   // Snapshot of workflow JSON
+  changelog     String?
+  createdAt     DateTime @default(now())
+
+  @@unique([workflowId, versionNumber])
+}
+
+model Schedule {
+  id             String    @id @default(uuid())
+  workflowId     String
+  workflow       Workflow  @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  cronExpression String
+  timezone       String    @default("UTC")
+  isActive       Boolean   @default(false)
+  nextRunAt      DateTime?
+  lastRunAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Integration {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider    String    // telegram, discord, email, google, http
+  name        String
+  credentials String    // Encrypted JSON or token
+  status      String    @default("CONNECTED") // CONNECTED, ERROR, EXPIRED
+  lastSyncAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Execution {
+  id            String          @id @default(uuid())
+  workflowId    String
+  workflow      Workflow        @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  workflowTitle String
+  status        String          @default("QUEUED") // QUEUED, RUNNING, SUCCEEDED, FAILED, CANCELLED
+  triggeredBy   String          @default("MANUAL") // MANUAL, SCHEDULE, WEBHOOK, API
+  durationMs    Int?
+  inputData     String?         // JSON
+  outputData    String?         // JSON
+  errorMessage  String?
+  steps         ExecutionStep[]
+  startedAt     DateTime        @default(now())
+  completedAt   DateTime?
+}
+
+model ExecutionStep {
+  id           String    @id @default(uuid())
+  executionId  String
+  execution    Execution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  nodeId       String
+  nodeName     String
+  nodeType     String
+  status       String    @default("PENDING") // PENDING, RUNNING, SUCCEEDED, FAILED, SKIPPED
+  durationMs   Int?
+  input        String?   // JSON
+  output       String?   // JSON
+  errorMessage String?
+  startedAt    DateTime?
+  completedAt  DateTime?
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action       String   // e.g. WORKFLOW_CREATED, CREDENTIAL_UPDATED
+  resourceType String   // e.g. Workflow, Integration
+  resourceId   String?
+  metadata     String?  // JSON
+  createdAt    DateTime @default(now())
+}

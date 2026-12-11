@@ -1,0 +1,55 @@
+# Dependencies & package managers
+node_modules/
+.pnp
+.pnp.js
+
+# Environments & secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.p12
+*.jks
+local.properties
+
+# Build outputs & caches
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Mobile / Android / Flutter / Godot
+.gradle/
+.idea/
+.kotlin/
+.cxx/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.godot/
+*.apk
+*.aab
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Added hygiene rules
+*.db
+*.sqlite*
+*.zip
