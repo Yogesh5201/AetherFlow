@@ -59,19 +59,33 @@ function interpolateVariables(template, stepOutputs) {
       }
     }
 
-    // Fallback 2: If path sought video link or text from previous steps
-    if (normalizedPath.includes("videourl") || normalizedPath.includes("link") || normalizedPath.includes("url")) {
+    // Fallback 2: Case-insensitive lookup for video title, URL, or link from previous steps
+    const lowerPath = normalizedPath.toLowerCase();
+    if (lowerPath.includes("videotitle") || lowerPath.endsWith(".title") || lowerPath === "title") {
+      for (const stepKey of Object.keys(stepOutputs).reverse()) {
+        const out = stepOutputs[stepKey]?.output;
+        if (out && typeof out === "object") {
+          if (out.latestVideoTitle) return out.latestVideoTitle;
+          if (out.videoTitle) return out.videoTitle;
+          if (out.title) return out.title;
+          if (Array.isArray(out.items) && out.items[0]?.title) return out.items[0].title;
+        }
+      }
+    }
+
+    if (lowerPath.includes("videourl") || lowerPath.includes("link") || lowerPath.includes("url")) {
       for (const stepKey of Object.keys(stepOutputs).reverse()) {
         const out = stepOutputs[stepKey]?.output;
         if (out && typeof out === "object") {
           if (out.latestVideoUrl) return out.latestVideoUrl;
           if (out.url) return out.url;
+          if (Array.isArray(out.items) && out.items[0]?.url) return out.items[0].url;
         }
       }
     }
 
     // Fallback 3: If path sought text or report, find AI synthesized text
-    if (normalizedPath.includes("text") || normalizedPath.includes("report")) {
+    if (lowerPath.includes("text") || lowerPath.includes("report") || lowerPath.includes("summary")) {
       for (const stepKey of Object.keys(stepOutputs).reverse()) {
         const out = stepOutputs[stepKey]?.output;
         if (out && typeof out === "object" && out.text) {

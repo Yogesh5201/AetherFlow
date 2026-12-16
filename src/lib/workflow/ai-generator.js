@@ -66,10 +66,13 @@ function generateDeterministicWorkflow(prompt) {
   let prevNodeId = "node-1";
   let xOffset = 380;
   let nodeCount = 2;
+  let youtubeNodeId = null;
+  let aiNodeId = null;
 
   // 2. YouTube Action (e.g. "retrieve my latest YouTube video")
   if (p.includes("youtube") || p.includes("video")) {
     const ytId = `node-${nodeCount++}`;
+    youtubeNodeId = ytId;
     const isSingleVideo = p.includes("video id") || p.includes("details of video");
 
     nodes.push({
@@ -169,6 +172,7 @@ function generateDeterministicWorkflow(prompt) {
   // 6. AI Synthesis / Report Generation
   if (p.includes("report") || p.includes("generate") || p.includes("summar") || p.includes("digest") || p.includes("pdf")) {
     const aiId = `node-${nodeCount++}`;
+    aiNodeId = aiId;
     nodes.push({
       id: aiId,
       type: "action",
@@ -191,7 +195,13 @@ function generateDeterministicWorkflow(prompt) {
   // 7. Telegram Notification
   if (p.includes("telegram")) {
     const tgId = `node-${nodeCount++}`;
-    const isYoutubeWorkflow = p.includes("youtube") || p.includes("video");
+    const ytSource = youtubeNodeId || prevNodeId;
+    const summarySource = aiNodeId || prevNodeId;
+    const tgMessage = youtubeNodeId
+      ? aiNodeId
+        ? `🎥 Latest Video Uploaded:\n\n{{${ytSource}.output.latestVideoTitle}}\n{{${ytSource}.output.latestVideoUrl}}\n\nSummary:\n{{${summarySource}.output.text}}`
+        : `🎥 Latest Video Uploaded:\n\n{{${ytSource}.output.latestVideoTitle}}\n{{${ytSource}.output.latestVideoUrl}}`
+      : `✅ Automation finished: ${prompt.slice(0, 50)}.\n\nReport:\n{{${summarySource}.output.text}}`;
 
     nodes.push({
       id: tgId,
@@ -202,9 +212,7 @@ function generateDeterministicWorkflow(prompt) {
         type: "TELEGRAM_MESSAGE",
         config: {
           chatId: "-100123456789",
-          message: isYoutubeWorkflow
-            ? `🎥 Latest Video Uploaded:\n\n{{${prevNodeId}.output.latestVideoTitle}}\n{{${prevNodeId}.output.latestVideoUrl}}`
-            : `✅ Automation finished: ${prompt.slice(0, 50)}.\n\nReport:\n{{${prevNodeId}.output.text}}`,
+          message: tgMessage,
         },
         description: "Sends message to authorized Telegram chat using official Bot API.",
       },
