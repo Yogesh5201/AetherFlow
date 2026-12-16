@@ -17,18 +17,18 @@ export function TriggerNode({ data, selected }) {
   return (
     <div
       className={cn(
-        "min-w-[210px] rounded-xl border bg-card p-3 shadow-xs transition-all select-none relative group",
+        "min-w-[210px] rounded-xl border bg-card p-3 transition-colors select-none relative group",
         selected
-          ? "border-emerald-500 ring-2 ring-emerald-500/20 shadow-md"
-          : "border-border hover:border-emerald-500/50"
+          ? "border-[#38B98A] ring-1 ring-[#38B98A]/35"
+          : "border-border hover:border-[#38B98A]/50"
       )}
     >
       <div className="flex items-center gap-2.5">
-        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#38B98A]/10 text-[#38B98A] shrink-0">
           <Icon className="h-4 w-4" />
         </div>
         <div className="flex flex-col overflow-hidden">
-          <span className="text-[9px] font-mono font-bold tracking-wider text-emerald-600 dark:text-emerald-400 uppercase">
+          <span className="text-[9px] font-mono font-semibold tracking-wider text-[#38B98A] uppercase">
             TRIGGER
           </span>
           <span className="text-xs font-semibold text-foreground truncate max-w-[145px]">

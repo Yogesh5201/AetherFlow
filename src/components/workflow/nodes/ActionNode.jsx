@@ -20,9 +20,9 @@ export function ActionNode({ data, selected }) {
   return (
     <div
       className={cn(
-        "min-w-[210px] rounded-xl border bg-card p-3 shadow-xs transition-all select-none relative group",
+        "min-w-[210px] rounded-xl border bg-card p-3 transition-colors select-none relative group",
         selected
-          ? "border-primary ring-2 ring-primary/20 shadow-md"
+          ? "border-primary ring-1 ring-primary/35"
           : "border-border hover:border-primary/50"
       )}
     >

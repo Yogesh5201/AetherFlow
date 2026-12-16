@@ -207,105 +207,101 @@ export default function MarketingLandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-20 pb-16 md:pt-28 md:pb-24">
-        {/* Subtle decorative background gradient */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[360px] bg-primary/10 blur-[140px] pointer-events-none rounded-full" />
-
-        <div className="mx-auto max-w-7xl px-6 text-center relative z-10">
+      <section className="relative pt-16 pb-16 md:pt-24 md:pb-20">
+        <div className="mx-auto max-w-6xl px-6 text-center">
           {/* Release Kicker Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary mb-6 shadow-xs backdrop-blur-sm">
-            <span className="flex h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="font-mono text-[11px] uppercase tracking-wider">AETHERFLOW ENGINE v1.4</span>
-            <span className="text-muted-foreground/60">•</span>
-            <span className="text-[11px] text-muted-foreground font-normal">Kahn&apos;s DAG Resolution</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-mono text-muted-foreground mb-6">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#38B98A]" />
+            <span className="text-foreground font-medium">AetherFlow Engine v1.4</span>
+            <span className="text-[#696F7C]">·</span>
+            <span>Topological DAG Orchestrator</span>
           </div>
 
-          {/* Editorial Display Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-[-0.035em] text-foreground max-w-4xl mx-auto leading-[1.08] font-sans">
-            Your work, on autopilot.
+          {/* Confident Engineering Display Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-foreground max-w-3xl mx-auto leading-[1.08] font-sans">
+            Deterministic workflow orchestration from natural language.
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Convert natural-language instructions into strictly validated acyclic graphs. Connect your APIs, synthesize digests with Google Gemini, and stay in total control.
+          <p className="mt-5 text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Compile plain-English automation specs into cycle-verified Directed Acyclic Graphs, inspect step payloads on an interactive canvas, and dispatch across encrypted connectors with in-flight cancellation.
           </p>
 
           {/* Action CTAs */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href="/app/workflows/new">
-              <Button size="lg" className="h-11 px-7 font-semibold gap-2 shadow-lg hover:shadow-primary/20 transition-all text-xs">
-                <Sparkles className="h-4 w-4" />
-                <span>Build your first workflow</span>
+              <Button size="lg" className="h-10 px-6 font-semibold gap-2 text-xs">
+                <span>Open Workflow Studio</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
-            <Link href="/app">
-              <Button size="lg" variant="outline" className="h-11 px-6 font-semibold gap-2 text-xs">
-                <span>Explore Live Workspace</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+            <Link href="/docs">
+              <Button size="lg" variant="outline" className="h-10 px-5 font-medium gap-2 text-xs">
+                <span>Read Engine Docs</span>
               </Button>
             </Link>
           </div>
 
-          {/* Linear-grade Telemetry Specs Strip */}
-          <div className="mt-14 max-w-4xl mx-auto border border-border/80 rounded-2xl bg-card/80 backdrop-blur-sm shadow-xs overflow-hidden">
+          {/* Telemetry Specs Strip */}
+          <div className="mt-12 max-w-4xl mx-auto border border-border rounded-xl bg-card overflow-hidden">
             <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border text-left">
               <div className="p-4 space-y-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Workflow className="h-3 w-3 text-primary" />
+                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
+                  <Workflow className="h-3.5 w-3.5 text-primary" />
                   <span>Execution Core</span>
                 </div>
-                <div className="text-sm font-bold font-mono text-foreground">Topological DAG</div>
-                <div className="text-[10px] text-muted-foreground">Kahn&apos;s cycle-proof engine</div>
+                <div className="text-sm font-semibold font-mono text-foreground">Topological DAG</div>
+                <div className="text-[11px] text-muted-foreground">Kahn&apos;s O(V + E) sort</div>
               </div>
 
               <div className="p-4 space-y-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Sparkles className="h-3 w-3 text-purple-500" />
-                  <span>AI Synthesis</span>
+                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-[#6D9EFF]" />
+                  <span>AST Synthesis</span>
                 </div>
-                <div className="text-sm font-bold font-mono text-foreground">Gemini 2.5 Flash</div>
-                <div className="text-[10px] text-muted-foreground">Direct REST synthesis</div>
+                <div className="text-sm font-semibold font-mono text-foreground">Gemini 2.5 Flash</div>
+                <div className="text-[11px] text-muted-foreground">Schema-validated JSON</div>
               </div>
 
               <div className="p-4 space-y-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Lock className="h-3 w-3 text-emerald-500" />
-                  <span>Zero-Trust Vault</span>
+                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5 text-[#38B98A]" />
+                  <span>Credential Vault</span>
                 </div>
-                <div className="text-sm font-bold font-mono text-foreground">AES-256-GCM</div>
-                <div className="text-[10px] text-muted-foreground">SSRF egress firewall</div>
+                <div className="text-sm font-semibold font-mono text-foreground">AES-256-GCM</div>
+                <div className="text-[11px] text-muted-foreground">SSRF egress firewall</div>
               </div>
 
               <div className="p-4 space-y-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Activity className="h-3 w-3 text-indigo-500" />
-                  <span>Observability</span>
+                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
+                  <Activity className="h-3.5 w-3.5 text-primary" />
+                  <span>Run Controls</span>
                 </div>
-                <div className="text-sm font-bold font-mono text-foreground">&lt; 1ms Dispatch</div>
-                <div className="text-[10px] text-muted-foreground">Granular step telemetry</div>
+                <div className="text-sm font-semibold font-mono text-foreground">AbortController</div>
+                <div className="text-[11px] text-muted-foreground">In-flight cancellation</div>
               </div>
             </div>
           </div>
 
           {/* Signature Interactive Centerpiece */}
-          <div id="architecture" className="mt-16 mx-auto max-w-4xl text-left">
+          <div id="architecture" className="mt-12 mx-auto max-w-4xl text-left">
             <InteractiveWorkflowCenterpiece />
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: ARCHITECTURAL BLUEPRINT (Split Canvas Layout - No generic cards) */}
-      <section id="engine" className="py-24 border-t border-border bg-muted/20">
-        <div className="mx-auto max-w-7xl px-6 space-y-16">
+      {/* SECTION 2: ARCHITECTURAL BLUEPRINT */}
+      <section id="engine" className="py-20 border-t border-border bg-secondary/60">
+        <div className="mx-auto max-w-6xl px-6 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-[11px] font-mono font-semibold uppercase text-primary tracking-widest">
-                ARCHITECTURAL BLUEPRINT
+              <span className="text-[11px] font-mono font-medium text-primary">
+                Architectural Blueprint
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-                Engineered with mathematical certainty.
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                Engineered for deterministic execution.
               </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Most AI wrappers hallucinate completion status. AetherFlow treats your instructions as typed Directed Acyclic Graphs with deterministic state transitions.
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Every instruction compiles into a typed Directed Acyclic Graph with cycle validation, token interpolation, and explicit step telemetry.
               </p>
             </div>
             <Link href="/docs" className="shrink-0">
@@ -581,7 +577,7 @@ export default function MarketingLandingPage() {
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+            <div className="flex flex-wrap items-center gap-1.5">
               {["All", "Reporting", "Productivity", "Sales & Ops", "DevOps"].map((cat) => (
                 <button
                   key={cat}
@@ -739,28 +735,28 @@ export default function MarketingLandingPage() {
       </section>
 
       {/* SECTION 8: FINAL CTA BANNER */}
-      <section className="py-20 border-t border-border bg-gradient-to-b from-primary/5 via-card to-card">
-        <div className="mx-auto max-w-4xl px-6 text-center space-y-6">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md">
-            <Logomark size={26} className="h-6 w-6" />
+      <section className="py-20 border-t border-border bg-secondary">
+        <div className="mx-auto max-w-4xl px-6 text-center space-y-5">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-card border border-border">
+            <Logomark size={24} className="h-6 w-6" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Experience AetherFlow in your browser right now.
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            Run deterministic automation in Control Studio.
           </h2>
-          <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-            No mock buttons. Real topological graph compilation, real Gemini 2.5 Flash synthesis, and real Resend email delivery.
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
+            Topological graph validation, Gemini 2.5 Flash synthesis, AES-256-GCM credential storage, and real-time step telemetry.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link href="/app">
-              <Button size="lg" className="h-11 px-8 text-xs font-semibold gap-2 shadow-md">
+              <Button size="lg" className="h-10 px-6 text-xs font-semibold gap-2">
                 <span>Launch Control Studio</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
             <Link href="/docs">
-              <Button size="lg" variant="outline" className="h-11 px-6 text-xs font-semibold">
+              <Button size="lg" variant="outline" className="h-10 px-5 text-xs font-medium">
                 View Documentation
               </Button>
             </Link>

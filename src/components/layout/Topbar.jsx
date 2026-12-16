@@ -75,7 +75,7 @@ export function Topbar({ onOpenCommandPalette }) {
   const isUuid = (segment) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(segment);
 
   return (
-    <header className="flex h-14 items-center justify-between gap-3 border-b border-border/80 bg-card/50 px-4 sm:px-6 backdrop-blur-md sticky top-0 z-20">
+    <header className="flex h-14 items-center justify-between gap-3 border-b border-border bg-background/95 px-4 sm:px-6 backdrop-blur-sm sticky top-0 z-20">
       {/* Breadcrumbs */}
       <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none min-w-0 overflow-hidden">
         <span
@@ -89,12 +89,12 @@ export function Topbar({ onOpenCommandPalette }) {
           const displayLabel = uuidSegment ? `${part.slice(0, 8)}…` : part;
           return (
             <div key={index} className="flex items-center gap-1.5 min-w-0">
-              <Slash className="h-3 w-3 text-muted-foreground/40 shrink-0" />
+              <Slash className="h-3 w-3 text-[#696F7C] shrink-0" />
               <span
                 title={part}
                 className={
                   index === pathParts.length - 1
-                    ? `font-semibold text-foreground whitespace-nowrap ${uuidSegment ? "font-mono text-[11px]" : "capitalize"}`
+                    ? `font-medium text-foreground whitespace-nowrap ${uuidSegment ? "font-mono text-[11px]" : "capitalize"}`
                     : `hover:text-foreground transition-colors cursor-pointer whitespace-nowrap ${uuidSegment ? "font-mono text-[11px]" : "capitalize"}`
                 }
                 onClick={() => {
@@ -112,19 +112,19 @@ export function Topbar({ onOpenCommandPalette }) {
       {/* Actions */}
       <div className="flex items-center gap-2 shrink-0">
         {/* Workspace Pill */}
-        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-mono font-medium whitespace-nowrap shrink-0">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-secondary text-muted-foreground text-[11px] font-mono whitespace-nowrap shrink-0">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#38B98A]" />
           <span>Engineering Workspace</span>
         </div>
 
         {/* Command Palette Trigger */}
         <button
           onClick={onOpenCommandPalette}
-          className="flex items-center gap-2 rounded-lg border border-border bg-background/80 px-2.5 py-1.5 text-xs text-muted-foreground shadow-xs hover:border-primary/50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="flex items-center gap-2 rounded-lg border border-border bg-secondary px-2.5 py-1.5 text-xs text-muted-foreground hover:border-[#3A3E4A] hover:text-foreground transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Search className="h-3.5 w-3.5 shrink-0" />
           <span className="hidden sm:inline">Commands & search...</span>
-          <kbd className="pointer-events-none rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[9px] font-mono">
+          <kbd className="pointer-events-none rounded border border-border bg-card px-1.5 py-0.5 text-[9px] font-mono text-[#696F7C]">
             ⌘K
           </kbd>
         </button>

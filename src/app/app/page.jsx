@@ -146,17 +146,17 @@ export default function DashboardOverviewPage() {
       {/* Operational Header Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-1">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
               Command Studio
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-medium border border-emerald-500/20 whitespace-nowrap shrink-0">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#38B98A]/10 text-[#38B98A] text-[11px] font-mono font-medium border border-[#38B98A]/25 whitespace-nowrap shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#38B98A] shrink-0" />
               Engine Online
             </span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Topological DAG scheduler, step telemetry, and live execution runs.
+            Topological DAG scheduler, step telemetry, and pipeline execution runs.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -180,126 +180,123 @@ export default function DashboardOverviewPage() {
         </div>
       </div>
 
-      {/* Automation Quick Start Banner */}
+      {/* Compact Automation Quick Start */}
       {showOnboarding && (
-        <div className="relative rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/5 via-card to-card p-5 shadow-xs">
-          <button
-            onClick={() => setShowOnboarding(false)}
-            className="absolute top-3 right-3 text-muted-foreground hover:text-foreground text-xs p-1"
-            title="Dismiss guide"
-          >
-            ✕
-          </button>
-          <div className="flex items-start gap-3">
-            <div className="h-8 w-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
-              <Sparkles className="h-4 w-4" />
+        <div className="relative rounded-xl border border-border bg-card p-3.5 sm:p-4">
+          <div className="flex items-center justify-between gap-3 mb-2.5">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
+              <h2 className="text-xs font-semibold text-foreground">
+                Automation Quick Start
+              </h2>
+              <span className="hidden md:inline text-[11px] text-muted-foreground">
+                — Configure connectors, synthesize a DAG, and run with explicit confirmation.
+              </span>
             </div>
-            <div className="space-y-3 w-full pr-6">
-              <div>
-                <h2 className="text-sm font-semibold text-foreground">
-                  Automation Quick Start
-                </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Three simple steps to orchestrate resilient, verified DAG automation pipelines:
-                </p>
+            <button
+              onClick={() => setShowOnboarding(false)}
+              className="text-muted-foreground hover:text-foreground text-xs px-1.5 py-0.5 rounded hover:bg-accent transition-colors"
+              title="Dismiss guide"
+              aria-label="Dismiss guide"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div className="flex items-center gap-2.5 rounded-lg border border-border bg-secondary/70 px-3 py-2 text-xs min-w-0">
+              <div className="h-5 w-5 rounded-full bg-[#38B98A]/15 text-[#38B98A] flex items-center justify-center text-[10px] font-bold shrink-0">
+                <Check className="h-3 w-3" />
               </div>
+              <div className="min-w-0">
+                <span className="font-medium text-foreground block truncate">1. Verified Integrations</span>
+                <p className="text-[11px] text-muted-foreground truncate">AES-256-GCM encrypted credentials</p>
+              </div>
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-3 text-xs min-w-0">
-                  <div className="h-5 w-5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
-                    <Check className="h-3 w-3" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="font-semibold text-foreground block">1. Verified Integrations</span>
-                    <p className="text-[10px] text-muted-foreground leading-relaxed mt-0.5">Tokens & webhooks secured with AES-256 encryption</p>
-                  </div>
-                </div>
+            <div className="flex items-center gap-2.5 rounded-lg border border-border bg-secondary/70 px-3 py-2 text-xs min-w-0">
+              <div className="h-5 w-5 rounded-full bg-primary/15 text-primary flex items-center justify-center text-[10px] font-mono font-semibold shrink-0">
+                2
+              </div>
+              <div className="min-w-0">
+                <span className="font-medium text-foreground block truncate">2. Compile Workflow</span>
+                <p className="text-[11px] text-muted-foreground truncate">Prompt AST or visual DAG canvas</p>
+              </div>
+            </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-3 text-xs min-w-0">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
-                    2
-                  </div>
-                  <div className="min-w-0">
-                    <span className="font-semibold text-foreground block">2. Compile Workflow</span>
-                    <p className="text-[10px] text-muted-foreground leading-relaxed mt-0.5">Synthesize from prompts or construct visual DAGs</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-3 text-xs min-w-0">
-                  <div className="h-5 w-5 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
-                    3
-                  </div>
-                  <div className="min-w-0">
-                    <span className="font-semibold text-foreground block">3. Explicit Execution</span>
-                    <p className="text-[10px] text-muted-foreground leading-relaxed mt-0.5">Test Run or Run Workflow with in-flight cancel controls</p>
-                  </div>
-                </div>
+            <div className="flex items-center gap-2.5 rounded-lg border border-border bg-secondary/70 px-3 py-2 text-xs min-w-0">
+              <div className="h-5 w-5 rounded-full bg-accent text-muted-foreground flex items-center justify-center text-[10px] font-mono font-semibold shrink-0">
+                3
+              </div>
+              <div className="min-w-0">
+                <span className="font-medium text-foreground block truncate">3. Explicit Execution</span>
+                <p className="text-[11px] text-muted-foreground truncate">Test Run or live run with cancel</p>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* High-Precision Telemetry Strip (Linear Style) */}
-      <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
+      {/* High-Precision Telemetry Strip */}
+      <div className="rounded-xl border border-border bg-card overflow-hidden">
         <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
           <div className="p-4 space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] uppercase tracking-wider font-mono">Total Runs</span>
-              <Clock className="h-3.5 w-3.5 text-muted-foreground" />
+              <span className="font-medium text-[11px] font-mono">Total Runs</span>
+              <Clock className="h-3.5 w-3.5 text-[#696F7C]" />
             </div>
-            <div className="text-2xl font-bold font-mono text-foreground tabular-nums">
+            <div className="text-2xl font-semibold font-mono text-foreground tabular-nums">
               {loading ? "—" : data.analytics?.totalExecutions || 0}
             </div>
-            <p className="text-[10px] text-muted-foreground">All registered DAG pipelines</p>
+            <p className="text-[11px] text-muted-foreground">Registered DAG runs</p>
           </div>
 
           <div className="p-4 space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] uppercase tracking-wider font-mono">Success Rate</span>
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              <span className="font-medium text-[11px] font-mono">Success Rate</span>
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#38B98A]" />
             </div>
-            <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
+            <div className="text-2xl font-semibold font-mono text-[#38B98A] tabular-nums">
               {loading ? "—" : data.analytics ? `${data.analytics.successRate}%` : "100%"}
             </div>
-            <p className="text-[10px] text-muted-foreground">
-              {loading ? "Loading telemetry..." : `${data.analytics?.successfulExecutions || 0} completed successfully`}
+            <p className="text-[11px] text-muted-foreground">
+              {loading ? "Loading telemetry..." : `${data.analytics?.successfulExecutions || 0} completed`}
             </p>
           </div>
 
           <div className="p-4 space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] uppercase tracking-wider font-mono">Avg Latency</span>
-              <TrendingUp className="h-3.5 w-3.5 text-primary" />
+              <span className="font-medium text-[11px] font-mono">Avg Latency</span>
+              <TrendingUp className="h-3.5 w-3.5 text-[#6D9EFF]" />
             </div>
-            <div className="text-2xl font-bold font-mono text-foreground tabular-nums">
+            <div className="text-2xl font-semibold font-mono text-foreground tabular-nums">
               {loading ? "—" : formatDuration(data.analytics?.avgDurationMs || 0)}
             </div>
-            <p className="text-[10px] text-muted-foreground">Topological execution speed</p>
+            <p className="text-[11px] text-muted-foreground">Topological execution speed</p>
           </div>
 
           <div className="p-4 space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] uppercase tracking-wider font-mono">Cron Daemons</span>
+              <span className="font-medium text-[11px] font-mono">Cron Daemons</span>
               <Calendar className="h-3.5 w-3.5 text-primary" />
             </div>
-            <div className="text-2xl font-bold font-mono text-foreground tabular-nums">
+            <div className="text-2xl font-semibold font-mono text-foreground tabular-nums">
               {loading ? "—" : activeSchedules.length}
             </div>
-            <p className="text-[10px] text-muted-foreground">Timezone-aware recurring tasks</p>
+            <p className="text-[11px] text-muted-foreground">Active recurring schedules</p>
           </div>
         </div>
       </div>
 
-      {/* Intelligent Synthesizer Prompt Bar */}
-      <div className="rounded-2xl border border-primary/20 bg-card p-5 shadow-xs relative overflow-hidden">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-2 text-primary font-semibold text-xs font-mono uppercase tracking-wider">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Natural-Language AST Synthesizer</span>
+      {/* Natural Language Synthesizer Prompt Bar */}
+      <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
+        <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center gap-2 text-foreground font-medium text-xs">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <span>Natural Language Workflow Synthesizer</span>
           </div>
-          <span className="hidden sm:inline text-[10px] font-mono text-muted-foreground">
-            Press Enter to compile
+          <span className="hidden sm:inline text-[11px] font-mono text-[#696F7C]">
+            Press Enter to compile AST
           </span>
         </div>
 
@@ -310,13 +307,13 @@ export default function DashboardOverviewPage() {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="e.g. Every Friday at 5 PM, read data from my spreadsheet, generate a report, and email it to me"
-              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-xs shadow-xs outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground"
+              className="w-full rounded-lg border border-border bg-secondary/70 px-3.5 py-2 text-xs text-foreground outline-none transition-colors hover:border-[#3A3E4A] focus:border-primary focus:ring-1 focus:ring-primary/40 placeholder:text-[#696F7C]"
             />
           </div>
           <Button
             type="submit"
             disabled={generating || !prompt.trim()}
-            className="rounded-xl px-5 py-2.5 font-semibold text-xs gap-1.5 shrink-0 h-auto shadow-sm"
+            className="rounded-lg px-4 py-2 font-semibold text-xs gap-1.5 shrink-0 h-9"
           >
             {generating ? (
               <>

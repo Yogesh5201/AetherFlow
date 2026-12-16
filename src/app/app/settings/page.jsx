@@ -15,8 +15,8 @@ export default function SettingsPage() {
   const [workspaceName, setWorkspaceName] = useState("Acme Production");
   const [notificationEmail, setNotificationEmail] = useState("yk3547074@gmail.com");
   const [defaultTimeout, setDefaultTimeout] = useState("60");
-  const [userName, setUserName] = useState("Operator");
-  const [userEmail, setUserEmail] = useState("user@aetherflow.dev");
+  const [userName, setUserName] = useState("");
+  const [userEmail, setUserEmail] = useState("");
 
   useEffect(() => {
     async function loadUser() {
@@ -25,8 +25,8 @@ export default function SettingsPage() {
         if (res.ok) {
           const data = await res.json();
           if (data.user) {
-            setUserName(data.user.name || "Operator");
-            setUserEmail(data.user.email || "user@aetherflow.dev");
+            setUserName(data.user.name || "");
+            setUserEmail(data.user.email || "");
           }
         }
       } catch (_) {}

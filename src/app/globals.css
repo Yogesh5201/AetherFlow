@@ -4,68 +4,94 @@
 
 @layer base {
   :root {
-    /* Refined Light Theme (Linear / Stripe / Raycast inspired) */
-    --background: 220 20% 98%; /* Warm off-white #F8F9FC */
-    --foreground: 224 25% 10%; /* Deep ink #111827 */
+    --background: 220 20% 98%;
+    --foreground: 224 25% 10%;
 
-    --card: 0 0% 100%; /* Pure white #FFFFFF */
+    --card: 0 0% 100%;
     --card-foreground: 224 25% 10%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 224 25% 10%;
 
-    /* Distinctive Electric Indigo */
-    --primary: 243 100% 64%; /* #635BFF */
+    --primary: 237 82% 58%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 14% 94%;
     --secondary-foreground: 224 20% 16%;
 
     --muted: 220 14% 95%;
-    --muted-foreground: 220 9% 46%; /* #64748B */
+    --muted-foreground: 220 9% 44%;
 
     --accent: 220 14% 93%;
     --accent-foreground: 224 25% 10%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 354 68% 54%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 90%; /* Subtle hairline neutral */
-    --input: 220 13% 90%;
-    --ring: 243 100% 64%;
+    --border: 220 13% 89%;
+    --input: 220 13% 89%;
+    --ring: 237 82% 58%;
 
-    --radius: 0.625rem;
+    --radius: 0.5rem;
+
+    --af-bg: #f8f9fc;
+    --af-bg-secondary: #f1f3f8;
+    --af-card: #ffffff;
+    --af-elevated: #f4f6fa;
+    --af-border: #e2e5ed;
+    --af-text: #111827;
+    --af-text-secondary: #4b5563;
+    --af-text-muted: #6b7280;
+    --af-accent: #5258e4;
+    --af-accent-secondary: #3b82f6;
+    --af-success: #10b981;
+    --af-warning: #d97706;
+    --af-error: #dc2626;
   }
 
   .dark {
-    /* Sophisticated Dark Mode (Vercel / Raycast deep slate/zinc) */
-    --background: 240 10% 4%; /* #090A0F */
-    --foreground: 220 20% 98%; /* Crisp text */
+    /* AetherFlow Neutral Engineering Dark Palette */
+    --background: 225 11.1% 7.1%; /* #101114 */
+    --foreground: 220 20% 93.7%; /* #ECEEF2 */
 
-    --card: 240 9% 7%; /* Elevated surface #111218 */
-    --card-foreground: 220 20% 98%;
+    --card: 225 13.8% 11.4%; /* #191B21 */
+    --card-foreground: 220 20% 93.7%; /* #ECEEF2 */
 
-    --popover: 240 9% 8%;
-    --popover-foreground: 220 20% 98%;
+    --popover: 227 13% 13.5%; /* #1E2027 */
+    --popover-foreground: 220 20% 93.7%; /* #ECEEF2 */
 
-    --primary: 243 100% 68%; /* Radiant electric indigo in dark */
-    --primary-foreground: 0 0% 100%;
+    --primary: 236.9 100% 77.3%; /* #8B91FF */
+    --primary-foreground: 225 11.1% 7.1%; /* #101114 */
 
-    --secondary: 240 6% 14%;
-    --secondary-foreground: 220 20% 98%;
+    --secondary: 223 14.3% 9.6%; /* #15171C */
+    --secondary-foreground: 220 20% 93.7%; /* #ECEEF2 */
 
-    --muted: 240 6% 14%;
-    --muted-foreground: 220 9% 60%;
+    --muted: 223 14.3% 9.6%; /* #15171C */
+    --muted-foreground: 222 8.9% 62.2%; /* #969BA7 */
 
-    --accent: 240 6% 16%;
-    --accent-foreground: 220 20% 98%;
+    --accent: 227 13% 13.5%; /* #1E2027 */
+    --accent-foreground: 220 20% 93.7%; /* #ECEEF2 */
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 354.4 67.8% 65.9%; /* #E36D78 */
+    --destructive-foreground: 225 11.1% 7.1%; /* #101114 */
 
-    --border: 240 6% 16%; /* Crisp dark border */
-    --input: 240 6% 16%;
-    --ring: 243 100% 68%;
+    --border: 224 11.8% 18.2%; /* #292C34 */
+    --input: 224 11.8% 18.2%; /* #292C34 */
+    --ring: 236.9 100% 77.3%; /* #8B91FF */
+
+    --af-bg: #101114;
+    --af-bg-secondary: #15171c;
+    --af-card: #191b21;
+    --af-elevated: #1e2027;
+    --af-border: #292c34;
+    --af-text: #eceef2;
+    --af-text-secondary: #969ba7;
+    --af-text-muted: #696f7c;
+    --af-accent: #8b91ff;
+    --af-accent-secondary: #6d9eff;
+    --af-success: #38b98a;
+    --af-warning: #e6ad62;
+    --af-error: #e36d78;
   }
 }
 
@@ -73,55 +99,52 @@
   * {
     @apply border-border;
   }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
   }
 }
 
-/* Glassmorphism & Surface Styles */
+/* Header & Surface Styles (Restrained, minimal translucency) */
 .glass-header {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(248, 249, 252, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .dark .glass-header {
-  background: rgba(9, 10, 15, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(16, 17, 20, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
 }
 
-.dark .glass-panel {
-  background: rgba(17, 18, 24, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(38, 40, 52, 0.8);
-}
-
-/* Subtle Grid Backgrounds */
+/* Subtle Engineering Grid Backgrounds */
 .bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
 }
 
 .dark .bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(236, 238, 242, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 238, 242, 0.03) 1px, transparent 1px);
 }
 
 .bg-dots-pattern {
-  background-image: radial-gradient(rgba(99, 91, 255, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(139, 145, 255, 0.14) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

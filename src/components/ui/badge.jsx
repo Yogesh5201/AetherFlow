@@ -8,19 +8,19 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary text-primary-foreground shadow-xs",
+          "border-transparent bg-primary text-primary-foreground",
         secondary:
           "border-border bg-secondary text-secondary-foreground",
         destructive:
-          "border-destructive/20 bg-destructive/10 text-destructive dark:text-red-400",
+          "border-[#E36D78]/25 bg-[#E36D78]/10 text-[#c93f4d] dark:text-[#E36D78]",
         success:
-          "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+          "border-[#38B98A]/25 bg-[#38B98A]/10 text-[#1b8a62] dark:text-[#38B98A]",
         warning:
-          "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+          "border-[#E6AD62]/30 bg-[#E6AD62]/10 text-[#b4731e] dark:text-[#E6AD62]",
         outline:
-          "border-border bg-background/50 text-foreground",
+          "border-border bg-secondary/70 text-muted-foreground",
         indigo:
-          "border-primary/20 bg-primary/10 text-primary",
+          "border-primary/25 bg-primary/10 text-primary",
       },
     },
     defaultVariants: {
@@ -36,11 +36,11 @@ function Badge({ className, variant, dot = false, ...props }) {
         <span
           className={cn(
             "h-1.5 w-1.5 rounded-full shrink-0",
-            variant === "success" && "bg-emerald-500",
-            variant === "destructive" && "bg-destructive",
-            variant === "warning" && "bg-amber-500",
-            variant === "indigo" && "bg-primary animate-pulse",
-            (!variant || variant === "default") && "bg-white",
+            variant === "success" && "bg-[#38B98A]",
+            variant === "destructive" && "bg-[#E36D78]",
+            variant === "warning" && "bg-[#E6AD62]",
+            variant === "indigo" && "bg-primary",
+            (!variant || variant === "default") && "bg-primary-foreground",
             variant === "secondary" && "bg-muted-foreground",
             variant === "outline" && "bg-primary"
           )}

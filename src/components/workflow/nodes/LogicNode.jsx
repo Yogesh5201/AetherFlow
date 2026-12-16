@@ -18,24 +18,24 @@ export function LogicNode({ data, selected }) {
   return (
     <div
       className={cn(
-        "min-w-[210px] rounded-xl border bg-card p-3 shadow-xs transition-all select-none relative group",
+        "min-w-[210px] rounded-xl border bg-card p-3 transition-colors select-none relative group",
         selected
-          ? "border-amber-500 ring-2 ring-amber-500/20 shadow-md"
-          : "border-border hover:border-amber-500/50"
+          ? "border-[#E6AD62] ring-1 ring-[#E6AD62]/35"
+          : "border-border hover:border-[#E6AD62]/50"
       )}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!bg-amber-500 !w-2.5 !h-2.5 !border-2 !border-background shadow-xs"
+        className="!bg-[#E6AD62] !w-2.5 !h-2.5 !border-2 !border-background shadow-xs"
       />
 
       <div className="flex items-center gap-2.5">
-        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6AD62]/10 text-[#E6AD62] shrink-0">
           <Icon className="h-4 w-4" />
         </div>
         <div className="flex flex-col overflow-hidden">
-          <span className="text-[9px] font-mono font-bold tracking-wider text-amber-600 dark:text-amber-400 uppercase">
+          <span className="text-[9px] font-mono font-semibold tracking-wider text-[#E6AD62] uppercase">
             LOGIC
           </span>
           <span className="text-xs font-semibold text-foreground truncate max-w-[145px]">

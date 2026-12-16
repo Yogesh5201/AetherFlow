@@ -89,16 +89,16 @@ export function InteractiveWorkflowCenterpiece() {
   const isCompleted = currentStep >= STEPS.length;
 
   return (
-    <div className="w-full rounded-2xl border border-border bg-card/90 shadow-xl overflow-hidden backdrop-blur-md">
+    <div className="w-full rounded-xl border border-border bg-card overflow-hidden">
       {/* Simulation Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 border-b border-border bg-muted/30 gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between px-5 py-3.5 border-b border-border bg-secondary gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs font-semibold tracking-tight text-foreground uppercase font-mono">
-            Signature Engine Simulator
+          <span className="flex h-2 w-2 rounded-full bg-[#38B98A]" />
+          <span className="text-xs font-semibold tracking-tight text-foreground font-mono">
+            DAG Execution Simulator
           </span>
-          <Badge variant="outline" className="text-[10px] font-mono text-muted-foreground">
-            Interactive Preview
+          <Badge variant="outline" className="text-[10px] font-mono">
+            Kahn&apos;s Topological Order
           </Badge>
         </div>
 
@@ -131,36 +131,36 @@ export function InteractiveWorkflowCenterpiece() {
       </div>
 
       {/* Natural Language Instruction Bar */}
-      <div className="p-6 border-b border-border bg-gradient-to-r from-primary/5 via-indigo-500/5 to-transparent">
+      <div className="px-5 py-4 border-b border-border bg-background/50">
         <div className="flex items-start gap-3">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 mt-0.5">
-            <Sparkles className="h-4 w-4" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent border border-border text-primary shrink-0 mt-0.5">
+            <Sparkles className="h-3.5 w-3.5" />
           </div>
           <div>
-            <div className="text-[11px] font-semibold text-primary uppercase tracking-wider font-mono">
-              Natural Language Prompt
+            <div className="text-[11px] font-medium text-muted-foreground font-mono">
+              Natural language specification
             </div>
-            <p className="text-sm font-medium text-foreground mt-0.5">
-              &ldquo;Every morning at 8:00 AM, ingest latest Stripe revenue metrics, generate a clean executive digest with AI, and post to leadership on Telegram.&rdquo;
+            <p className="text-xs sm:text-sm font-medium text-foreground mt-0.5">
+              &ldquo;Every morning at 8:00 AM, ingest latest Stripe revenue metrics, generate an executive digest with AI, and post to leadership on Telegram.&rdquo;
             </p>
           </div>
         </div>
       </div>
 
       {/* Visual Connected DAG Canvas */}
-      <div className="p-6 md:p-8 bg-grid-pattern relative overflow-x-auto">
-        <div className="min-w-[700px] flex items-center justify-between relative py-6">
+      <div className="p-5 md:p-7 bg-grid-pattern relative overflow-x-auto">
+        <div className="min-w-[700px] flex items-center justify-between relative py-5">
           {/* Subtle connection track behind nodes */}
-          <div className="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-[2px] bg-border z-0" />
+          <div className="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-[1.5px] bg-border z-0" />
 
           {/* Animated active pulse wire */}
           <motion.div
-            className="absolute left-8 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-emerald-500 via-primary to-indigo-600 z-0"
+            className="absolute left-8 top-1/2 -translate-y-1/2 h-[1.5px] bg-primary z-0"
             initial={{ width: "0%" }}
             animate={{
               width: `${(Math.min(currentStep, STEPS.length - 1) / (STEPS.length - 1)) * 90}%`,
             }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
           />
 
           {/* Connected Steps */}
@@ -168,7 +168,6 @@ export function InteractiveWorkflowCenterpiece() {
             const Icon = step.icon;
             const isPassed = currentStep > idx;
             const isCurrent = currentStep === idx;
-            const isPending = currentStep < idx;
 
             return (
               <div
@@ -181,30 +180,29 @@ export function InteractiveWorkflowCenterpiece() {
                 {/* Node Card */}
                 <motion.div
                   animate={{
-                    scale: isCurrent ? 1.05 : 1,
-                    y: isCurrent ? -4 : 0,
+                    y: isCurrent ? -2 : 0,
                   }}
-                  transition={{ duration: 0.2 }}
-                  className={`w-40 rounded-xl border p-3.5 transition-all text-left bg-card shadow-sm ${
+                  transition={{ duration: 0.15 }}
+                  className={`w-40 rounded-xl border p-3.5 transition-colors text-left bg-card ${
                     isCurrent
-                      ? "border-primary ring-2 ring-primary/20 shadow-md"
+                      ? "border-primary ring-1 ring-primary/40"
                       : isPassed
-                      ? "border-emerald-500/40 hover:border-emerald-500"
-                      : "border-border hover:border-primary/40 opacity-75"
+                      ? "border-[#38B98A]/50 hover:border-[#38B98A]"
+                      : "border-border hover:border-[#3A3E4A] opacity-80"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div
                       className={`flex h-7 w-7 items-center justify-center rounded-lg ${
                         isPassed
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                          ? "bg-[#38B98A]/10 text-[#38B98A]"
                           : isCurrent
-                          ? "bg-primary text-white"
-                          : "bg-muted text-muted-foreground"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-secondary text-muted-foreground"
                       }`}
                     >
                       {isPassed ? (
-                        <CheckCircle2 className="h-4 w-4" />
+                        <CheckCircle2 className="h-3.5 w-3.5" />
                       ) : (
                         <Icon className="h-3.5 w-3.5" />
                       )}
@@ -213,10 +211,10 @@ export function InteractiveWorkflowCenterpiece() {
                     <span
                       className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-semibold ${
                         isPassed
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                          ? "bg-[#38B98A]/10 text-[#38B98A]"
                           : isCurrent
-                          ? "bg-primary/10 text-primary animate-pulse"
-                          : "bg-muted text-muted-foreground"
+                          ? "bg-primary/15 text-primary"
+                          : "bg-secondary text-[#696F7C]"
                       }`}
                     >
                       {isPassed ? "DONE" : isCurrent ? "ACTIVE" : "QUEUED"}
