@@ -75,25 +75,26 @@ export function NodePalette({ onAddNode }) {
   })).filter((cat) => cat.items.length > 0);
 
   return (
-    <div className="w-64 border-r border-border bg-card/60 backdrop-blur-md p-3.5 overflow-y-auto flex flex-col space-y-4 select-none shrink-0 font-sans">
-      <div className="flex items-center justify-between pb-2 border-b border-border/70">
+    <div className="w-60 border-r border-border bg-secondary p-3 overflow-y-auto flex flex-col space-y-3.5 select-none shrink-0 font-sans">
+      <div className="flex items-center justify-between pb-2 border-b border-border">
         <div className="flex items-center gap-2">
-          <Layers className="h-3.5 w-3.5 text-primary" />
-          <span className="font-semibold text-xs tracking-tight uppercase font-mono text-foreground">
+          <Layers className="h-3.5 w-3.5 text-[#45B8D5]" />
+          <span className="font-semibold text-[11px] tracking-tight font-mono text-foreground">
             Node Palette
           </span>
         </div>
+        <span className="text-[10px] font-mono text-muted-foreground">Click to add</span>
       </div>
 
       {/* Search Filter */}
       <div className="relative">
-        <Search className="absolute left-2.5 top-2.5 h-3 w-3 text-muted-foreground" />
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-muted-foreground" />
         <input
           type="text"
           placeholder="Filter nodes..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-md border border-input bg-background/80 pl-7 pr-2.5 py-1 text-xs outline-none focus:border-primary placeholder:text-muted-foreground font-mono"
+          className="w-full rounded-md border border-border bg-background pl-7 pr-2.5 py-1.5 text-xs outline-none focus:border-primary placeholder:text-muted-foreground/60 font-mono"
         />
       </div>
 
@@ -106,24 +107,30 @@ export function NodePalette({ onAddNode }) {
         ) : (
           filteredCategories.map((cat, idx) => (
             <div key={idx} className="space-y-1.5">
-              <span className="text-[10px] font-mono font-semibold tracking-wider text-muted-foreground uppercase">
+              <span className="text-[10px] font-mono font-medium text-muted-foreground block px-0.5">
                 {cat.category}
               </span>
               <div className="space-y-1">
                 {cat.items.map((item, itemIdx) => {
                   const Icon = item.icon;
+                  const accentClass =
+                    item.type === "trigger"
+                      ? "border-l-[#35C995] text-[#35C995]"
+                      : item.type === "logic"
+                      ? "border-l-[#F0B45E] text-[#F0B45E]"
+                      : "border-l-primary text-primary";
                   return (
                     <button
                       key={itemIdx}
                       type="button"
                       onClick={() => onAddNode(item)}
-                      className="flex w-full items-center gap-2.5 rounded-lg border border-border bg-card p-2 text-left hover:border-primary/50 hover:bg-accent/50 transition-all group shadow-2xs"
+                      className={`flex w-full items-center gap-2.5 rounded-md border border-border border-l-2 ${accentClass.split(" ")[0]} bg-card p-2 text-left hover:bg-popover hover:border-muted-foreground/40 transition-colors group`}
                     >
-                      <div className="flex h-6 w-6 items-center justify-center rounded bg-muted/70 text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors shrink-0">
+                      <div className={`flex h-6 w-6 items-center justify-center rounded bg-secondary ${accentClass.split(" ")[1]} shrink-0`}>
                         <Icon className="h-3 w-3" />
                       </div>
                       <div className="flex flex-col overflow-hidden">
-                        <span className="text-xs font-semibold text-foreground truncate">
+                        <span className="text-xs font-medium text-foreground truncate">
                           {item.label}
                         </span>
                         <span className="text-[10px] text-muted-foreground truncate font-sans">

@@ -164,8 +164,8 @@ export default function AnalyticsPage() {
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: "11px" }} />
-                <Bar dataKey="succeeded" name="Succeeded" fill="#38B98A" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="failed" name="Failed" fill="#E36D78" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="succeeded" name="Succeeded" fill="#35C995" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="failed" name="Failed" fill="#F47782" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}

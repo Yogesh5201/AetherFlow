@@ -28,11 +28,7 @@ import {
   Check,
   AlertTriangle,
   ArrowLeft,
-  Undo2,
-  Redo2,
-  Sparkles,
-  Maximize2,
-  SlidersHorizontal,
+  PanelLeft,
   FlaskConical,
 } from "lucide-react";
 
@@ -173,45 +169,62 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-6.5rem)] rounded-xl border border-border bg-card overflow-hidden shadow-sm select-none">
-      {/* Top Studio Control Bar */}
-      <div className="flex min-h-14 flex-wrap xl:flex-nowrap items-center justify-between gap-2 border-b border-border px-3 sm:px-4 py-2 bg-muted/20 backdrop-blur-md">
+    <div className="flex flex-col h-full w-full bg-background overflow-hidden select-none">
+      {/* Top IDE Studio Control Bar */}
+      <div className="flex min-h-12 flex-wrap xl:flex-nowrap items-center justify-between gap-2 border-b border-border px-3 sm:px-4 py-1.5 bg-secondary shrink-0">
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <Button
             variant="ghost"
             size="iconSm"
             onClick={() => router.push("/app/workflows")}
-            className="h-8 w-8 text-muted-foreground shrink-0"
+            className="h-7 w-7 text-muted-foreground shrink-0"
             title="Back to workflows"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-3.5 w-3.5" />
           </Button>
+
+          <Button
+            variant="ghost"
+            size="iconSm"
+            onClick={() => setPaletteOpen(!paletteOpen)}
+            className={`h-7 w-7 shrink-0 ${paletteOpen ? "text-foreground bg-popover" : "text-muted-foreground"}`}
+            title={paletteOpen ? "Hide node palette" : "Show node palette"}
+          >
+            <PanelLeft className="h-3.5 w-3.5" />
+          </Button>
+
+          <div className="h-4 w-[1px] bg-border mx-0.5 shrink-0" />
 
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="bg-transparent font-bold text-sm text-foreground outline-none border-b border-transparent focus:border-primary px-1.5 py-0.5 rounded transition-colors min-w-[110px] w-full max-w-[220px] truncate"
+            className="bg-transparent font-semibold text-xs sm:text-sm text-foreground outline-none border-b border-transparent focus:border-primary px-1.5 py-0.5 rounded-none transition-colors min-w-[110px] w-full max-w-[230px] truncate"
             placeholder="Workflow Name"
           />
 
           <Badge
             variant={isPublished ? "success" : "outline"}
-            className="cursor-pointer text-[10px] select-none hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
+            dot
+            className="cursor-pointer text-[10px] select-none hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
             onClick={() => setIsPublished(!isPublished)}
             title="Click to toggle publish status"
           >
             {isPublished ? "Active" : "Draft Mode"}
           </Badge>
+
+          <span className="hidden lg:inline-flex items-center text-[11px] font-mono text-muted-foreground px-2 py-0.5 rounded bg-background border border-border whitespace-nowrap shrink-0">
+            {nodes.length}V · {edges.length}E
+          </span>
         </div>
 
         {/* Action Toolbar */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
+        <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
           <Button
             variant="outline"
             size="sm"
             onClick={handleValidate}
-            className="h-8 px-2.5 text-xs font-mono whitespace-nowrap"
+            className="h-7 px-2.5 text-xs font-mono whitespace-nowrap"
             title="Run Kahn's algorithm DAG cycle check"
           >
             Validate
@@ -222,12 +235,12 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             size="sm"
             onClick={handleSave}
             disabled={saving}
-            className="h-8 px-2.5 text-xs gap-1.5 whitespace-nowrap"
+            className="h-7 px-2.5 text-xs gap-1.5 whitespace-nowrap"
           >
             {saved ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">Saved</span>
+                <Check className="h-3.5 w-3.5 text-[#35C995]" />
+                <span className="text-[#35C995] font-medium">Saved</span>
               </>
             ) : (
               <>
@@ -242,12 +255,12 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             size="sm"
             onClick={() => handleTestRun(true)}
             disabled={running}
-            className="h-8 px-2.5 text-xs gap-1.5 border-primary/30 text-primary hover:bg-primary/10 font-medium whitespace-nowrap"
+            className="h-7 px-2.5 text-xs gap-1.5 border-[#45B8D5]/40 text-[#45B8D5] hover:bg-[#45B8D5]/10 font-medium whitespace-nowrap"
             title="Test Run: Validates DAG node graph without external network dispatch"
           >
             {running && runMode === "simulation" ? (
               <>
-                <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#45B8D5] border-t-transparent" />
                 <span>Testing...</span>
               </>
             ) : (
@@ -262,17 +275,17 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             size="sm"
             onClick={() => handleTestRun(false)}
             disabled={running}
-            className="h-8 px-3 text-xs gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-xs whitespace-nowrap"
+            className="h-7 px-3 text-xs gap-1.5 font-semibold whitespace-nowrap"
             title="Run Workflow: Explicit immediate execution with live external services"
           >
             {running && runMode === "live" ? (
               <>
-                <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
                 <span>Executing...</span>
               </>
             ) : (
               <>
-                <Play className="h-3.5 w-3.5 fill-current" />
+                <Play className="h-3 w-3 fill-current" />
                 <span>Run Workflow</span>
               </>
             )}
@@ -282,24 +295,30 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
 
       {/* Editor Body */}
       <div className="flex flex-1 overflow-hidden relative">
-        <NodePalette onAddNode={handleAddNode} />
+        {paletteOpen && <NodePalette onAddNode={handleAddNode} />}
 
-        <div className="flex-1 h-full relative bg-grid-pattern">
+        <div className="flex-1 h-full relative bg-background bg-dots-pattern">
           {validationResult && (
             <div className="absolute top-3 left-3 z-10 pointer-events-none">
               {validationResult.isValid ? (
-                <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-card/95 backdrop-blur-md px-3 py-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-medium shadow-sm">
+                <div className="inline-flex items-center gap-1.5 rounded-md border border-[#35C995]/35 bg-card px-3 py-1.5 text-xs text-[#35C995] font-medium shadow-md">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                   <span>Valid Acyclic DAG</span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1.5 rounded-lg border border-destructive/40 bg-card/95 backdrop-blur-md px-3 py-1.5 text-xs text-destructive font-medium shadow-sm max-w-md">
+                <div className="inline-flex items-center gap-1.5 rounded-md border border-[#F47782]/40 bg-card px-3 py-1.5 text-xs text-[#F47782] font-medium shadow-md max-w-md">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{validationResult.errors[0]}</span>
                 </div>
               )}
             </div>
           )}
+
+          <div className="hidden sm:flex items-center gap-2 absolute bottom-3 left-14 z-10 pointer-events-none rounded-md border border-border bg-secondary/95 px-2.5 py-1 text-[10px] font-mono text-muted-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#35C995]" />
+            <span>Kahn&apos;s DAG Runtime · Click any node to inspect</span>
+          </div>
+
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -310,13 +329,12 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             nodeTypes={nodeTypes}
             fitView
           >
-            <Background gap={24} size={1} color="rgba(148, 163, 184, 0.15)" />
-            <Controls className="!bg-card !border !border-border !rounded-lg !shadow-xs" />
+            <Background variant="dots" gap={20} size={1} color="rgba(163, 174, 193, 0.14)" />
+            <Controls />
             <MiniMap
               nodeStrokeWidth={2}
               zoomable
               pannable
-              className="!bg-card !border !border-border !rounded-lg !shadow-xs"
             />
           </ReactFlow>
         </div>

@@ -75,7 +75,7 @@ export function Topbar({ onOpenCommandPalette }) {
   const isUuid = (segment) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(segment);
 
   return (
-    <header className="flex h-14 items-center justify-between gap-3 border-b border-border bg-background/95 px-4 sm:px-6 backdrop-blur-sm sticky top-0 z-20">
+    <header className="flex h-12 items-center justify-between gap-3 border-b border-border bg-background px-4 sm:px-5 sticky top-0 z-20 shrink-0">
       {/* Breadcrumbs */}
       <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none min-w-0 overflow-hidden">
         <span
@@ -89,7 +89,7 @@ export function Topbar({ onOpenCommandPalette }) {
           const displayLabel = uuidSegment ? `${part.slice(0, 8)}…` : part;
           return (
             <div key={index} className="flex items-center gap-1.5 min-w-0">
-              <Slash className="h-3 w-3 text-[#696F7C] shrink-0" />
+              <Slash className="h-3 w-3 text-muted-foreground/50 shrink-0" />
               <span
                 title={part}
                 className={
@@ -110,21 +110,21 @@ export function Topbar({ onOpenCommandPalette }) {
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-1.5 shrink-0">
         {/* Workspace Pill */}
-        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-secondary text-muted-foreground text-[11px] font-mono whitespace-nowrap shrink-0">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#38B98A]" />
-          <span>Engineering Workspace</span>
+        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border bg-secondary text-muted-foreground text-[11px] font-mono whitespace-nowrap shrink-0">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#35C995]" />
+          <span>Runtime Ready</span>
         </div>
 
         {/* Command Palette Trigger */}
         <button
           onClick={onOpenCommandPalette}
-          className="flex items-center gap-2 rounded-lg border border-border bg-secondary px-2.5 py-1.5 text-xs text-muted-foreground hover:border-[#3A3E4A] hover:text-foreground transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="flex items-center gap-2 rounded-md border border-border bg-secondary px-2.5 py-1 text-xs text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
-          <Search className="h-3.5 w-3.5 shrink-0" />
-          <span className="hidden sm:inline">Commands & search...</span>
-          <kbd className="pointer-events-none rounded border border-border bg-card px-1.5 py-0.5 text-[9px] font-mono text-[#696F7C]">
+          <Search className="h-3 w-3 shrink-0" />
+          <span className="hidden sm:inline">Commands...</span>
+          <kbd className="pointer-events-none rounded border border-border bg-card px-1.5 py-0.5 text-[9px] font-mono text-muted-foreground">
             ⌘K
           </kbd>
         </button>

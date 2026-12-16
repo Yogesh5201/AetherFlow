@@ -206,102 +206,88 @@ export default function MarketingLandingPage() {
         )}
       </header>
 
-      {/* Hero Section */}
-      <section className="relative pt-16 pb-16 md:pt-24 md:pb-20">
-        <div className="mx-auto max-w-6xl px-6 text-center">
-          {/* Release Kicker Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-mono text-muted-foreground mb-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#38B98A]" />
-            <span className="text-foreground font-medium">AetherFlow Engine v1.4</span>
-            <span className="text-[#696F7C]">·</span>
-            <span>Topological DAG Orchestrator</span>
-          </div>
-
-          {/* Confident Engineering Display Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-foreground max-w-3xl mx-auto leading-[1.08] font-sans">
-            Deterministic workflow orchestration from natural language.
-          </h1>
-
-          <p className="mt-5 text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Compile plain-English automation specs into cycle-verified Directed Acyclic Graphs, inspect step payloads on an interactive canvas, and dispatch across encrypted connectors with in-flight cancellation.
-          </p>
-
-          {/* Action CTAs */}
-          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link href="/app/workflows/new">
-              <Button size="lg" className="h-10 px-6 font-semibold gap-2 text-xs">
-                <span>Open Workflow Studio</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Button>
-            </Link>
-            <Link href="/docs">
-              <Button size="lg" variant="outline" className="h-10 px-5 font-medium gap-2 text-xs">
-                <span>Read Engine Docs</span>
-              </Button>
-            </Link>
-          </div>
-
-          {/* Telemetry Specs Strip */}
-          <div className="mt-12 max-w-4xl mx-auto border border-border rounded-xl bg-card overflow-hidden">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border text-left">
-              <div className="p-4 space-y-1">
-                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
-                  <Workflow className="h-3.5 w-3.5 text-primary" />
-                  <span>Execution Core</span>
-                </div>
-                <div className="text-sm font-semibold font-mono text-foreground">Topological DAG</div>
-                <div className="text-[11px] text-muted-foreground">Kahn&apos;s O(V + E) sort</div>
+      {/* Asymmetric Split Hero Section */}
+      <section className="relative pt-12 pb-16 md:pt-16 md:pb-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Editorial Pitch & Spec Table */}
+            <div className="lg:col-span-5 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 rounded-md border border-border bg-secondary px-2.5 py-1 text-[11px] font-mono text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#35C995]" />
+                <span className="text-foreground font-medium">Engine v1.4</span>
+                <span className="text-muted-foreground/60">·</span>
+                <span>Topological DAG Runtime</span>
               </div>
 
-              <div className="p-4 space-y-1">
-                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#6D9EFF]" />
-                  <span>AST Synthesis</span>
-                </div>
-                <div className="text-sm font-semibold font-mono text-foreground">Gemini 2.5 Flash</div>
-                <div className="text-[11px] text-muted-foreground">Schema-validated JSON</div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-foreground leading-[1.08] font-sans">
+                Deterministic automation from natural language.
+              </h1>
+
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-lg">
+                Compile plain-English automation specs into cycle-verified Directed Acyclic Graphs. Inspect step payloads on an interactive canvas and execute across encrypted connectors with real-time cancellation.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link href="/app/workflows/new">
+                  <Button size="lg" className="h-9 px-5 font-semibold gap-2 text-xs">
+                    <span>Open Studio</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Button>
+                </Link>
+                <Link href="/docs">
+                  <Button size="lg" variant="outline" className="h-9 px-4 font-medium gap-2 text-xs">
+                    <span>Architecture Docs</span>
+                  </Button>
+                </Link>
               </div>
 
-              <div className="p-4 space-y-1">
-                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
-                  <Lock className="h-3.5 w-3.5 text-[#38B98A]" />
-                  <span>Credential Vault</span>
+              {/* Compact Technical Spec Rows */}
+              <div className="border-t border-border pt-5 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between font-mono">
+                  <span className="text-muted-foreground flex items-center gap-2">
+                    <Workflow className="h-3.5 w-3.5 text-primary" />
+                    <span>Graph Validation</span>
+                  </span>
+                  <span className="text-foreground">Kahn&apos;s O(V + E) Sort</span>
                 </div>
-                <div className="text-sm font-semibold font-mono text-foreground">AES-256-GCM</div>
-                <div className="text-[11px] text-muted-foreground">SSRF egress firewall</div>
-              </div>
-
-              <div className="p-4 space-y-1">
-                <div className="text-[11px] font-mono text-[#696F7C] flex items-center gap-1.5">
-                  <Activity className="h-3.5 w-3.5 text-primary" />
-                  <span>Run Controls</span>
+                <div className="flex items-center justify-between font-mono">
+                  <span className="text-muted-foreground flex items-center gap-2">
+                    <Lock className="h-3.5 w-3.5 text-[#35C995]" />
+                    <span>Credential Vault</span>
+                  </span>
+                  <span className="text-foreground">AES-256-GCM + SSRF Guard</span>
                 </div>
-                <div className="text-sm font-semibold font-mono text-foreground">AbortController</div>
-                <div className="text-[11px] text-muted-foreground">In-flight cancellation</div>
+                <div className="flex items-center justify-between font-mono">
+                  <span className="text-muted-foreground flex items-center gap-2">
+                    <Activity className="h-3.5 w-3.5 text-[#45B8D5]" />
+                    <span>Run Controls</span>
+                  </span>
+                  <span className="text-foreground">Test Run &amp; AbortController</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Signature Interactive Centerpiece */}
-          <div id="architecture" className="mt-12 mx-auto max-w-4xl text-left">
-            <InteractiveWorkflowCenterpiece />
+            {/* Right Focal Product Demonstration */}
+            <div id="architecture" className="lg:col-span-7 text-left">
+              <InteractiveWorkflowCenterpiece />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: ARCHITECTURAL BLUEPRINT */}
-      <section id="engine" className="py-20 border-t border-border bg-secondary/60">
-        <div className="mx-auto max-w-6xl px-6 space-y-12">
+      {/* SECTION 2: ARCHITECTURAL SPECIFICATION (Asymmetric 2-Pane Split) */}
+      <section id="engine" className="py-16 md:py-20 border-t border-border bg-secondary">
+        <div className="mx-auto max-w-7xl px-6 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-[11px] font-mono font-medium text-primary">
-                Architectural Blueprint
+            <div className="space-y-1.5 max-w-2xl">
+              <span className="text-[11px] font-mono text-[#45B8D5]">
+                01 / Execution Architecture
               </span>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                Engineered for deterministic execution.
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
+                Verified graphs, zero silent failures.
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Every instruction compiles into a typed Directed Acyclic Graph with cycle validation, token interpolation, and explicit step telemetry.
+                Every workflow validates acyclicity before execution, resolves upstream output tokens deterministically, and enforces network egress rules.
               </p>
             </div>
             <Link href="/docs" className="shrink-0">
@@ -312,124 +298,74 @@ export default function MarketingLandingPage() {
             </Link>
           </div>
 
-          {/* Bento Grid: Varied layout patterns (asymmetric, informative, not repeated cards) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Bento Item 1: Kahn's Algorithm Inspector (Span 7) */}
-            <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-5 shadow-xs flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <Badge variant="outline" className="text-[10px] font-mono uppercase">
-                    Graph Engine
-                  </Badge>
-                  <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-                    Acyclic Guarantee
-                  </span>
+            {/* Left Pane: Kahn Validator + Token Interpolation */}
+            <div className="lg:col-span-7 rounded-lg border border-border bg-card overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-popover/50">
+                <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+                  <Code2 className="h-3.5 w-3.5 text-primary" />
+                  <span>Topological Sort &amp; Token Resolution</span>
                 </div>
-                <h3 className="text-xl font-bold text-foreground">
-                  Topological Sort & Cycle Immunity
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Before any step begins, the engine measures node in-degrees and builds an adjacency list using Kahn&apos;s algorithm. If a cyclic feedback loop is attempted, execution halts immediately with an explanatory validation error.
-                </p>
+                <span className="text-[10px] font-mono text-[#35C995]">Acyclic Guarantee</span>
               </div>
 
-              {/* Code Canvas Preview */}
-              <div className="rounded-xl border border-border/80 bg-muted/40 p-4 font-mono text-[11px] text-foreground overflow-x-auto leading-relaxed">
-                <div className="flex items-center justify-between text-muted-foreground pb-2 border-b border-border/50 text-[10px]">
-                  <span>lib/workflow/validator.js</span>
-                  <span>O(V + E)</span>
+              <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                <div className="rounded-md border border-border bg-background p-4 font-mono text-[11px] text-foreground overflow-x-auto leading-relaxed">
+                  <div className="flex items-center justify-between text-muted-foreground pb-2 mb-2 border-b border-border text-[10px]">
+                    <span>src/lib/workflow/validator.js</span>
+                    <span>O(V + E)</span>
+                  </div>
+                  <div className="text-muted-foreground">// Compute in-degrees and detect circular edges</div>
+                  <div>nodes.forEach(n =&gt; inDegree.set(n.id, 0));</div>
+                  <div>edges.forEach(e =&gt; inDegree.set(e.target, (inDegree.get(e.target) || 0) + 1));</div>
+                  <div className="text-primary pt-1">const queue = nodes.filter(n =&gt; inDegree.get(n.id) === 0);</div>
+                  <div className="text-[#35C995]">return visitedCount === nodes.length;</div>
                 </div>
-                <div className="pt-2 text-muted-foreground">// 1. Compute in-degree for all vertices</div>
-                <div>nodes.forEach(n =&gt; inDegree.set(n.id, 0));</div>
-                <div>edges.forEach(e =&gt; inDegree.set(e.target, (inDegree.get(e.target) || 0) + 1));</div>
-                <div className="pt-2 text-muted-foreground">// 2. Enqueue root trigger vertices (inDegree === 0)</div>
-                <div className="text-primary font-semibold">const queue = nodes.filter(n =&gt; inDegree.get(n.id) === 0);</div>
-                <div className="pt-2 text-muted-foreground">// 3. Verify total processed matches graph cardinality</div>
-                <div className="text-emerald-600 dark:text-emerald-400">return sortedOrder.length === nodes.length; // 100% Loop-Free</div>
-              </div>
-            </div>
 
-            {/* Bento Item 2: SSRF Egress Defense (Span 5) */}
-            <div className="lg:col-span-5 rounded-2xl border border-destructive/20 bg-destructive/5 p-6 md:p-8 space-y-5 shadow-xs flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <Badge variant="outline" className="text-[10px] font-mono uppercase text-destructive border-destructive/30">
-                    Network Defense
-                  </Badge>
-                  <Lock className="h-4 w-4 text-destructive" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground">
-                  Server-Side Request Forgery Defense
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Every outgoing HTTP request is resolved through an egress guard. Private subnets and cloud metadata endpoints are systematically blocked.
-                </p>
-              </div>
-
-              <div className="space-y-2 text-[11px] font-mono">
-                <div className="flex items-center justify-between p-2 rounded bg-background/80 border border-border">
-                  <span className="text-destructive font-semibold">169.254.169.254</span>
-                  <Badge variant="destructive" className="text-[9px]">Blocked (AWS/GCP)</Badge>
-                </div>
-                <div className="flex items-center justify-between p-2 rounded bg-background/80 border border-border">
-                  <span className="text-destructive font-semibold">127.0.0.1 / localhost</span>
-                  <Badge variant="destructive" className="text-[9px]">Blocked (Loopback)</Badge>
-                </div>
-                <div className="flex items-center justify-between p-2 rounded bg-background/80 border border-border">
-                  <span className="text-destructive font-semibold">10.0.0.0/8, 192.168.0.0/16</span>
-                  <Badge variant="destructive" className="text-[9px]">Blocked (RFC 1918)</Badge>
-                </div>
-                <div className="flex items-center justify-between p-2 rounded bg-emerald-500/10 border border-emerald-500/30">
-                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">https://api.stripe.com</span>
-                  <Badge variant="success" className="text-[9px]">Allowed (Public Egress)</Badge>
+                <div className="rounded-md border border-border bg-background p-3.5 font-mono text-[11px] space-y-1">
+                  <div className="text-muted-foreground text-[10px]">// Dynamic downstream token interpolation</div>
+                  <div className="text-[#45B8D5]">&#123;&#123;node-2.output.data.revenue&#125;&#125; &rarr; <span className="text-foreground">$42,850.00</span></div>
+                  <div className="text-primary">&#123;&#123;node-3.output.text&#125;&#125; &rarr; <span className="text-foreground">Synthesized Executive Digest</span></div>
                 </div>
               </div>
             </div>
 
-            {/* Bento Item 3: Variable Interpolation Engine (Span 6) */}
-            <div className="lg:col-span-6 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between">
-                <Badge variant="outline" className="text-[10px] font-mono uppercase">
-                  Data Pipeline
-                </Badge>
-                <FileCode className="h-4 w-4 text-primary" />
-              </div>
-              <h3 className="text-lg font-bold text-foreground">
-                Handlebar Token Interpolation
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Downstream nodes dynamically reference upstream responses without writing glue code. Deeply nested JSON values and multi-line AI text interpolate safely.
-              </p>
-              <div className="p-3 rounded-xl bg-muted/40 font-mono text-[11px] space-y-1.5 border border-border/60">
-                <div className="text-muted-foreground">// Access upstream JSON response:</div>
-                <div className="text-primary font-semibold">&#123;&#123;node-2.output.data.revenue&#125;&#125; &rarr; $42,850.00</div>
-                <div className="text-muted-foreground pt-1">// Access preceding Gemini AI markdown report:</div>
-                <div className="text-emerald-600 dark:text-emerald-400 font-semibold">&#123;&#123;node-3.output.text&#125;&#125; &rarr; Extracted Digest</div>
-              </div>
-            </div>
-
-            {/* Bento Item 4: Cryptographic Key Storage (Span 6) */}
-            <div className="lg:col-span-6 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between">
-                <Badge variant="outline" className="text-[10px] font-mono uppercase">
-                  Zero Plaintext
-                </Badge>
-                <KeyRound className="h-4 w-4 text-emerald-500" />
-              </div>
-              <h3 className="text-lg font-bold text-foreground">
-                Authenticated AES-256-GCM Vault
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                All OAuth secrets, bot tokens, and user credentials are encrypted with Galois/Counter Mode authenticated encryption before persisting to disk.
-              </p>
-              <div className="p-3 rounded-xl bg-muted/40 font-mono text-[11px] space-y-1.5 border border-border/60">
-                <div className="text-muted-foreground">// Database persistent format:</div>
-                <div className="text-foreground truncate">
-                  enc:aes256:7f9a2b8e...e10a:b821f9:tag_49a1c
+            {/* Right Pane: SSRF Firewall + AES-256-GCM Matrix */}
+            <div className="lg:col-span-5 rounded-lg border border-border bg-card overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-popover/50">
+                <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+                  <Shield className="h-3.5 w-3.5 text-[#F47782]" />
+                  <span>Runtime Security Perimeter</span>
                 </div>
-                <div className="text-emerald-600 dark:text-emerald-400 pt-1 flex items-center gap-1.5 text-[10px]">
-                  <CheckCircle2 className="h-3 w-3" />
-                  <span>Never written to logs or transmitted to browser clients</span>
+                <span className="text-[10px] font-mono text-muted-foreground">SSRF + AES-256-GCM</span>
+              </div>
+
+              <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                <div className="divide-y divide-border border border-border rounded-md bg-background text-[11px] font-mono overflow-hidden">
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-[#F47782]">169.254.169.254</span>
+                    <Badge variant="destructive" className="text-[9px]">Blocked Metadata</Badge>
+                  </div>
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-[#F47782]">127.0.0.1 / ::1</span>
+                    <Badge variant="destructive" className="text-[9px]">Blocked Loopback</Badge>
+                  </div>
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-[#F47782]">10.0.0.0/8, 192.168.0.0/16</span>
+                    <Badge variant="destructive" className="text-[9px]">Blocked RFC 1918</Badge>
+                  </div>
+                  <div className="flex items-center justify-between px-3 py-2 bg-[#35C995]/5">
+                    <span className="text-[#35C995]">https://api.github.com</span>
+                    <Badge variant="success" className="text-[9px]">Permitted Egress</Badge>
+                  </div>
+                </div>
+
+                <div className="rounded-md border border-border bg-background p-3 font-mono text-[10px] space-y-1">
+                  <div className="flex items-center justify-between text-muted-foreground">
+                    <span>Credential Storage Format</span>
+                    <span className="text-[#35C995]">Zero Plaintext</span>
+                  </div>
+                  <div className="text-foreground truncate">iv(12B):authTag(16B):aes256gcm_ciphertext</div>
                 </div>
               </div>
             </div>
@@ -437,81 +373,74 @@ export default function MarketingLandingPage() {
         </div>
       </section>
 
-      {/* SECTION 3: STEP-BY-STEP PROGRESSION (Continuous Connected Timeline - Not 3 disjointed cards) */}
-      <section className="py-24 border-t border-border">
-        <div className="mx-auto max-w-7xl px-6 space-y-16">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-[11px] font-mono font-semibold uppercase text-primary tracking-widest">
-              END-TO-END WORKFLOW CYCLE
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
-              From natural prompt to verifiable execution
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              A continuous, observable pipeline with zero ambiguity at any stage.
+      {/* SECTION 3: STEP-BY-STEP PROGRESSION */}
+      <section className="py-16 md:py-20 border-t border-border">
+        <div className="mx-auto max-w-7xl px-6 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <span className="text-[11px] font-mono text-[#45B8D5]">
+                02 / Execution Lifecycle
+              </span>
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
+                From natural prompt to verifiable execution.
+              </h2>
+            </div>
+            <p className="text-xs text-muted-foreground max-w-sm">
+              Explicit draft-by-default safeguards and step-level observability at every stage.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-border rounded-lg divide-y md:divide-y-0 md:divide-x divide-border bg-card overflow-hidden">
             {/* Step 1 */}
-            <div className="relative pl-6 md:pl-0 md:pt-6 border-l md:border-l-0 md:border-t-2 border-primary/30 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-primary px-2 py-0.5 rounded bg-primary/10">
-                  PHASE 01
-                </span>
-                <span className="text-xs font-semibold text-foreground">Describe Instruction</span>
+            <div className="p-6 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-primary font-semibold">01 · COMPILE</span>
+                <span className="text-muted-foreground text-[10px]">AST Synthesis</span>
               </div>
-              <h3 className="text-base font-bold text-foreground">Natural Language AST Synthesis</h3>
+              <h3 className="text-sm font-semibold text-foreground">Natural Language to DAG</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Write what you want in plain English. AetherFlow parses triggers, parameters, and action nodes into a validated JSON AST.
+                Parse English instructions into typed trigger, logic, and action nodes validated against strict Zod schemas.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="relative pl-6 md:pl-0 md:pt-6 border-l md:border-l-0 md:border-t-2 border-primary/60 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-primary px-2 py-0.5 rounded bg-primary/10">
-                  PHASE 02
-                </span>
-                <span className="text-xs font-semibold text-foreground">Visual Canvas Review</span>
+            <div className="p-6 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-[#45B8D5] font-semibold">02 · INSPECT</span>
+                <span className="text-muted-foreground text-[10px]">Kahn&apos;s Sort</span>
               </div>
-              <h3 className="text-base font-bold text-foreground">Interactive Node Builder</h3>
+              <h3 className="text-sm font-semibold text-foreground">Visual Graph &amp; Token Wiring</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Inspect every step on the React Flow canvas. Adjust credentials, drag connections, inject dynamic handlebar tokens, and preview schemas.
+                Review dependencies on the canvas, wire downstream handlebar tokens, and verify zero cycles before saving.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="relative pl-6 md:pl-0 md:pt-6 border-l md:border-l-0 md:border-t-2 border-emerald-500 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">
-                  PHASE 03
-                </span>
-                <span className="text-xs font-semibold text-foreground">Topological Run & Observability</span>
+            <div className="p-6 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-[#35C995] font-semibold">03 · EXECUTE</span>
+                <span className="text-muted-foreground text-[10px]">Live / Test Run</span>
               </div>
-              <h3 className="text-base font-bold text-foreground">Real Delivery & Step Telemetry</h3>
+              <h3 className="text-sm font-semibold text-foreground">Telemetry &amp; Abort Controls</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Execute immediately or schedule via cron. Monitor live per-step execution latencies, inspect input/output payloads, and receive emails.
+                Dry-run safely or execute live with encrypted credentials, per-step latency logs, and in-flight cancellation.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: INTEGRATIONS DIRECTORY TABLE / WALL (Dense, High-Precision View) */}
-      <section id="integrations" className="py-24 border-t border-border bg-muted/20">
-        <div className="mx-auto max-w-7xl px-6 space-y-12">
+      {/* SECTION 4: INTEGRATIONS DIRECTORY TABLE */}
+      <section id="integrations" className="py-16 md:py-20 border-t border-border bg-secondary">
+        <div className="mx-auto max-w-7xl px-6 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-[11px] font-mono font-semibold uppercase text-primary tracking-widest">
-                VERIFIED CONNECTORS
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-mono text-[#45B8D5]">
+                03 / Connector Protocol Matrix
               </span>
-              <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
-                Native integrations. Real protocols.
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
+                Native integrations, real protocols.
               </h2>
-              <p className="text-sm text-muted-foreground">
-                Every integration connects through official REST, Bot APIs, or SMTP with hardware-encrypted storage.
-              </p>
             </div>
             <Link href="/integrations">
               <Button variant="outline" size="sm" className="text-xs gap-1.5">
@@ -521,22 +450,21 @@ export default function MarketingLandingPage() {
             </Link>
           </div>
 
-          {/* High-Precision Table Strip */}
-          <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
+          <div className="rounded-lg border border-border bg-card overflow-hidden">
             <div className="divide-y divide-border">
               {INTEGRATIONS_LIST.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-muted/30 transition-colors"
+                  className="px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-popover/50 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 text-xs font-bold font-mono">
+                    <span className="text-[11px] font-mono text-muted-foreground w-6 shrink-0">
                       0{idx + 1}
-                    </div>
+                    </span>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">{item.name}</span>
-                        <Badge variant={item.status === "Production" ? "success" : "outline"} className="text-[9px] font-mono">
+                        <span className="text-xs sm:text-sm font-medium text-foreground">{item.name}</span>
+                        <Badge variant={item.status === "Production" ? "success" : item.status === "Configurable" ? "info" : "outline"} className="text-[9px] font-mono">
                           {item.status}
                         </Badge>
                       </div>
@@ -544,9 +472,9 @@ export default function MarketingLandingPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground shrink-0 pl-11 sm:pl-0">
-                    <span className="hidden md:inline px-2 py-0.5 rounded bg-muted/60 text-[10px]">{item.badge}</span>
-                    <span className="text-primary text-[11px]">{item.latency}</span>
+                  <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground shrink-0 pl-9 sm:pl-0">
+                    <span className="hidden md:inline px-2 py-0.5 rounded bg-background border border-border text-[10px]">{item.badge}</span>
+                    <span className="text-[#45B8D5] text-[11px] w-12 text-right">{item.latency}</span>
                     <Link href="/app/integrations">
                       <Button variant="ghost" size="sm" className="h-7 text-xs font-sans">
                         Configure &rarr;
@@ -560,32 +488,29 @@ export default function MarketingLandingPage() {
         </div>
       </section>
 
-      {/* SECTION 5: TEMPLATES SHOWCASE (Filterable, Visual Grid) */}
-      <section id="templates" className="py-24 border-t border-border">
-        <div className="mx-auto max-w-7xl px-6 space-y-12">
+      {/* SECTION 5: TEMPLATES SHOWCASE */}
+      <section id="templates" className="py-16 md:py-20 border-t border-border">
+        <div className="mx-auto max-w-7xl px-6 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-[11px] font-mono font-semibold uppercase text-primary tracking-widest">
-                STARTING BLUEPRINTS
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-mono text-[#45B8D5]">
+                04 / Starting Blueprints
               </span>
-              <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
-                Production-grade automation templates
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
+                Verified workflow templates.
               </h2>
-              <p className="text-sm text-muted-foreground">
-                One-click workflows ready for immediate deployment and scheduling.
-              </p>
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg border border-border bg-secondary">
               {["All", "Reporting", "Productivity", "Sales & Ops", "DevOps"].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedTemplateTab(cat)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-all shrink-0 ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors shrink-0 ${
                     selectedTemplateTab === cat
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                      ? "bg-popover text-foreground border border-border"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {cat}
@@ -594,13 +519,13 @@ export default function MarketingLandingPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredTemplates.map((tpl) => (
               <div
                 key={tpl.id}
-                className="rounded-2xl border border-border bg-card p-6 flex flex-col justify-between hover:border-primary/40 hover:shadow-xs transition-all space-y-4"
+                className="rounded-lg border border-border bg-card p-5 flex flex-col justify-between hover:border-primary/45 transition-colors space-y-4"
               >
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
                     <Badge variant="outline" className="text-[10px] font-mono">
                       {tpl.category}
@@ -610,24 +535,24 @@ export default function MarketingLandingPage() {
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-foreground">{tpl.title}</h3>
+                  <h3 className="text-sm font-semibold text-foreground">{tpl.title}</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">{tpl.desc}</p>
 
-                  <div className="flex flex-wrap gap-1.5 pt-2">
+                  <div className="flex flex-wrap gap-1.5 pt-1">
                     {tpl.tags.map((t, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded-md bg-muted/60 text-[10px] font-mono text-muted-foreground">
+                      <span key={i} className="px-2 py-0.5 rounded bg-secondary border border-border text-[10px] font-mono text-muted-foreground">
                         {t}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-border/80 flex items-center justify-between">
+                <div className="pt-3 border-t border-border flex items-center justify-between">
                   <span className="text-[11px] font-mono text-muted-foreground">
                     {tpl.trigger}
                   </span>
                   <Link href="/app/workflows/new">
-                    <Button size="sm" className="h-8 text-xs font-medium">
+                    <Button size="sm" variant="outline" className="h-7 text-xs font-medium">
                       Load in Studio
                     </Button>
                   </Link>
@@ -639,21 +564,21 @@ export default function MarketingLandingPage() {
       </section>
 
       {/* SECTION 6: DEVELOPER REST API / CURL BLOCK */}
-      <section className="py-24 border-t border-border bg-muted/20">
+      <section className="py-16 md:py-20 border-t border-border bg-secondary">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="rounded-3xl border border-border bg-card p-8 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary font-mono uppercase">
-                <Terminal className="h-4 w-4" />
-                <span>Programmatic Execution</span>
+          <div className="rounded-lg border border-border bg-card p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-3.5">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-[#45B8D5] font-mono">
+                <Terminal className="h-3.5 w-3.5" />
+                <span>Programmatic Trigger API</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                Trigger workflows via REST with single-line curl commands
+              <h2 className="text-2xl font-semibold text-foreground tracking-tight">
+                Dispatch workflows from CI/CD or scripts
               </h2>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Every workflow in AetherFlow exposes an authenticated HTTP endpoint. Integrate automation directly into GitHub Actions, CI/CD runners, cron daemons, or internal scripts.
+                Every workflow exposes a REST execution endpoint with duplicate-run protection and structured JSON step traces.
               </p>
-              <div className="flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-3 pt-1">
                 <Link href="/docs">
                   <Button size="sm" className="text-xs">
                     Read API Reference
@@ -661,32 +586,31 @@ export default function MarketingLandingPage() {
                 </Link>
                 <Link href="/app">
                   <Button variant="outline" size="sm" className="text-xs">
-                    Generate API Token
+                    Open Studio
                   </Button>
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-border/80 bg-background p-5 font-mono text-xs shadow-xs space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-border/60 text-[11px] text-muted-foreground">
+              <div className="rounded-lg border border-border bg-background p-4 font-mono text-xs space-y-2.5">
+                <div className="flex items-center justify-between pb-2 border-b border-border text-[11px] text-muted-foreground">
                   <span className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    <span>cURL Pipeline Dispatch</span>
+                    <span className="h-2 w-2 rounded-full bg-[#35C995]" />
+                    <span>POST /api/workflows/[id]/run</span>
                   </span>
                   <button
                     onClick={copyCurl}
                     className="flex items-center gap-1 hover:text-foreground transition-colors"
                   >
-                    {curlCopied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                    {curlCopied ? <Check className="h-3 w-3 text-[#35C995]" /> : <Copy className="h-3 w-3" />}
                     <span>{curlCopied ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
                 <pre className="text-foreground/90 overflow-x-auto text-[11px] leading-relaxed">
-{`curl -X POST https://aetherflow.dev/api/workflows/wf_demo/execute \\
-  -H "Authorization: Bearer af_live_sec_key" \\
+{`curl -X POST https://aetherflow.dev/api/workflows/wf_demo/run \\
   -H "Content-Type: application/json" \\
-  -d '{"triggerType": "api"}'`}
+  -d '{"isSimulation": false}'`}
                 </pre>
               </div>
             </div>
@@ -695,14 +619,14 @@ export default function MarketingLandingPage() {
       </section>
 
       {/* SECTION 7: INTERACTIVE FAQ */}
-      <section className="py-24 border-t border-border">
-        <div className="mx-auto max-w-4xl px-6 space-y-10">
-          <div className="text-center space-y-2">
-            <span className="text-[11px] font-mono font-semibold uppercase text-primary tracking-widest">
-              FREQUENTLY ASKED QUESTIONS
+      <section className="py-16 md:py-20 border-t border-border">
+        <div className="mx-auto max-w-4xl px-6 space-y-8">
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-mono text-[#45B8D5]">
+              05 / Technical FAQ
             </span>
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
-              Clear answers to technical questions
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+              Architecture &amp; security questions
             </h2>
           </div>
 
@@ -710,20 +634,20 @@ export default function MarketingLandingPage() {
             {faqs.map((faq, i) => {
               const isOpen = activeFaq === i;
               return (
-                <div key={i} className="py-4">
+                <div key={i} className="py-3.5">
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between text-left text-sm font-semibold text-foreground hover:text-primary transition-colors py-1"
+                    className="w-full flex items-center justify-between text-left text-xs sm:text-sm font-medium text-foreground hover:text-primary transition-colors py-1"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground ${
+                      className={`h-4 w-4 shrink-0 transition-transform duration-150 text-muted-foreground ${
                         isOpen ? "rotate-180 text-primary" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed pr-8 animate-in fade-in-50">
+                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed pr-8">
                       {faq.a}
                     </p>
                   )}

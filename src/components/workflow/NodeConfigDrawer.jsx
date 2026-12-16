@@ -44,37 +44,46 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
   };
 
   return (
-    <div className="w-80 border-l border-border bg-card/95 backdrop-blur-md p-5 overflow-y-auto flex flex-col justify-between shadow-xl z-20 font-sans">
-      <div className="space-y-5">
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-border">
-          <div>
-            <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-primary">
-              Step Inspector
-            </span>
-            <h3 className="text-sm font-bold text-foreground">
+    <div className="w-80 sm:w-[340px] border-l border-border bg-secondary flex flex-col justify-between z-20 font-sans shrink-0">
+      <div className="overflow-y-auto flex-1">
+        {/* Inspector Header */}
+        <div className="flex items-start justify-between px-4 py-3 border-b border-border bg-card">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-mono font-medium text-[#45B8D5]">
+                Step Inspector
+              </span>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-popover border border-border text-muted-foreground">
+                {node.id}
+              </span>
+            </div>
+            <h3 className="text-sm font-semibold text-foreground truncate mt-0.5">
               {data.label || "Configuration"}
             </h3>
             <span className="text-[10px] font-mono text-muted-foreground">{subtype}</span>
           </div>
           <button
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-accent transition-colors"
+            className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-popover transition-colors"
+            aria-label="Close inspector"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Step Label */}
-        <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-foreground">Step Label</label>
-          <Input
-            value={data.label || ""}
-            onChange={(e) => handleLabelChange(e.target.value)}
-            placeholder="Step Name"
-            className="text-xs"
-          />
-        </div>
+        <div className="p-4 space-y-4">
+          {/* Step Label */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground">Step Label</label>
+            <Input
+              value={data.label || ""}
+              onChange={(e) => handleLabelChange(e.target.value)}
+              placeholder="Step Name"
+              className="text-xs h-8"
+            />
+          </div>
+
+          <div className="border-t border-border pt-4 space-y-4">
 
         {/* Dynamic configuration fields based on subtype */}
         {subtype === "HTTP_REQUEST" && (
@@ -96,7 +105,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
               <select
                 value={config.method || "GET"}
                 onChange={(e) => handleConfigChange("method", e.target.value)}
-                className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs outline-none"
+                className="w-full rounded-lg border border-border bg-popover/60 px-3 py-1.5 text-xs outline-none"
               >
                 <option value="GET">GET</option>
                 <option value="POST">POST</option>
@@ -237,7 +246,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
                 value={config.content || ""}
                 onChange={(e) => handleConfigChange("content", e.target.value)}
                 placeholder="Content: {{node-1.output.text}}"
-                className="w-full rounded-md border border-input bg-background p-2 text-xs font-mono outline-none"
+                className="w-full rounded-lg border border-border bg-popover/60 p-2 text-xs font-mono outline-none"
               />
             </div>
           </div>
@@ -272,7 +281,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
                 value={config.html || config.text || ""}
                 onChange={(e) => handleConfigChange("html", e.target.value)}
                 placeholder="Report: {{node-1.output.text}}"
-                className="w-full rounded-md border border-input bg-background p-2.5 text-xs font-mono outline-none focus:border-primary"
+                className="w-full rounded-lg border border-border bg-popover/60 p-2.5 text-xs font-mono outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -296,7 +305,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
                 value={config.message || ""}
                 onChange={(e) => handleConfigChange("message", e.target.value)}
                 placeholder="Digest: {{node-2.output.latestVideoUrl}}"
-                className="w-full rounded-md border border-input bg-background p-2 text-xs outline-none focus:border-primary"
+                className="w-full rounded-lg border border-border bg-popover/60 p-2 text-xs outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -320,7 +329,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
                 value={config.message || ""}
                 onChange={(e) => handleConfigChange("message", e.target.value)}
                 placeholder="Notification payload..."
-                className="w-full rounded-md border border-input bg-background p-2 text-xs outline-none focus:border-primary"
+                className="w-full rounded-lg border border-border bg-popover/60 p-2 text-xs outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -335,7 +344,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
                 value={config.message || ""}
                 onChange={(e) => handleConfigChange("message", e.target.value)}
                 placeholder="Slack notification..."
-                className="w-full rounded-md border border-input bg-background p-2 text-xs outline-none focus:border-primary"
+                className="w-full rounded-lg border border-border bg-popover/60 p-2 text-xs outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -350,7 +359,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
                 value={config.prompt || ""}
                 onChange={(e) => handleConfigChange("prompt", e.target.value)}
                 placeholder="Summarize the incoming data and format an executive digest..."
-                className="w-full rounded-md border border-input bg-background p-2 text-xs outline-none focus:border-primary"
+                className="w-full rounded-lg border border-border bg-popover/60 p-2 text-xs outline-none focus:border-primary"
               />
             </div>
             <div className="space-y-1">
@@ -358,7 +367,7 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
               <select
                 value={config.model || "gemini-2.5-flash"}
                 onChange={(e) => handleConfigChange("model", e.target.value)}
-                className="w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs outline-none font-mono"
+                className="w-full rounded-lg border border-border bg-popover/60 px-3 py-1.5 text-xs outline-none font-mono"
               >
                 <option value="gemini-2.5-flash">Gemini 2.5 Flash (Ultra Fast & Structured)</option>
               </select>
@@ -404,27 +413,30 @@ export function NodeConfigDrawer({ node, onClose, onUpdate, onDelete }) {
           </div>
         )}
 
-        {/* Dynamic Variable Helper Box */}
-        <div className="rounded-xl border border-border bg-muted/40 p-3 text-xs space-y-2">
-          <div className="flex items-center gap-1.5 font-semibold text-foreground text-[11px]">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>Interpolate Step Output</span>
           </div>
-          <p className="text-[10px] text-muted-foreground leading-relaxed">
-            Click to copy this step&apos;s output token for use in downstream actions:
-          </p>
-          <div
-            onClick={() => copyToken(`{{${node.id}.output.text}}`)}
-            className="flex items-center justify-between rounded bg-background p-1.5 border border-border cursor-pointer hover:border-primary/50 transition-colors font-mono text-[10px]"
-          >
-            <span className="truncate">{'{{'}{node.id}.output.text{'}}'}</span>
-            {copiedToken ? <Check className="h-3 w-3 text-emerald-500 shrink-0" /> : <Copy className="h-3 w-3 text-muted-foreground shrink-0" />}
+
+          {/* Dynamic Variable Helper Box */}
+          <div className="rounded-lg border border-border bg-card p-3 text-xs space-y-2">
+            <div className="flex items-center gap-1.5 font-medium text-foreground text-[11px]">
+              <Sparkles className="h-3.5 w-3.5 text-[#45B8D5]" />
+              <span>Output Variable Token</span>
+            </div>
+            <p className="text-[10px] text-muted-foreground leading-relaxed">
+              Copy this token to reference this node&apos;s output in downstream steps:
+            </p>
+            <div
+              onClick={() => copyToken(`{{${node.id}.output.text}}`)}
+              className="flex items-center justify-between rounded-md bg-background px-2.5 py-1.5 border border-border cursor-pointer hover:border-primary/50 transition-colors font-mono text-[10px]"
+            >
+              <span className="truncate">{'{{'}{node.id}.output.text{'}}'}</span>
+              {copiedToken ? <Check className="h-3 w-3 text-[#35C995] shrink-0" /> : <Copy className="h-3 w-3 text-muted-foreground shrink-0" />}
+            </div>
           </div>
         </div>
       </div>
 
       {/* Delete Step Action */}
-      <div className="pt-4 border-t border-border">
+      <div className="p-3 border-t border-border bg-card shrink-0">
         <Button
           variant="destructive"
           size="sm"

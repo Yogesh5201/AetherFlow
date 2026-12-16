@@ -13,85 +13,83 @@
     --popover: 0 0% 100%;
     --popover-foreground: 224 25% 10%;
 
-    --primary: 237 82% 58%;
+    --primary: 247 75% 58%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 14% 94%;
     --secondary-foreground: 224 20% 16%;
 
     --muted: 220 14% 95%;
-    --muted-foreground: 220 9% 44%;
+    --muted-foreground: 220 9% 42%;
 
-    --accent: 220 14% 93%;
+    --accent: 220 14% 92%;
     --accent-foreground: 224 25% 10%;
 
-    --destructive: 354 68% 54%;
+    --destructive: 355 72% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 89%;
-    --input: 220 13% 89%;
-    --ring: 237 82% 58%;
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 247 75% 58%;
 
     --radius: 0.5rem;
 
     --af-bg: #f8f9fc;
-    --af-bg-secondary: #f1f3f8;
-    --af-card: #ffffff;
-    --af-elevated: #f4f6fa;
-    --af-border: #e2e5ed;
+    --af-sidebar: #f1f3f8;
+    --af-surface: #ffffff;
+    --af-elevated: #eef1f6;
+    --af-border: #dce1eb;
     --af-text: #111827;
     --af-text-secondary: #4b5563;
-    --af-text-muted: #6b7280;
-    --af-accent: #5258e4;
-    --af-accent-secondary: #3b82f6;
-    --af-success: #10b981;
+    --af-accent: #5e50f0;
+    --af-cyan: #0891b2;
+    --af-success: #16a34a;
     --af-warning: #d97706;
     --af-error: #dc2626;
   }
 
   .dark {
-    /* AetherFlow Neutral Engineering Dark Palette */
-    --background: 225 11.1% 7.1%; /* #101114 */
-    --foreground: 220 20% 93.7%; /* #ECEEF2 */
+    /* AetherFlow Engineering Dark Palette */
+    --background: 223 24% 5.7%; /* #0B0D12 */
+    --foreground: 228 100% 98%; /* #F5F7FF */
 
-    --card: 225 13.8% 11.4%; /* #191B21 */
-    --card-foreground: 220 20% 93.7%; /* #ECEEF2 */
+    --card: 222 22% 11.6%; /* #171B24 */
+    --card-foreground: 228 100% 98%; /* #F5F7FF */
 
-    --popover: 227 13% 13.5%; /* #1E2027 */
-    --popover-foreground: 220 20% 93.7%; /* #ECEEF2 */
+    --popover: 221 25% 15.1%; /* #1D2330 */
+    --popover-foreground: 228 100% 98%; /* #F5F7FF */
 
-    --primary: 236.9 100% 77.3%; /* #8B91FF */
-    --primary-foreground: 225 11.1% 7.1%; /* #101114 */
+    --primary: 247 100% 74.3%; /* #8B7CFF */
+    --primary-foreground: 223 24% 5.7%; /* #0B0D12 */
 
-    --secondary: 223 14.3% 9.6%; /* #15171C */
-    --secondary-foreground: 220 20% 93.7%; /* #ECEEF2 */
+    --secondary: 222 24% 8.2%; /* #10131A */
+    --secondary-foreground: 228 100% 98%; /* #F5F7FF */
 
-    --muted: 223 14.3% 9.6%; /* #15171C */
-    --muted-foreground: 222 8.9% 62.2%; /* #969BA7 */
+    --muted: 222 24% 8.2%; /* #10131A */
+    --muted-foreground: 218 20% 69.8%; /* #A3AEC1 */
 
-    --accent: 227 13% 13.5%; /* #1E2027 */
-    --accent-foreground: 220 20% 93.7%; /* #ECEEF2 */
+    --accent: 221 25% 15.1%; /* #1D2330 */
+    --accent-foreground: 228 100% 98%; /* #F5F7FF */
 
-    --destructive: 354.4 67.8% 65.9%; /* #E36D78 */
-    --destructive-foreground: 225 11.1% 7.1%; /* #101114 */
+    --destructive: 355 85% 71.2%; /* #F47782 */
+    --destructive-foreground: 223 24% 5.7%; /* #0B0D12 */
 
-    --border: 224 11.8% 18.2%; /* #292C34 */
-    --input: 224 11.8% 18.2%; /* #292C34 */
-    --ring: 236.9 100% 77.3%; /* #8B91FF */
+    --border: 221 21% 23.7%; /* #303849 */
+    --input: 221 21% 23.7%; /* #303849 */
+    --ring: 247 100% 74.3%; /* #8B7CFF */
 
-    --af-bg: #101114;
-    --af-bg-secondary: #15171c;
-    --af-card: #191b21;
-    --af-elevated: #1e2027;
-    --af-border: #292c34;
-    --af-text: #eceef2;
-    --af-text-secondary: #969ba7;
-    --af-text-muted: #696f7c;
-    --af-accent: #8b91ff;
-    --af-accent-secondary: #6d9eff;
-    --af-success: #38b98a;
-    --af-warning: #e6ad62;
-    --af-error: #e36d78;
+    --af-bg: #0b0d12;
+    --af-sidebar: #10131a;
+    --af-surface: #171b24;
+    --af-elevated: #1d2330;
+    --af-border: #303849;
+    --af-text: #f5f7ff;
+    --af-text-secondary: #a3aec1;
+    --af-accent: #8b7cff;
+    --af-cyan: #45b8d5;
+    --af-success: #35c995;
+    --af-warning: #f0b45e;
+    --af-error: #f47782;
   }
 }
 
@@ -106,87 +104,94 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    @apply bg-background text-foreground antialiased selection:bg-primary/25 selection:text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
   }
 }
 
-/* Header & Surface Styles (Restrained, minimal translucency) */
 .glass-header {
-  background: rgba(248, 249, 252, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(248, 249, 252, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .dark .glass-header {
-  background: rgba(16, 17, 20, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(11, 13, 18, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .glass-panel {
-  background: var(--af-card);
+  background: var(--af-surface);
   border: 1px solid var(--af-border);
 }
 
-/* Subtle Engineering Grid Backgrounds */
+/* Precision Engineering Canvas Grids */
 .bg-grid-pattern {
-  background-size: 28px 28px;
+  background-size: 24px 24px;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(48, 56, 73, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 56, 73, 0.14) 1px, transparent 1px);
 }
 
 .dark .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(236, 238, 242, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(236, 238, 242, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(48, 56, 73, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 56, 73, 0.25) 1px, transparent 1px);
 }
 
 .bg-dots-pattern {
-  background-image: radial-gradient(rgba(139, 145, 255, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(163, 174, 193, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-/* React Flow Canvas Theme overrides */
+/* React Flow Canvas Overrides */
 .react-flow__background {
   background-color: transparent !important;
 }
 
 .react-flow__edge-path {
-  stroke: hsl(var(--primary)) !important;
-  stroke-width: 2 !important;
+  stroke: var(--af-accent) !important;
+  stroke-width: 1.75 !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--af-cyan) !important;
+  stroke-width: 2.25 !important;
 }
 
 .react-flow__handle {
-  width: 10px !important;
-  height: 10px !important;
+  width: 9px !important;
+  height: 9px !important;
   border-radius: 50% !important;
-  background-color: hsl(var(--primary)) !important;
-  border: 2px solid hsl(var(--background)) !important;
-  transition: transform 0.15s ease;
+  background-color: var(--af-accent) !important;
+  border: 2px solid var(--af-bg) !important;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .react-flow__handle:hover {
   transform: scale(1.25);
+  background-color: var(--af-cyan) !important;
 }
 
 .react-flow__controls {
-  background-color: hsl(var(--card)) !important;
-  border: 1px solid hsl(var(--border)) !important;
-  border-radius: 0.5rem !important;
+  background-color: var(--af-surface) !important;
+  border: 1px solid var(--af-border) !important;
+  border-radius: 8px !important;
   overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
 }
 
 .react-flow__controls-button {
-  background-color: hsl(var(--card)) !important;
-  color: hsl(var(--foreground)) !important;
-  fill: hsl(var(--foreground)) !important;
-  border-bottom: 1px solid hsl(var(--border)) !important;
+  background-color: var(--af-surface) !important;
+  color: var(--af-text-secondary) !important;
+  fill: var(--af-text-secondary) !important;
+  border-bottom: 1px solid var(--af-border) !important;
 }
 
 .react-flow__controls-button:hover {
-  background-color: hsl(var(--muted)) !important;
+  background-color: var(--af-elevated) !important;
+  color: var(--af-text) !important;
 }
 
 .react-flow__controls-button svg {
@@ -194,18 +199,19 @@
 }
 
 .react-flow__minimap {
-  background-color: hsl(var(--card)) !important;
-  border: 1px solid hsl(var(--border)) !important;
-  border-radius: 0.5rem !important;
+  background-color: var(--af-sidebar) !important;
+  border: 1px solid var(--af-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
 }
 
 .react-flow__minimap-mask {
-  fill: hsl(var(--background) / 0.72) !important;
+  fill: rgba(11, 13, 18, 0.72) !important;
 }
 
 .react-flow__minimap-node {
-  fill: hsl(var(--primary) / 0.45) !important;
-  stroke: hsl(var(--primary)) !important;
+  fill: rgba(139, 124, 255, 0.45) !important;
+  stroke: var(--af-accent) !important;
 }
 
 /* Custom refined scrollbars */
@@ -217,9 +223,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.2);
+  background: rgba(163, 174, 193, 0.2);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.35);
+  background: rgba(163, 174, 193, 0.35);
 }

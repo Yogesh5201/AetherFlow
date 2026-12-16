@@ -89,16 +89,16 @@ export function InteractiveWorkflowCenterpiece() {
   const isCompleted = currentStep >= STEPS.length;
 
   return (
-    <div className="w-full rounded-xl border border-border bg-card overflow-hidden">
+    <div className="w-full rounded-lg border border-border bg-card overflow-hidden shadow-lg shadow-black/25">
       {/* Simulation Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between px-5 py-3.5 border-b border-border bg-secondary gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-2 w-2 rounded-full bg-[#38B98A]" />
-          <span className="text-xs font-semibold tracking-tight text-foreground font-mono">
-            DAG Execution Simulator
+      <div className="flex flex-wrap items-center justify-between px-4 py-2.5 border-b border-border bg-secondary gap-2">
+        <div className="flex items-center gap-2">
+          <span className="flex h-2 w-2 rounded-full bg-[#35C995]" />
+          <span className="text-xs font-medium text-foreground font-mono">
+            dag-runtime-trace
           </span>
           <Badge variant="outline" className="text-[10px] font-mono">
-            Kahn&apos;s Topological Order
+            O(V + E)
           </Badge>
         </div>
 
@@ -131,36 +131,31 @@ export function InteractiveWorkflowCenterpiece() {
       </div>
 
       {/* Natural Language Instruction Bar */}
-      <div className="px-5 py-4 border-b border-border bg-background/50">
-        <div className="flex items-start gap-3">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent border border-border text-primary shrink-0 mt-0.5">
-            <Sparkles className="h-3.5 w-3.5" />
-          </div>
-          <div>
-            <div className="text-[11px] font-medium text-muted-foreground font-mono">
-              Natural language specification
-            </div>
-            <p className="text-xs sm:text-sm font-medium text-foreground mt-0.5">
-              &ldquo;Every morning at 8:00 AM, ingest latest Stripe revenue metrics, generate an executive digest with AI, and post to leadership on Telegram.&rdquo;
-            </p>
-          </div>
+      <div className="px-4 py-3 border-b border-border bg-background/60">
+        <div className="flex items-start gap-2.5">
+          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-popover border border-border text-[#45B8D5] shrink-0 mt-0.5">
+            PROMPT
+          </span>
+          <p className="text-xs text-foreground leading-relaxed">
+            &ldquo;Every morning at 8:00 AM, ingest latest Stripe revenue metrics, generate an executive digest with AI, and post to leadership on Telegram.&rdquo;
+          </p>
         </div>
       </div>
 
       {/* Visual Connected DAG Canvas */}
-      <div className="p-5 md:p-7 bg-grid-pattern relative overflow-x-auto">
-        <div className="min-w-[700px] flex items-center justify-between relative py-5">
+      <div className="p-4 sm:p-5 bg-grid-pattern relative overflow-x-auto">
+        <div className="min-w-[540px] grid grid-cols-4 gap-3 relative py-3">
           {/* Subtle connection track behind nodes */}
-          <div className="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-[1.5px] bg-border z-0" />
+          <div className="absolute left-10 right-10 top-1/2 -translate-y-1/2 h-[1.5px] bg-border z-0" />
 
-          {/* Animated active pulse wire */}
+          {/* Animated active progress wire */}
           <motion.div
-            className="absolute left-8 top-1/2 -translate-y-1/2 h-[1.5px] bg-primary z-0"
+            className="absolute left-10 top-1/2 -translate-y-1/2 h-[1.5px] bg-[#45B8D5] z-0"
             initial={{ width: "0%" }}
             animate={{
-              width: `${(Math.min(currentStep, STEPS.length - 1) / (STEPS.length - 1)) * 90}%`,
+              width: `${(Math.min(currentStep, STEPS.length - 1) / (STEPS.length - 1)) * 84}%`,
             }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
+            transition={{ duration: 0.45, ease: "easeInOut" }}
           />
 
           {/* Connected Steps */}
@@ -179,23 +174,21 @@ export function InteractiveWorkflowCenterpiece() {
               >
                 {/* Node Card */}
                 <motion.div
-                  animate={{
-                    y: isCurrent ? -2 : 0,
-                  }}
+                  animate={{ y: isCurrent ? -2 : 0 }}
                   transition={{ duration: 0.15 }}
-                  className={`w-40 rounded-xl border p-3.5 transition-colors text-left bg-card ${
+                  className={`w-full rounded-lg border p-2.5 transition-colors text-left bg-card ${
                     isCurrent
-                      ? "border-primary ring-1 ring-primary/40"
+                      ? "border-primary ring-1 ring-primary/40 bg-popover"
                       : isPassed
-                      ? "border-[#38B98A]/50 hover:border-[#38B98A]"
-                      : "border-border hover:border-[#3A3E4A] opacity-80"
+                      ? "border-[#35C995]/50 hover:border-[#35C995]"
+                      : "border-border hover:border-muted-foreground/40 opacity-85"
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center justify-between mb-1.5">
                     <div
-                      className={`flex h-7 w-7 items-center justify-center rounded-lg ${
+                      className={`flex h-6 w-6 items-center justify-center rounded-md ${
                         isPassed
-                          ? "bg-[#38B98A]/10 text-[#38B98A]"
+                          ? "bg-[#35C995]/15 text-[#35C995]"
                           : isCurrent
                           ? "bg-primary text-primary-foreground"
                           : "bg-secondary text-muted-foreground"
@@ -204,34 +197,33 @@ export function InteractiveWorkflowCenterpiece() {
                       {isPassed ? (
                         <CheckCircle2 className="h-3.5 w-3.5" />
                       ) : (
-                        <Icon className="h-3.5 w-3.5" />
+                        <Icon className="h-3 w-3" />
                       )}
                     </div>
 
                     <span
-                      className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-semibold ${
+                      className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-medium ${
                         isPassed
-                          ? "bg-[#38B98A]/10 text-[#38B98A]"
+                          ? "bg-[#35C995]/15 text-[#35C995]"
                           : isCurrent
                           ? "bg-primary/15 text-primary"
-                          : "bg-secondary text-[#696F7C]"
+                          : "bg-secondary text-muted-foreground"
                       }`}
                     >
-                      {isPassed ? "DONE" : isCurrent ? "ACTIVE" : "QUEUED"}
+                      {isPassed ? "OK" : isCurrent ? "RUN" : "WAIT"}
                     </span>
                   </div>
 
-                  <div className="font-semibold text-xs text-foreground truncate">
+                  <div className="font-medium text-[11px] text-foreground truncate">
                     {step.label}
                   </div>
-                  <div className="text-[10px] text-muted-foreground font-mono truncate mt-0.5">
+                  <div className="text-[9px] text-muted-foreground font-mono truncate mt-0.5">
                     {step.badge}
                   </div>
                 </motion.div>
 
-                {/* Node Subtitle */}
-                <span className="text-[10px] text-muted-foreground mt-2 font-mono">
-                  Step 0{idx + 1}
+                <span className="text-[9px] text-muted-foreground mt-1.5 font-mono">
+                  node-{idx + 1}
                 </span>
               </div>
             );
@@ -240,33 +232,31 @@ export function InteractiveWorkflowCenterpiece() {
       </div>
 
       {/* Step Inspector & Evidence Panel */}
-      <div className="border-t border-border p-5 bg-card flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex items-start gap-3 max-w-xl">
-          <Terminal className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-          <div className="space-y-1">
+      <div className="border-t border-border p-4 bg-secondary flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+          <Terminal className="h-3.5 w-3.5 text-[#45B8D5] shrink-0 mt-0.5" />
+          <div className="space-y-1 min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-foreground">
-                Inspection: {STEPS[selectedStep].label}
+              <span className="text-[11px] font-medium text-foreground truncate">
+                {STEPS[selectedStep].label}
               </span>
               <Badge variant="outline" className="text-[9px] font-mono">
                 {STEPS[selectedStep].type}
               </Badge>
             </div>
-            <pre className="text-[11px] font-mono text-muted-foreground overflow-x-auto bg-muted/40 p-2 rounded border border-border">
+            <pre className="text-[10px] font-mono text-muted-foreground overflow-x-auto bg-background px-2.5 py-1.5 rounded-md border border-border">
               {JSON.stringify(STEPS[selectedStep].detail, null, 2)}
             </pre>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="text-right">
-            <span className="text-[10px] text-muted-foreground uppercase font-mono block">
-              Simulated State
-            </span>
-            <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 font-mono">
-              {isCompleted ? "Execution Complete (1.42s)" : `Step ${currentStep + 1} of ${STEPS.length} Running`}
-            </span>
-          </div>
+        <div className="text-left sm:text-right shrink-0">
+          <span className="text-[10px] text-muted-foreground font-mono block">
+            Execution State
+          </span>
+          <span className="text-xs font-medium text-[#35C995] font-mono">
+            {isCompleted ? "Succeeded · 1.42s" : `Step ${currentStep + 1}/${STEPS.length} active`}
+          </span>
         </div>
       </div>
     </div>

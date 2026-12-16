@@ -10,12 +10,12 @@ export function Logomark({ className = "h-8 w-8", size = 32 }) {
     >
       <defs>
         <linearGradient id="af-grad-1" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8B91FF" />
-          <stop offset="100%" stopColor="#6D9EFF" />
+          <stop offset="0%" stopColor="#8B7CFF" />
+          <stop offset="100%" stopColor="#45B8D5" />
         </linearGradient>
         <linearGradient id="af-pulse" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ECEEF2" />
-          <stop offset="100%" stopColor="#8B91FF" />
+          <stop offset="0%" stopColor="#F5F7FF" />
+          <stop offset="100%" stopColor="#8B7CFF" />
         </linearGradient>
       </defs>
 
@@ -30,19 +30,19 @@ export function Logomark({ className = "h-8 w-8", size = 32 }) {
       />
       <path
         d="M24 8 C 18 8, 18 16, 12 16 C 6 16, 6 24, 8 24"
-        stroke="#6D9EFF"
+        stroke="#45B8D5"
         strokeWidth="2.25"
         strokeLinecap="round"
         fill="none"
-        opacity="0.4"
+        opacity="0.45"
       />
 
       {/* Orchestration nodes */}
-      <circle cx="8" cy="8" r="3.25" fill="#8B91FF" stroke="#101114" strokeWidth="1.5" />
-      <circle cx="24" cy="8" r="2.75" fill="#6D9EFF" stroke="#101114" strokeWidth="1.25" />
-      <circle cx="16" cy="16" r="3.75" fill="url(#af-pulse)" stroke="#101114" strokeWidth="1.5" />
-      <circle cx="8" cy="24" r="2.75" fill="#6D9EFF" stroke="#101114" strokeWidth="1.25" />
-      <circle cx="24" cy="24" r="3.25" fill="#8B91FF" stroke="#101114" strokeWidth="1.5" />
+      <circle cx="8" cy="8" r="3.25" fill="#8B7CFF" stroke="#0B0D12" strokeWidth="1.5" />
+      <circle cx="24" cy="8" r="2.75" fill="#45B8D5" stroke="#0B0D12" strokeWidth="1.25" />
+      <circle cx="16" cy="16" r="3.75" fill="url(#af-pulse)" stroke="#0B0D12" strokeWidth="1.5" />
+      <circle cx="8" cy="24" r="2.75" fill="#45B8D5" stroke="#0B0D12" strokeWidth="1.25" />
+      <circle cx="24" cy="24" r="3.25" fill="#8B7CFF" stroke="#0B0D12" strokeWidth="1.5" />
     </svg>
   );
 }

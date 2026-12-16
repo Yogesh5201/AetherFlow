@@ -142,21 +142,21 @@ export default function DashboardOverviewPage() {
   const failedRuns = Array.from(latestRunByWorkflow.values()).filter((e) => e.status === "FAILED");
 
   return (
-    <div className="space-y-6 font-sans animate-in fade-in-50 duration-200">
+    <div className="space-y-5 font-sans">
       {/* Operational Header Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-1">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+            <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
               Command Studio
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#38B98A]/10 text-[#38B98A] text-[11px] font-mono font-medium border border-[#38B98A]/25 whitespace-nowrap shrink-0">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38B98A] shrink-0" />
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#35C995]/10 text-[#35C995] text-[11px] font-mono border border-[#35C995]/25 whitespace-nowrap shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#35C995] shrink-0" />
               Engine Online
             </span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Topological DAG scheduler, step telemetry, and pipeline execution runs.
+            Synthesize DAG pipelines, dispatch executions, and monitor runtime telemetry.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -164,15 +164,15 @@ export default function DashboardOverviewPage() {
             <Button
               size="sm"
               variant="outline"
-              className="gap-1.5 text-xs font-semibold h-8 border-border hover:bg-muted/50"
+              className="gap-1.5 text-xs h-8"
               title="Manage authenticated integrations and credentials"
             >
-              <Puzzle className="h-3.5 w-3.5 text-primary" />
+              <Puzzle className="h-3.5 w-3.5 text-[#45B8D5]" />
               <span>Integrations</span>
             </Button>
           </Link>
           <Link href="/app/workflows/new">
-            <Button size="sm" className="gap-1.5 shadow-xs text-xs font-semibold h-8">
+            <Button size="sm" className="gap-1.5 text-xs font-semibold h-8">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Create Pipeline</span>
             </Button>
@@ -180,83 +180,129 @@ export default function DashboardOverviewPage() {
         </div>
       </div>
 
-      {/* Compact Automation Quick Start */}
-      {showOnboarding && (
-        <div className="relative rounded-xl border border-border bg-card p-3.5 sm:p-4">
-          <div className="flex items-center justify-between gap-3 mb-2.5">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
-              <h2 className="text-xs font-semibold text-foreground">
-                Automation Quick Start
-              </h2>
-              <span className="hidden md:inline text-[11px] text-muted-foreground">
-                — Configure connectors, synthesize a DAG, and run with explicit confirmation.
+      {/* Integrated Command Bar (Natural Language AST Synthesizer) */}
+      <div className="rounded-lg border border-border bg-card overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-secondary">
+          <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+            <Terminal className="h-3.5 w-3.5 text-[#45B8D5]" />
+            <span>Natural Language AST Synthesizer</span>
+          </div>
+          <span className="hidden sm:inline text-[11px] font-mono text-muted-foreground">
+            Enter to compile graph
+          </span>
+        </div>
+
+        <div className="p-3.5 sm:p-4 space-y-2.5">
+          <form onSubmit={handleGenerateWorkflow} className="flex flex-col sm:flex-row gap-2">
+            <div className="relative flex-1 flex items-center rounded-md border border-border bg-background focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/40 transition-colors">
+              <span className="pl-3 pr-2 text-[10px] font-mono text-[#45B8D5] select-none shrink-0">
+                AST &gt;
               </span>
+              <input
+                type="text"
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                placeholder="Every Friday at 5 PM, read data from my spreadsheet, generate a report, and email it to me"
+                className="w-full bg-transparent pr-3 py-2 text-xs text-foreground outline-none placeholder:text-muted-foreground/60"
+              />
             </div>
-            <button
-              onClick={() => setShowOnboarding(false)}
-              className="text-muted-foreground hover:text-foreground text-xs px-1.5 py-0.5 rounded hover:bg-accent transition-colors"
-              title="Dismiss guide"
-              aria-label="Dismiss guide"
+            <Button
+              type="submit"
+              disabled={generating || !prompt.trim()}
+              className="rounded-md px-4 font-semibold text-xs gap-1.5 shrink-0 h-9"
             >
-              ✕
-            </button>
+              {generating ? (
+                <>
+                  <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
+                  <span>Compiling...</span>
+                </>
+              ) : (
+                <>
+                  <span>Synthesize Pipeline</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </>
+              )}
+            </Button>
+          </form>
+
+          {promptError && (
+            <div className="rounded-md border border-[#F47782]/35 bg-[#F47782]/10 p-2.5 text-xs text-[#F47782] font-medium flex items-center gap-2">
+              <XCircle className="h-4 w-4 shrink-0" />
+              <span>{promptError}</span>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="text-[10px] font-mono text-muted-foreground">Examples:</span>
+            {[
+              "Read spreadsheet rows every Friday and email me a PDF digest",
+              "Send me a Telegram message every morning with weather and news",
+              "When lead webhook arrives, filter score > 70 and alert Discord",
+            ].map((s, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setPrompt(s)}
+                className="rounded-md border border-border bg-secondary px-2 py-0.5 text-[11px] hover:border-primary/50 hover:text-foreground transition-colors truncate max-w-xs"
+              >
+                {s}
+              </button>
+            ))}
           </div>
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            <div className="flex items-center gap-2.5 rounded-lg border border-border bg-secondary/70 px-3 py-2 text-xs min-w-0">
-              <div className="h-5 w-5 rounded-full bg-[#38B98A]/15 text-[#38B98A] flex items-center justify-center text-[10px] font-bold shrink-0">
-                <Check className="h-3 w-3" />
-              </div>
-              <div className="min-w-0">
-                <span className="font-medium text-foreground block truncate">1. Verified Integrations</span>
-                <p className="text-[11px] text-muted-foreground truncate">AES-256-GCM encrypted credentials</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 rounded-lg border border-border bg-secondary/70 px-3 py-2 text-xs min-w-0">
-              <div className="h-5 w-5 rounded-full bg-primary/15 text-primary flex items-center justify-center text-[10px] font-mono font-semibold shrink-0">
-                2
-              </div>
-              <div className="min-w-0">
-                <span className="font-medium text-foreground block truncate">2. Compile Workflow</span>
-                <p className="text-[11px] text-muted-foreground truncate">Prompt AST or visual DAG canvas</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 rounded-lg border border-border bg-secondary/70 px-3 py-2 text-xs min-w-0">
-              <div className="h-5 w-5 rounded-full bg-accent text-muted-foreground flex items-center justify-center text-[10px] font-mono font-semibold shrink-0">
-                3
-              </div>
-              <div className="min-w-0">
-                <span className="font-medium text-foreground block truncate">3. Explicit Execution</span>
-                <p className="text-[11px] text-muted-foreground truncate">Test Run or live run with cancel</p>
-              </div>
-            </div>
+      {/* Slim Inline Quick-Start Checklist Strip (Zero Nested Boxes) */}
+      {showOnboarding && (
+        <div className="rounded-lg border border-border bg-secondary px-4 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs min-w-0">
+            <span className="font-mono text-[11px] text-primary font-medium shrink-0">
+              Quick Start
+            </span>
+            <span className="flex items-center gap-1.5 text-muted-foreground">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#35C995] shrink-0" />
+              <span>1. Connect encrypted integrations</span>
+            </span>
+            <span className="flex items-center gap-1.5 text-muted-foreground">
+              <span className="text-[10px] font-mono text-foreground font-semibold">02</span>
+              <span>Synthesize or edit DAG</span>
+            </span>
+            <span className="flex items-center gap-1.5 text-muted-foreground">
+              <span className="text-[10px] font-mono text-foreground font-semibold">03</span>
+              <span>Validate via Test Run or Run Live</span>
+            </span>
           </div>
+          <button
+            onClick={() => setShowOnboarding(false)}
+            className="text-muted-foreground hover:text-foreground text-xs px-1.5 py-0.5 rounded hover:bg-popover transition-colors self-end lg:self-auto shrink-0"
+            title="Dismiss guide"
+            aria-label="Dismiss guide"
+          >
+            ✕
+          </button>
         </div>
       )}
 
-      {/* High-Precision Telemetry Strip */}
-      <div className="rounded-xl border border-border bg-card overflow-hidden">
+      {/* Unified Telemetry Bar */}
+      <div className="rounded-lg border border-border bg-card overflow-hidden">
         <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
-          <div className="p-4 space-y-1">
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] font-mono">Total Runs</span>
-              <Clock className="h-3.5 w-3.5 text-[#696F7C]" />
+          <div className="px-4 py-3 space-y-0.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+              <span>Total Runs</span>
+              <Clock className="h-3.5 w-3.5 text-muted-foreground" />
             </div>
-            <div className="text-2xl font-semibold font-mono text-foreground tabular-nums">
+            <div className="text-xl font-semibold font-mono text-foreground tabular-nums">
               {loading ? "—" : data.analytics?.totalExecutions || 0}
             </div>
             <p className="text-[11px] text-muted-foreground">Registered DAG runs</p>
           </div>
 
-          <div className="p-4 space-y-1">
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] font-mono">Success Rate</span>
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#38B98A]" />
+          <div className="px-4 py-3 space-y-0.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+              <span>Success Rate</span>
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#35C995]" />
             </div>
-            <div className="text-2xl font-semibold font-mono text-[#38B98A] tabular-nums">
+            <div className="text-xl font-semibold font-mono text-[#35C995] tabular-nums">
               {loading ? "—" : data.analytics ? `${data.analytics.successRate}%` : "100%"}
             </div>
             <p className="text-[11px] text-muted-foreground">
@@ -264,102 +310,34 @@ export default function DashboardOverviewPage() {
             </p>
           </div>
 
-          <div className="p-4 space-y-1">
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] font-mono">Avg Latency</span>
-              <TrendingUp className="h-3.5 w-3.5 text-[#6D9EFF]" />
+          <div className="px-4 py-3 space-y-0.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+              <span>Avg Latency</span>
+              <TrendingUp className="h-3.5 w-3.5 text-[#45B8D5]" />
             </div>
-            <div className="text-2xl font-semibold font-mono text-foreground tabular-nums">
+            <div className="text-xl font-semibold font-mono text-foreground tabular-nums">
               {loading ? "—" : formatDuration(data.analytics?.avgDurationMs || 0)}
             </div>
-            <p className="text-[11px] text-muted-foreground">Topological execution speed</p>
+            <p className="text-[11px] text-muted-foreground">Topological step speed</p>
           </div>
 
-          <div className="p-4 space-y-1">
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-[11px] font-mono">Cron Daemons</span>
+          <div className="px-4 py-3 space-y-0.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+              <span>Cron Daemons</span>
               <Calendar className="h-3.5 w-3.5 text-primary" />
             </div>
-            <div className="text-2xl font-semibold font-mono text-foreground tabular-nums">
+            <div className="text-xl font-semibold font-mono text-foreground tabular-nums">
               {loading ? "—" : activeSchedules.length}
             </div>
-            <p className="text-[11px] text-muted-foreground">Active recurring schedules</p>
+            <p className="text-[11px] text-muted-foreground">Active recurring tasks</p>
           </div>
         </div>
       </div>
 
-      {/* Natural Language Synthesizer Prompt Bar */}
-      <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-        <div className="flex items-center justify-between mb-2.5">
-          <div className="flex items-center gap-2 text-foreground font-medium text-xs">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>Natural Language Workflow Synthesizer</span>
-          </div>
-          <span className="hidden sm:inline text-[11px] font-mono text-[#696F7C]">
-            Press Enter to compile AST
-          </span>
-        </div>
-
-        <form onSubmit={handleGenerateWorkflow} className="flex flex-col sm:flex-row gap-2.5">
-          <div className="relative flex-1">
-            <input
-              type="text"
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              placeholder="e.g. Every Friday at 5 PM, read data from my spreadsheet, generate a report, and email it to me"
-              className="w-full rounded-lg border border-border bg-secondary/70 px-3.5 py-2 text-xs text-foreground outline-none transition-colors hover:border-[#3A3E4A] focus:border-primary focus:ring-1 focus:ring-primary/40 placeholder:text-[#696F7C]"
-            />
-          </div>
-          <Button
-            type="submit"
-            disabled={generating || !prompt.trim()}
-            className="rounded-lg px-4 py-2 font-semibold text-xs gap-1.5 shrink-0 h-9"
-          >
-            {generating ? (
-              <>
-                <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
-                <span>Compiling DAG...</span>
-              </>
-            ) : (
-              <>
-                <span>Synthesize Pipeline</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </>
-            )}
-          </Button>
-        </form>
-
-        {promptError && (
-          <div className="mt-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive font-medium flex items-center gap-2">
-            <XCircle className="h-4 w-4 shrink-0" />
-            <span>{promptError}</span>
-          </div>
-        )}
-
-        {/* Suggestion Quick Tags */}
-        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="text-[10px] font-mono uppercase text-muted-foreground">Prompt Blueprints:</span>
-          {[
-            "Read spreadsheet rows every Friday and email me a PDF digest",
-            "Send me a Telegram message every morning with weather and news",
-            "When lead webhook arrives, filter score > 70 and alert Discord",
-          ].map((s, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setPrompt(s)}
-              className="rounded-lg border border-border bg-muted/40 px-2.5 py-0.5 text-[11px] hover:border-primary/50 hover:text-foreground transition-colors truncate max-w-xs"
-            >
-              &ldquo;{s}&rdquo;
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Main Dual-Column Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: Configured Workflows & Execution Feed (2 cols) */}
-        <div className="lg:col-span-2 space-y-6">
+      {/* Main Asymmetric 12-Col Operational Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Left Column: Configured Workflows & Execution Feed (7 cols) */}
+        <div className="lg:col-span-7 space-y-5">
           {/* Workflows List */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-3">
@@ -390,47 +368,44 @@ export default function DashboardOverviewPage() {
                   return (
                     <div
                       key={wf.id}
-                      className="flex items-center justify-between py-3 hover:bg-muted/30 px-2 rounded-lg transition-colors gap-3"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between py-2.5 hover:bg-popover/40 px-2 -mx-2 rounded-md transition-colors gap-2.5"
                     >
-                      <div className="flex items-start gap-3">
-                        <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
-                          <Workflow className="h-4 w-4" />
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="h-7 w-7 rounded-md bg-secondary border border-border text-primary flex items-center justify-center shrink-0">
+                          <Workflow className="h-3.5 w-3.5" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <Link
                             href={`/app/workflows/${wf.id}`}
-                            className="text-xs font-semibold hover:underline text-foreground"
+                            className="text-xs font-medium hover:text-primary transition-colors text-foreground block truncate"
                           >
                             {wf.title}
                           </Link>
-                          <div className="flex items-center gap-2 mt-0.5">
-                            <Badge variant="outline" className="text-[9px] uppercase font-mono">
-                              {wf.triggerType}
-                            </Badge>
-                            <span className="text-[10px] text-muted-foreground font-mono">
-                              Updated {formatDate(wf.updatedAt)}
-                            </span>
+                          <div className="flex items-center gap-2 mt-0.5 text-[10px] text-muted-foreground font-mono">
+                            <span className="text-[#45B8D5]">{wf.triggerType}</span>
+                            <span>·</span>
+                            <span>Updated {formatDate(wf.updatedAt)}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <Button
                           size="sm"
                           variant="outline"
                           disabled={isRunningThis}
                           onClick={() => handleQuickRun(wf.id, true)}
-                          className="text-[11px] gap-1 h-7 px-2 border-primary/30 text-primary hover:bg-primary/10 font-medium"
+                          className="text-[11px] gap-1 h-7 px-2.5"
                           title="Test Run DAG without mutating live external accounts"
                         >
-                          <FlaskConical className="h-3 w-3" />
+                          <FlaskConical className="h-3 w-3 text-[#45B8D5]" />
                           <span>Test Run</span>
                         </Button>
                         <Button
                           size="sm"
                           disabled={isRunningThis}
                           onClick={() => handleQuickRun(wf.id, false)}
-                          className="text-[11px] gap-1 h-7 px-2.5 font-medium bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs"
+                          className="text-[11px] gap-1 h-7 px-2.5 font-semibold"
                           title="Run Workflow immediately"
                         >
                           {isRunningThis ? (
@@ -476,31 +451,35 @@ export default function DashboardOverviewPage() {
                 data.executions.slice(0, 5).map((exec) => (
                   <div
                     key={exec.id}
-                    className="flex items-center justify-between py-2.5 hover:bg-muted/30 px-2 rounded-lg transition-colors gap-3"
+                    className="flex items-center justify-between py-2.5 hover:bg-popover/40 px-2 -mx-2 rounded-md transition-colors gap-3"
                   >
-                    <div className="flex items-center gap-3">
-                      {exec.status === "SUCCEEDED" ? (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                      ) : exec.status === "FAILED" ? (
-                        <XCircle className="h-4 w-4 text-destructive shrink-0" />
-                      ) : (
-                        <Clock className="h-4 w-4 text-amber-500 animate-spin shrink-0" />
-                      )}
-                      <div>
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`h-2 w-2 rounded-full shrink-0 ${
+                          exec.status === "SUCCEEDED"
+                            ? "bg-[#35C995]"
+                            : exec.status === "SIMULATED" || exec.triggeredBy === "SIMULATION"
+                            ? "bg-[#45B8D5]"
+                            : exec.status === "FAILED"
+                            ? "bg-[#F47782]"
+                            : "bg-[#F0B45E]"
+                        }`}
+                      />
+                      <div className="min-w-0">
                         <Link
                           href={`/app/executions/${exec.id}`}
-                          className="text-xs font-semibold hover:underline text-foreground"
+                          className="text-xs font-medium hover:text-primary transition-colors text-foreground block truncate"
                         >
                           {exec.workflowTitle}
                         </Link>
                         <div className="text-[10px] text-muted-foreground font-mono">
-                          {exec.triggeredBy} • {formatDate(exec.startedAt)}
+                          {exec.triggeredBy} · {formatDate(exec.startedAt)}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-muted-foreground">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
                         {formatDuration(exec.durationMs)}
                       </span>
                       <Badge
@@ -508,11 +487,11 @@ export default function DashboardOverviewPage() {
                           exec.status === "SUCCEEDED"
                             ? "success"
                             : exec.status === "SIMULATED" || exec.triggeredBy === "SIMULATION"
-                            ? "warning"
+                            ? "info"
                             : exec.status === "CANCELLED"
                             ? "secondary"
                             : exec.status === "RUNNING"
-                            ? "outline"
+                            ? "warning"
                             : "destructive"
                         }
                         className="text-[9px] font-mono"
@@ -529,8 +508,8 @@ export default function DashboardOverviewPage() {
           </Card>
         </div>
 
-        {/* Right Column: Health, Upcoming Schedules & Connectors (1 col) */}
-        <div className="space-y-6">
+        {/* Right Column: Health, Upcoming Schedules & Connectors (5 cols) */}
+        <div className="lg:col-span-5 space-y-5">
           {/* Attention Banner if failed executions exist */}
           {failedRuns.length > 0 && (
             <Card className="border-destructive/30 bg-destructive/5">
@@ -558,26 +537,34 @@ export default function DashboardOverviewPage() {
 
           {/* Upcoming Schedules */}
           <Card>
-            <CardHeader className="pb-3">
+            <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border">
               <CardTitle className="text-xs font-semibold flex items-center gap-2">
-                <Calendar className="h-3.5 w-3.5 text-primary" />
-                <span>Next Scheduled Cron Runs</span>
+                <Calendar className="h-3.5 w-3.5 text-[#45B8D5]" />
+                <span>Scheduled Daemons</span>
               </CardTitle>
+              <Link href="/app/schedules">
+                <Button variant="ghost" size="sm" className="text-xs h-6 px-1.5 font-medium">
+                  Manage
+                </Button>
+              </Link>
             </CardHeader>
-            <CardContent className="space-y-2.5 pt-0">
+            <CardContent className="divide-y divide-border pt-0">
               {loading ? (
-                <p className="text-xs text-muted-foreground">Loading active schedules...</p>
+                <p className="text-xs text-muted-foreground py-4">Loading active schedules...</p>
               ) : activeSchedules.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No recurring schedules currently active.</p>
+                <p className="text-xs text-muted-foreground py-4">No recurring schedules currently active.</p>
               ) : (
                 activeSchedules.map((s) => (
-                  <div key={s.id} className="rounded-xl border border-border p-2.5 text-xs bg-muted/20 space-y-0.5">
-                    <div className="font-semibold text-foreground truncate">{s.workflow.title}</div>
+                  <div key={s.id} className="py-2.5 text-xs space-y-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-foreground truncate">{s.workflow.title}</span>
+                      <span className="text-[10px] font-mono text-[#35C995] shrink-0">ACTIVE</span>
+                    </div>
                     <div className="text-muted-foreground font-mono text-[10px]">
-                      {s.cronExpression} • {s.timezone}
+                      {s.cronExpression} · {s.timezone}
                     </div>
                     {s.nextRunAt && (
-                      <div className="text-primary text-[10px] font-medium font-mono pt-0.5">
+                      <div className="text-[#45B8D5] text-[10px] font-mono">
                         Next: {formatDate(s.nextRunAt)}
                       </div>
                     )}
@@ -589,46 +576,47 @@ export default function DashboardOverviewPage() {
 
           {/* Connected Integrations Status */}
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-3">
+            <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border">
               <CardTitle className="text-xs font-semibold flex items-center gap-2">
                 <Puzzle className="h-3.5 w-3.5 text-primary" />
-                <span>Active Connectors</span>
+                <span>Connector Health</span>
               </CardTitle>
               <Link href="/app/integrations">
                 <Button variant="ghost" size="sm" className="text-xs h-6 px-1.5 font-medium">
-                  Manage
+                  Configure
                 </Button>
               </Link>
             </CardHeader>
-            <CardContent className="space-y-1.5 pt-0">
-              {data.integrations.map((integ) => {
-                const isConn = integ.isConnected || integ.status === "CONNECTED";
-                return (
-                  <div
-                    key={integ.id}
-                    className="flex items-center justify-between text-xs py-1.5 border-b border-border/70 last:border-0 gap-2"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <div
-                        className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                          isConn
-                            ? "bg-emerald-500 shadow-xs shadow-emerald-500/50"
-                            : "bg-muted-foreground/40"
+            <CardContent className="pt-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {data.integrations.map((integ) => {
+                  const isConn = integ.isConnected || integ.status === "CONNECTED";
+                  return (
+                    <div
+                      key={integ.id}
+                      className="flex items-center justify-between rounded-md border border-border bg-secondary px-2.5 py-1.5 text-xs gap-2"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                            isConn ? "bg-[#35C995]" : "bg-muted-foreground/40"
+                          }`}
+                        />
+                        <span className="font-medium text-foreground truncate text-[11px]">
+                          {integ.name || integ.id}
+                        </span>
+                      </div>
+                      <span
+                        className={`text-[9px] font-mono shrink-0 ${
+                          isConn ? "text-[#35C995]" : "text-muted-foreground"
                         }`}
-                      />
-                      <span className="font-medium text-foreground truncate text-xs">
-                        {integ.name || integ.id}
+                      >
+                        {isConn ? "OK" : "OFF"}
                       </span>
                     </div>
-                    <Badge
-                      variant={isConn ? "success" : "outline"}
-                      className="text-[9px] uppercase font-mono shrink-0"
-                    >
-                      {isConn ? "CONNECTED" : "INACTIVE"}
-                    </Badge>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </CardContent>
           </Card>
         </div>

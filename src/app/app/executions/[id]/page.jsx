@@ -219,41 +219,43 @@ export default function ExecutionDetailPage() {
         </div>
       </div>
 
-      {/* Observability KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-border bg-card p-3.5 space-y-0.5">
-          <span className="text-[10px] text-muted-foreground font-mono uppercase font-semibold">
-            Wall Duration
-          </span>
-          <div className="text-lg font-bold font-mono text-foreground">
-            {formatDuration(execution.durationMs)}
+      {/* Unified Execution Telemetry Strip */}
+      <div className="rounded-lg border border-border bg-card overflow-hidden">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
+          <div className="px-4 py-3 space-y-0.5">
+            <span className="text-[11px] text-muted-foreground font-mono">
+              Wall Duration
+            </span>
+            <div className="text-lg font-semibold font-mono text-foreground tabular-nums">
+              {formatDuration(execution.durationMs)}
+            </div>
           </div>
-        </div>
 
-        <div className="rounded-xl border border-border bg-card p-3.5 space-y-0.5">
-          <span className="text-[10px] text-muted-foreground font-mono uppercase font-semibold">
-            Started At
-          </span>
-          <div className="text-xs font-semibold text-foreground mt-1">
-            {formatDate(execution.startedAt)}
+          <div className="px-4 py-3 space-y-0.5">
+            <span className="text-[11px] text-muted-foreground font-mono">
+              Started At
+            </span>
+            <div className="text-xs font-medium text-foreground mt-1">
+              {formatDate(execution.startedAt)}
+            </div>
           </div>
-        </div>
 
-        <div className="rounded-xl border border-border bg-card p-3.5 space-y-0.5">
-          <span className="text-[10px] text-muted-foreground font-mono uppercase font-semibold">
-            Completed At
-          </span>
-          <div className="text-xs font-semibold text-foreground mt-1">
-            {execution.completedAt ? formatDate(execution.completedAt) : "In Progress..."}
+          <div className="px-4 py-3 space-y-0.5">
+            <span className="text-[11px] text-muted-foreground font-mono">
+              Completed At
+            </span>
+            <div className="text-xs font-medium text-foreground mt-1">
+              {execution.completedAt ? formatDate(execution.completedAt) : "In Progress..."}
+            </div>
           </div>
-        </div>
 
-        <div className="rounded-xl border border-border bg-card p-3.5 space-y-0.5">
-          <span className="text-[10px] text-muted-foreground font-mono uppercase font-semibold">
-            DAG Steps
-          </span>
-          <div className="text-lg font-bold font-mono text-foreground">
-            {execution.steps?.length || 0}
+          <div className="px-4 py-3 space-y-0.5">
+            <span className="text-[11px] text-muted-foreground font-mono">
+              DAG Steps
+            </span>
+            <div className="text-lg font-semibold font-mono text-foreground tabular-nums">
+              {execution.steps?.length || 0}
+            </div>
           </div>
         </div>
       </div>
@@ -273,13 +275,13 @@ export default function ExecutionDetailPage() {
 
       {/* Test Run / Simulation Banner */}
       {(execution.status === "SIMULATED" || execution.triggeredBy === "SIMULATION") && (
-        <div className="rounded-xl border border-primary/30 bg-primary/10 p-4 text-xs space-y-1.5 animate-in fade-in-50">
-          <div className="flex items-center gap-2 font-semibold text-primary">
-            <FlaskConical className="h-4 w-4 text-primary" />
-            <span>Test Run / Verification Mode Active</span>
+        <div className="rounded-lg border border-[#45B8D5]/30 bg-[#45B8D5]/10 px-4 py-3 text-xs space-y-1">
+          <div className="flex items-center gap-2 font-medium text-[#45B8D5]">
+            <FlaskConical className="h-4 w-4 shrink-0" />
+            <span>Test Run Mode Active</span>
           </div>
           <p className="text-muted-foreground leading-relaxed">
-            This workflow was executed in <strong>Test Run Mode</strong>. The topological order, node execution pipeline, and variable token interpolation (<code className="text-foreground font-mono font-medium">{"{{node.output.*}}"}</code>) were validated without mutating live external accounts or consuming third-party API quotas.
+            Topological order, node dispatch, and token interpolation (<code className="text-foreground font-mono">{"{{node.output.*}}"}</code>) were validated without mutating live external accounts.
           </p>
         </div>
       )}
@@ -325,21 +327,21 @@ export default function ExecutionDetailPage() {
                 <button
                   key={step.id}
                   onClick={() => setSelectedStep(step)}
-                  className={`w-full flex items-center justify-between rounded-lg p-2.5 text-left text-xs transition-all border ${
+                  className={`w-full flex items-center justify-between rounded-md p-2.5 text-left text-xs transition-colors border ${
                     isSelected
-                      ? "border-primary bg-primary/10 text-foreground shadow-2xs font-semibold"
-                      : "border-border bg-card hover:bg-muted/40 text-muted-foreground"
+                      ? "border-primary bg-popover text-foreground font-medium"
+                      : "border-border bg-secondary/50 hover:bg-popover/60 text-muted-foreground"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 overflow-hidden">
                     {step.status === "SUCCEEDED" ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#35C995] shrink-0" />
                     ) : step.status === "CANCELLED" ? (
-                      <StopCircle className="h-4 w-4 text-amber-500 shrink-0" />
+                      <StopCircle className="h-3.5 w-3.5 text-[#F0B45E] shrink-0" />
                     ) : step.status === "RUNNING" ? (
-                      <Loader2 className="h-4 w-4 text-primary animate-spin shrink-0" />
+                      <Loader2 className="h-3.5 w-3.5 text-[#45B8D5] animate-spin shrink-0" />
                     ) : (
-                      <XCircle className="h-4 w-4 text-destructive shrink-0" />
+                      <XCircle className="h-3.5 w-3.5 text-[#F47782] shrink-0" />
                     )}
                     <div className="flex flex-col overflow-hidden text-left">
                       <span className="text-xs font-medium text-foreground truncate">
@@ -439,22 +441,22 @@ export default function ExecutionDetailPage() {
 
                 {/* Input Parameters */}
                 <div>
-                  <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1.5">
-                    <FileCode className="h-3.5 w-3.5 text-primary" />
+                  <div className="flex items-center gap-1.5 font-medium text-foreground mb-1.5">
+                    <FileCode className="h-3.5 w-3.5 text-[#45B8D5]" />
                     <span>Interpolated Input Parameters</span>
                   </div>
-                  <pre className="rounded-lg border border-border bg-muted/40 p-3 font-mono text-[11px] overflow-x-auto text-foreground leading-relaxed">
+                  <pre className="rounded-md border border-border bg-background p-3 font-mono text-[11px] overflow-x-auto text-foreground leading-relaxed">
                     {JSON.stringify(selectedStep.input || {}, null, 2)}
                   </pre>
                 </div>
 
                 {/* Output Evidence */}
                 <div>
-                  <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1.5">
-                    <Terminal className="h-3.5 w-3.5 text-emerald-500" />
-                    <span>Step Output & Verification Evidence</span>
+                  <div className="flex items-center gap-1.5 font-medium text-foreground mb-1.5">
+                    <Terminal className="h-3.5 w-3.5 text-[#35C995]" />
+                    <span>Step Output &amp; Verification Evidence</span>
                   </div>
-                  <pre className="rounded-lg border border-border bg-muted/40 p-3 font-mono text-[11px] overflow-x-auto text-foreground leading-relaxed">
+                  <pre className="rounded-md border border-border bg-background p-3 font-mono text-[11px] overflow-x-auto text-foreground leading-relaxed">
                     {JSON.stringify(selectedStep.output || {}, null, 2)}
                   </pre>
                 </div>

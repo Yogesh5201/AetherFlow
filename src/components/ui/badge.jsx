@@ -10,17 +10,19 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-primary text-primary-foreground",
         secondary:
-          "border-border bg-secondary text-secondary-foreground",
+          "border-border bg-popover text-muted-foreground",
         destructive:
-          "border-[#E36D78]/25 bg-[#E36D78]/10 text-[#c93f4d] dark:text-[#E36D78]",
+          "border-[#F47782]/30 bg-[#F47782]/10 text-[#c93f4d] dark:text-[#F47782]",
         success:
-          "border-[#38B98A]/25 bg-[#38B98A]/10 text-[#1b8a62] dark:text-[#38B98A]",
+          "border-[#35C995]/30 bg-[#35C995]/10 text-[#1b8a62] dark:text-[#35C995]",
         warning:
-          "border-[#E6AD62]/30 bg-[#E6AD62]/10 text-[#b4731e] dark:text-[#E6AD62]",
+          "border-[#F0B45E]/30 bg-[#F0B45E]/10 text-[#b4731e] dark:text-[#F0B45E]",
+        info:
+          "border-[#45B8D5]/30 bg-[#45B8D5]/10 text-[#0e7490] dark:text-[#45B8D5]",
         outline:
-          "border-border bg-secondary/70 text-muted-foreground",
+          "border-border bg-secondary text-muted-foreground",
         indigo:
-          "border-primary/25 bg-primary/10 text-primary",
+          "border-primary/30 bg-primary/10 text-primary",
       },
     },
     defaultVariants: {
@@ -36,9 +38,10 @@ function Badge({ className, variant, dot = false, ...props }) {
         <span
           className={cn(
             "h-1.5 w-1.5 rounded-full shrink-0",
-            variant === "success" && "bg-[#38B98A]",
-            variant === "destructive" && "bg-[#E36D78]",
-            variant === "warning" && "bg-[#E6AD62]",
+            variant === "success" && "bg-[#35C995]",
+            variant === "destructive" && "bg-[#F47782]",
+            variant === "warning" && "bg-[#F0B45E]",
+            variant === "info" && "bg-[#45B8D5]",
             variant === "indigo" && "bg-primary",
             (!variant || variant === "default") && "bg-primary-foreground",
             variant === "secondary" && "bg-muted-foreground",
