@@ -4,6 +4,16 @@ import { getSessionUser } from "@/lib/auth.js";
 import { encrypt, decrypt } from "@/lib/crypto.js";
 import { INTEGRATION_REGISTRY } from "@/lib/integrations/registry.js";
 
+export const dynamic = "force-dynamic";
+
+function sanitizeCredentials(raw = {}) {
+  const cleaned = {};
+  for (const [k, v] of Object.entries(raw || {})) {
+    cleaned[k] = typeof v === "string" ? v.trim() : v;
+  }
+  return cleaned;
+}
+
 export async function GET() {
   try {
     const user = await getSessionUser();
@@ -79,16 +89,30 @@ export async function POST(request) {
       return NextResponse.json({ error: "Missing required 'provider' parameter." }, { status: 400 });
     }
 
-    const reg = INTEGRATION_REGISTRY[provider.toLowerCase()];
+    const normalizedProvider = provider.toLowerCase();
+    const reg = INTEGRATION_REGISTRY[normalizedProvider];
     if (!reg) {
       return NextResponse.json({ error: `Provider "${provider}" is not recognized in integration registry.` }, { status: 400 });
     }
 
+    const cleanCredentials = sanitizeCredentials(credentials);
+
     if (action === "TEST") {
-      const health = await reg.checkStatus(credentials);
+      let credsToTest = cleanCredentials;
+      if (Object.keys(credsToTest).length === 0) {
+        const savedRecord = await prisma.integration.findFirst({
+          where: { userId, provider: normalizedProvider },
+        });
+        if (savedRecord?.credentials) {
+          try {
+            credsToTest = decrypt(savedRecord.credentials) || {};
+          } catch (_) {}
+        }
+      }
+      const health = await reg.checkStatus(credsToTest);
       return NextResponse.json({
         success: health.connected,
-        provider,
+        provider: normalizedProvider,
         message: health.message,
         error: !health.connected ? health.message : null,
       });
@@ -98,7 +122,7 @@ export async function POST(request) {
       await prisma.integration.deleteMany({
         where: {
           userId,
-          provider: provider.toLowerCase(),
+          provider: normalizedProvider,
         },
       });
       return NextResponse.json({
@@ -107,17 +131,36 @@ export async function POST(request) {
       });
     }
 
+    // Validate required fields before checking external health
+    for (const field of reg.configFields || []) {
+      if (field.required && !cleanCredentials[field.key]) {
+        return NextResponse.json(
+          { error: `${field.label} is required.` },
+          { status: 400 }
+        );
+      }
+    }
+
     // Test credentials before saving
-    const health = await reg.checkStatus(credentials);
+    const health = await reg.checkStatus(cleanCredentials);
+    if (!health.connected) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: health.message || `Failed to verify ${reg.name} credentials.`,
+        },
+        { status: 400 }
+      );
+    }
 
     // Encrypt credentials before persisting
-    const encryptedCreds = encrypt(credentials);
+    const encryptedCreds = encrypt(cleanCredentials);
 
     // Upsert integration record
     const existing = await prisma.integration.findFirst({
       where: {
         userId,
-        provider: provider.toLowerCase(),
+        provider: normalizedProvider,
       },
     });
 
@@ -128,7 +171,7 @@ export async function POST(request) {
         data: {
           name: name || reg.name,
           credentials: encryptedCreds,
-          status: health.connected ? "CONNECTED" : "ERROR",
+          status: "CONNECTED",
           lastSyncAt: new Date(),
         },
       });
@@ -136,10 +179,10 @@ export async function POST(request) {
       integration = await prisma.integration.create({
         data: {
           userId,
-          provider: provider.toLowerCase(),
+          provider: normalizedProvider,
           name: name || reg.name,
           credentials: encryptedCreds,
-          status: health.connected ? "CONNECTED" : "ERROR",
+          status: "CONNECTED",
           lastSyncAt: new Date(),
         },
       });

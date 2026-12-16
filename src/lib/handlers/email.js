@@ -115,11 +115,11 @@ export async function handleSendEmail(config, context) {
   const rawContent = html || text;
   const wrappedHtml = wrapInEmailTemplate(rawContent, mailSubject);
 
-  // 1. Try Resend API if RESEND_API_KEY is available
-  const resendApiKey = process.env.RESEND_API_KEY;
+  // 1. Try Resend API if resendApiKey (from Integrations) or RESEND_API_KEY is available
+  const resendApiKey = config.resendApiKey || config.apiKey || process.env.RESEND_API_KEY;
   if (resendApiKey) {
     try {
-      let fromAddress = from || process.env.RESEND_FROM || "onboarding@resend.dev";
+      let fromAddress = from || config.fromEmail || process.env.RESEND_FROM || "onboarding@resend.dev";
       // If fromAddress uses an unverified placeholder domain like aetherflow.dev or example.com,
       // fallback to the verified Resend sender (onboarding@resend.dev) to ensure deliverability
       if (

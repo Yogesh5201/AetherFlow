@@ -57,7 +57,7 @@ export default function IntegrationsPage() {
 
   const fetchIntegrations = async () => {
     try {
-      const res = await fetch("/api/integrations");
+      const res = await fetch("/api/integrations", { cache: "no-store" });
       const data = await res.json();
       setIntegrations(data.integrations || []);
     } catch (err) {
@@ -95,8 +95,8 @@ export default function IntegrationsPage() {
         }),
       });
       const data = await res.json();
-      if (!res.ok || data.error) {
-        throw new Error(data.error || "Failed to save credentials.");
+      if (!res.ok || data.error || data.success === false) {
+        throw new Error(data.error || data.integration?.message || "Failed to save credentials.");
       }
 
       setModalFeedback({
@@ -104,10 +104,10 @@ export default function IntegrationsPage() {
         message: data.integration?.message || "Credentials verified and securely stored.",
       });
 
-      fetchIntegrations();
+      await fetchIntegrations();
       setTimeout(() => {
         setActiveModal(null);
-      }, 1500);
+      }, 1200);
     } catch (err) {
       setModalFeedback({
         type: "error",
@@ -220,28 +220,29 @@ export default function IntegrationsPage() {
         {filtered.map((integ) => {
           const Icon = PROVIDER_ICONS[integ.id] || Globe;
           const isConnected = integ.isConnected;
+          const isError = !isConnected && integ.status === "ERROR";
           const isTesting = testingId === integ.id;
 
           return (
             <Card
               key={integ.id}
-              className="flex flex-col justify-between hover:border-primary/40 transition-all p-5 shadow-xs space-y-4"
+              className="flex flex-col justify-between hover:border-primary/40 transition-colors p-5 space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                    <Icon className="h-5 w-5" />
+                  <div className="h-9 w-9 rounded-lg bg-popover border border-border text-primary flex items-center justify-center">
+                    <Icon className="h-4 w-4" />
                   </div>
                   <Badge
-                    variant={isConnected ? "success" : "outline"}
+                    variant={isConnected ? "success" : isError ? "destructive" : "outline"}
                     className="text-[10px] font-mono"
                   >
-                    {isConnected ? "Connected" : "Not Configured"}
+                    {isConnected ? "Connected" : isError ? "Verification Error" : "Not Configured"}
                   </Badge>
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-bold text-foreground">{integ.name}</h2>
+                  <h2 className="text-sm font-semibold text-foreground">{integ.name}</h2>
                   <span className="text-[10px] font-mono text-muted-foreground">{integ.category}</span>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                     {integ.description}
@@ -249,8 +250,12 @@ export default function IntegrationsPage() {
                 </div>
 
                 {/* Status Message */}
-                <div className="rounded-lg bg-muted/40 p-2 text-[11px] font-mono text-muted-foreground flex items-center gap-1.5 border border-border/60">
-                  <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? "bg-emerald-500" : "bg-amber-500"}`} />
+                <div className="rounded-md bg-background px-2.5 py-2 text-[11px] font-mono text-muted-foreground flex items-center gap-1.5 border border-border">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                      isConnected ? "bg-[#35C995]" : isError ? "bg-[#F47782]" : "bg-[#F0B45E]"
+                    }`}
+                  />
                   <span className="truncate">{integ.statusMessage}</span>
                 </div>
 
@@ -303,21 +308,21 @@ export default function IntegrationsPage() {
 
       {/* Reusable Configuration Modal */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in-0">
-          <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/85 backdrop-blur-sm">
+          <div className="relative w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">
+                <div className="h-8 w-8 rounded-md bg-popover border border-border text-primary flex items-center justify-center">
                   <Key className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-foreground">Configure {activeModal.name}</h3>
+                  <h3 className="text-sm font-semibold text-foreground">Configure {activeModal.name}</h3>
                   <span className="text-[10px] font-mono text-muted-foreground">Auth: {activeModal.authType}</span>
                 </div>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="text-muted-foreground hover:text-foreground p-1 rounded-md"
+                className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-popover transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -325,10 +330,10 @@ export default function IntegrationsPage() {
 
             {modalFeedback && (
               <div
-                className={`p-3 rounded-xl border text-xs font-medium flex items-center gap-2 ${
+                className={`p-3 rounded-md border text-xs font-medium flex items-center gap-2 ${
                   modalFeedback.type === "success"
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                    : "border-destructive/30 bg-destructive/10 text-destructive"
+                    ? "border-[#35C995]/30 bg-[#35C995]/10 text-[#35C995]"
+                    : "border-[#F47782]/30 bg-[#F47782]/10 text-[#F47782]"
                 }`}
               >
                 {modalFeedback.type === "success" ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <XCircle className="h-4 w-4 shrink-0" />}

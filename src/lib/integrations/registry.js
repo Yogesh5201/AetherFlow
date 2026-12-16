@@ -32,9 +32,15 @@ export const INTEGRATION_REGISTRY = {
       },
     },
     async checkStatus(credentials = {}) {
-      const token = credentials.botToken || process.env.TELEGRAM_BOT_TOKEN;
+      const token = (credentials.botToken || process.env.TELEGRAM_BOT_TOKEN || "").trim();
       if (!token) {
         return { connected: false, message: "Bot token not configured." };
+      }
+      if (!token.includes(":")) {
+        return {
+          connected: false,
+          message: "Invalid Telegram Bot Token format. Paste the full token from @BotFather (e.g. 123456789:ABCdef...).",
+        };
       }
       try {
         const info = await verifyTelegramBot(token);
@@ -76,9 +82,12 @@ export const INTEGRATION_REGISTRY = {
       },
     },
     async checkStatus(credentials = {}) {
-      const key = credentials.apiKey || process.env.YOUTUBE_API_KEY || process.env.GOOGLE_API_KEY;
+      const key = (credentials.apiKey || process.env.YOUTUBE_API_KEY || process.env.GOOGLE_API_KEY || "").trim();
       if (!key) {
         return { connected: false, message: "YouTube API key not configured." };
+      }
+      if (key.length < 10) {
+        return { connected: false, message: "Invalid YouTube API key format." };
       }
       return { connected: true, message: "API Key active." };
     },

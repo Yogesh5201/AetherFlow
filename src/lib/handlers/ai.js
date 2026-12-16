@@ -10,7 +10,7 @@ export async function handleAiGenerate(config, context) {
   }
 
   // 1. Google Gemini API Integration
-  const geminiKey = process.env.GEMINI_API_KEY || (process.env.OPENAI_API_KEY?.startsWith("AQ.") ? process.env.OPENAI_API_KEY : null);
+  const geminiKey = config.geminiApiKey || config.apiKey || process.env.GEMINI_API_KEY || (process.env.OPENAI_API_KEY?.startsWith("AQ.") ? process.env.OPENAI_API_KEY : null);
   if (geminiKey) {
     try {
       const activeModel = model.includes("gemini") ? (model === "gemini-1.5-flash" ? "gemini-2.5-flash" : model) : "gemini-2.5-flash";

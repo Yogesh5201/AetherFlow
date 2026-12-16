@@ -421,6 +421,8 @@ export async function executeWorkflow({
         finalConfig = { ...credentialsMap.slack, ...finalConfig };
       } else if (subtype === "SEND_EMAIL" && credentialsMap.email) {
         finalConfig = { ...credentialsMap.email, ...finalConfig };
+      } else if (subtype === "AI_GENERATE" && credentialsMap.ai) {
+        finalConfig = { ...credentialsMap.ai, ...finalConfig };
       }
 
       let stepResult = null;
