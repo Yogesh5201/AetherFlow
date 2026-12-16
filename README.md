@@ -85,27 +85,31 @@ aetherflow/
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 2. Start PostgreSQL & Configure Environment Variables
+Start PostgreSQL via Docker Compose (or provide any hosted PostgreSQL `DATABASE_URL`):
+```bash
+docker compose up -d postgres
+```
 Copy `.env.example` to `.env`:
 ```bash
 cp .env.example .env
 ```
-Ensure the basic security keys are set (placeholders are sufficient for immediate testing):
+Ensure the database and security keys are set:
 ```env
-DATABASE_URL="file:./dev.db"
-JWT_SECRET="aetherflow-jwt-super-secret-key-2026"
-ENCRYPTION_KEY="aetherflow-aes-256-encryption-k!"
+DATABASE_URL="postgresql://postgres:postgrespassword@localhost:5432/aetherflow?schema=public"
+JWT_SECRET="aetherflow_jwt_secret_change_in_production_key_32chars"
+ENCRYPTION_KEY="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 PORT=3000
 
 # Optional live services (if left blank, Test Run Mode works out-of-the-box):
 GEMINI_API_KEY=""
 RESEND_API_KEY=""
-TEST_DELIVERY_EMAIL="yk3547074@gmail.com"
 ```
 
 ### 3. Initialize Database & Seed Demo Data
-AetherFlow uses SQLite by default — runs immediately with **zero external database setup**:
+Push the Prisma PostgreSQL schema and seed the demo workspace:
 ```bash
+npx prisma generate
 npx prisma db push
 node prisma/seed.js
 ```
@@ -188,9 +192,23 @@ npm test
 
 ---
 
-## 📦 Production Build & Deployment
+## 📦 Production Build & Cloud Deployment (Render + Vercel)
 
-To verify production compilation across all 29 Next.js App Router routes:
+### 1. Deploy Backend & PostgreSQL on Render (`render.yaml`)
+1. In Render Dashboard, click **New → Blueprint** and select this GitHub repository.
+2. Render reads [`render.yaml`](render.yaml) to provision:
+   - **`aetherflow-db`**: Managed PostgreSQL database
+   - **`aetherflow-backend`**: Node.js web service (`buildCommand: npm install && npm run build`, `startCommand: npx prisma db push --skip-generate && node prisma/seed.js && npm start`, health check `/api/health`)
+3. Optionally add `GEMINI_API_KEY`, `OPENAI_API_KEY`, `RESEND_API_KEY`, or SMTP variables in Render's Environment settings.
+4. Copy your Render service URL (e.g., `https://aetherflow-backend.onrender.com`).
+
+### 2. Deploy Frontend on Vercel (`vercel.json`)
+1. In Vercel Dashboard, click **Add New → Project** and import this GitHub repository.
+2. Under **Environment Variables**, add:
+   - `BACKEND_URL` = `https://aetherflow-backend.onrender.com` (your Render URL, no trailing slash)
+3. Click **Deploy**. [`next.config.mjs`](next.config.mjs) automatically proxies `/api/*` requests to Render via `beforeFiles` rewrites (preserving same-origin cookies and avoiding CORS).
+
+To verify production compilation locally:
 ```bash
 npm run build
 npm start

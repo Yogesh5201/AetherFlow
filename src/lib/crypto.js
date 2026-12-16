@@ -1,10 +1,10 @@
 import crypto from "crypto";
 
 const ALGORITHM = "aes-256-gcm";
-const SECRET_KEY = Buffer.from(
-  (process.env.ENCRYPTION_KEY || "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef").slice(0, 64),
-  "hex"
-);
+const RAW_KEY = process.env.ENCRYPTION_KEY || "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+const SECRET_KEY = /^[0-9a-fA-F]{64}$/.test(RAW_KEY)
+  ? Buffer.from(RAW_KEY, "hex")
+  : crypto.createHash("sha256").update(RAW_KEY).digest();
 
 export function encrypt(text) {
   if (!text) return "";
