@@ -175,13 +175,13 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
   return (
     <div className="flex flex-col h-[calc(100vh-6.5rem)] rounded-xl border border-border bg-card overflow-hidden shadow-sm select-none">
       {/* Top Studio Control Bar */}
-      <div className="flex h-14 items-center justify-between border-b border-border px-4 bg-muted/20 backdrop-blur-md">
-        <div className="flex items-center gap-3">
+      <div className="flex min-h-14 flex-wrap xl:flex-nowrap items-center justify-between gap-2 border-b border-border px-3 sm:px-4 py-2 bg-muted/20 backdrop-blur-md">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <Button
             variant="ghost"
             size="iconSm"
             onClick={() => router.push("/app/workflows")}
-            className="h-8 w-8 text-muted-foreground"
+            className="h-8 w-8 text-muted-foreground shrink-0"
             title="Back to workflows"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -191,13 +191,13 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="bg-transparent font-bold text-sm text-foreground outline-none border-b border-transparent focus:border-primary px-1.5 py-0.5 rounded transition-colors"
+            className="bg-transparent font-bold text-sm text-foreground outline-none border-b border-transparent focus:border-primary px-1.5 py-0.5 rounded transition-colors min-w-[110px] w-full max-w-[220px] truncate"
             placeholder="Workflow Name"
           />
 
           <Badge
             variant={isPublished ? "success" : "outline"}
-            className="cursor-pointer text-[10px] select-none hover:opacity-80 transition-opacity"
+            className="cursor-pointer text-[10px] select-none hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
             onClick={() => setIsPublished(!isPublished)}
             title="Click to toggle publish status"
           >
@@ -206,28 +206,12 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
         </div>
 
         {/* Action Toolbar */}
-        <div className="flex items-center gap-2">
-          {validationResult && (
-            <div className="hidden sm:flex items-center gap-1.5 text-xs mr-2">
-              {validationResult.isValid ? (
-                <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>Valid DAG</span>
-                </span>
-              ) : (
-                <span className="flex items-center gap-1 text-destructive font-medium">
-                  <AlertTriangle className="h-3.5 w-3.5" />
-                  <span className="truncate max-w-[150px]">{validationResult.errors[0]}</span>
-                </span>
-              )}
-            </div>
-          )}
-
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
           <Button
             variant="outline"
             size="sm"
             onClick={handleValidate}
-            className="h-8 text-xs font-mono"
+            className="h-8 px-2.5 text-xs font-mono whitespace-nowrap"
             title="Run Kahn's algorithm DAG cycle check"
           >
             Validate
@@ -238,7 +222,7 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             size="sm"
             onClick={handleSave}
             disabled={saving}
-            className="h-8 text-xs gap-1.5"
+            className="h-8 px-2.5 text-xs gap-1.5 whitespace-nowrap"
           >
             {saved ? (
               <>
@@ -258,7 +242,7 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             size="sm"
             onClick={() => handleTestRun(true)}
             disabled={running}
-            className="h-8 text-xs gap-1.5 border-primary/30 text-primary hover:bg-primary/10 font-medium"
+            className="h-8 px-2.5 text-xs gap-1.5 border-primary/30 text-primary hover:bg-primary/10 font-medium whitespace-nowrap"
             title="Test Run: Validates DAG node graph without external network dispatch"
           >
             {running && runMode === "simulation" ? (
@@ -278,7 +262,7 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
             size="sm"
             onClick={() => handleTestRun(false)}
             disabled={running}
-            className="h-8 text-xs gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-xs"
+            className="h-8 px-3 text-xs gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-xs whitespace-nowrap"
             title="Run Workflow: Explicit immediate execution with live external services"
           >
             {running && runMode === "live" ? (
@@ -301,6 +285,21 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
         <NodePalette onAddNode={handleAddNode} />
 
         <div className="flex-1 h-full relative bg-grid-pattern">
+          {validationResult && (
+            <div className="absolute top-3 left-3 z-10 pointer-events-none">
+              {validationResult.isValid ? (
+                <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-card/95 backdrop-blur-md px-3 py-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-medium shadow-sm">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                  <span>Valid Acyclic DAG</span>
+                </div>
+              ) : (
+                <div className="inline-flex items-center gap-1.5 rounded-lg border border-destructive/40 bg-card/95 backdrop-blur-md px-3 py-1.5 text-xs text-destructive font-medium shadow-sm max-w-md">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{validationResult.errors[0]}</span>
+                </div>
+              )}
+            </div>
+          )}
           <ReactFlow
             nodes={nodes}
             edges={edges}

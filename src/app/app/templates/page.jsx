@@ -166,13 +166,13 @@ export default function TemplatesPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-border pb-4">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-border pb-4">
+        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition-all shrink-0 ${
+              className={`px-3 py-1 rounded-lg text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                 selectedCategory === cat
                   ? "bg-primary text-primary-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
@@ -183,7 +183,7 @@ export default function TemplatesPage() {
           ))}
         </div>
 
-        <div className="relative w-full sm:w-60">
+        <div className="relative w-full md:w-60 shrink-0">
           <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search blueprints..."

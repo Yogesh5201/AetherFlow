@@ -72,41 +72,47 @@ export function Topbar({ onOpenCommandPalette }) {
 
   // Build breadcrumbs from pathname
   const pathParts = pathname.split("/").filter(Boolean);
+  const isUuid = (segment) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(segment);
 
   return (
-    <header className="flex h-14 items-center justify-between border-b border-border/80 bg-card/50 px-6 backdrop-blur-md sticky top-0 z-20">
+    <header className="flex h-14 items-center justify-between gap-3 border-b border-border/80 bg-card/50 px-4 sm:px-6 backdrop-blur-md sticky top-0 z-20">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none">
+      <div className="flex items-center gap-1.5 text-xs text-muted-foreground select-none min-w-0 overflow-hidden">
         <span
-          className="hover:text-foreground transition-colors cursor-pointer font-medium"
+          className="hover:text-foreground transition-colors cursor-pointer font-medium whitespace-nowrap shrink-0"
           onClick={() => router.push("/app")}
         >
           AetherFlow
         </span>
-        {pathParts.map((part, index) => (
-          <div key={index} className="flex items-center gap-1.5">
-            <Slash className="h-3 w-3 text-muted-foreground/40" />
-            <span
-              className={
-                index === pathParts.length - 1
-                  ? "font-semibold text-foreground capitalize"
-                  : "hover:text-foreground capitalize transition-colors cursor-pointer"
-              }
-              onClick={() => {
-                const target = "/" + pathParts.slice(0, index + 1).join("/");
-                router.push(target);
-              }}
-            >
-              {part}
-            </span>
-          </div>
-        ))}
+        {pathParts.map((part, index) => {
+          const uuidSegment = isUuid(part);
+          const displayLabel = uuidSegment ? `${part.slice(0, 8)}…` : part;
+          return (
+            <div key={index} className="flex items-center gap-1.5 min-w-0">
+              <Slash className="h-3 w-3 text-muted-foreground/40 shrink-0" />
+              <span
+                title={part}
+                className={
+                  index === pathParts.length - 1
+                    ? `font-semibold text-foreground whitespace-nowrap ${uuidSegment ? "font-mono text-[11px]" : "capitalize"}`
+                    : `hover:text-foreground transition-colors cursor-pointer whitespace-nowrap ${uuidSegment ? "font-mono text-[11px]" : "capitalize"}`
+                }
+                onClick={() => {
+                  const target = "/" + pathParts.slice(0, index + 1).join("/");
+                  router.push(target);
+                }}
+              >
+                {displayLabel}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2 shrink-0">
         {/* Workspace Pill */}
-        <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-mono font-medium">
+        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-mono font-medium whitespace-nowrap shrink-0">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span>Engineering Workspace</span>
         </div>
@@ -114,9 +120,9 @@ export function Topbar({ onOpenCommandPalette }) {
         {/* Command Palette Trigger */}
         <button
           onClick={onOpenCommandPalette}
-          className="flex items-center gap-2 rounded-lg border border-border bg-background/80 px-2.5 py-1.5 text-xs text-muted-foreground shadow-xs hover:border-primary/50 transition-colors cursor-pointer"
+          className="flex items-center gap-2 rounded-lg border border-border bg-background/80 px-2.5 py-1.5 text-xs text-muted-foreground shadow-xs hover:border-primary/50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
-          <Search className="h-3.5 w-3.5" />
+          <Search className="h-3.5 w-3.5 shrink-0" />
           <span className="hidden sm:inline">Commands & search...</span>
           <kbd className="pointer-events-none rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[9px] font-mono">
             ⌘K

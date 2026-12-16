@@ -148,6 +148,43 @@
   transform: scale(1.25);
 }
 
+.react-flow__controls {
+  background-color: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.5rem !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  fill: hsl(var(--foreground)) !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: hsl(var(--muted)) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.react-flow__minimap {
+  background-color: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.5rem !important;
+}
+
+.react-flow__minimap-mask {
+  fill: hsl(var(--background) / 0.72) !important;
+}
+
+.react-flow__minimap-node {
+  fill: hsl(var(--primary) / 0.45) !important;
+  stroke: hsl(var(--primary)) !important;
+}
+
 /* Custom refined scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

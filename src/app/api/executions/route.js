@@ -12,7 +12,14 @@ export async function GET(request) {
 
     const where = {};
     if (status && status !== "ALL") {
-      where.status = status;
+      if (status === "SIMULATED") {
+        where.OR = [{ status: "SIMULATED" }, { triggeredBy: "SIMULATION" }];
+      } else if (status === "SUCCEEDED") {
+        where.status = "SUCCEEDED";
+        where.triggeredBy = { not: "SIMULATION" };
+      } else {
+        where.status = status;
+      }
     }
     if (workflowId) {
       where.workflowId = workflowId;

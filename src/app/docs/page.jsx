@@ -162,7 +162,7 @@ export default function DocsPage() {
                 <h2 className="text-xl font-bold tracking-tight">1. Topological DAG Execution Engine</h2>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                AetherFlow models every automation as a finite Directed Acyclic Graph (DAG) \( G = (V, E) \), where vertices \( V \) represent discrete executable steps and directed edges \( E \) define strict data and execution prerequisites.
+                AetherFlow models every automation as a finite Directed Acyclic Graph (DAG) <span className="font-mono text-foreground">G = (V, E)</span>, where vertices <span className="font-mono text-foreground">V</span> represent discrete executable steps and directed edges <span className="font-mono text-foreground">E</span> define strict data and execution prerequisites.
               </p>
 
               <div className="rounded-xl border border-border bg-card p-5 space-y-4">

@@ -186,13 +186,13 @@ export default function IntegrationsPage() {
       </div>
 
       {/* Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-muted/30 rounded-lg border border-border">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto p-1 bg-muted/30 rounded-lg border border-border">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all shrink-0 ${
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 selectedCategory === cat
                   ? "bg-card text-foreground shadow-xs border border-border"
                   : "text-muted-foreground hover:text-foreground"
@@ -203,7 +203,7 @@ export default function IntegrationsPage() {
           ))}
         </div>
 
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full lg:w-64 shrink-0">
           <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
           <input
             type="text"

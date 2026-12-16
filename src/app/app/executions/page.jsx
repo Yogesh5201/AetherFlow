@@ -25,24 +25,29 @@ export default function ExecutionsPage() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const fetchExecutions = async () => {
+  const fetchExecutions = async (signal) => {
+    setLoading(true);
     try {
       const query = new URLSearchParams();
       if (filter !== "ALL") query.set("status", filter);
       if (search) query.set("search", search);
 
-      const res = await fetch(`/api/executions?${query.toString()}`);
+      const res = await fetch(`/api/executions?${query.toString()}`, signal ? { signal } : undefined);
       const data = await res.json();
       setExecutions(data.executions || []);
     } catch (err) {
-      console.error(err);
+      if (err.name !== "AbortError") {
+        console.error(err);
+      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchExecutions();
+    const controller = new AbortController();
+    fetchExecutions(controller.signal);
+    return () => controller.abort();
   }, [filter]);
 
   const handleSearchSubmit = (e) => {
@@ -61,20 +66,20 @@ export default function ExecutionsPage() {
             Real-time verification, step logs, and execution traces across all pipelines.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={fetchExecutions} className="gap-1.5 text-xs h-8">
+        <Button variant="outline" size="sm" onClick={() => fetchExecutions()} className="gap-1.5 text-xs h-8 shrink-0">
           <RotateCcw className="h-3 w-3" />
           <span>Refresh Feed</span>
         </Button>
       </div>
 
       {/* Filter Chips & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto p-1 bg-muted/30 rounded-lg border border-border">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto p-1 bg-muted/30 rounded-lg border border-border">
           {["ALL", "SUCCEEDED", "SIMULATED", "FAILED", "CANCELLED", "RUNNING"].map((st) => (
             <button
               key={st}
               onClick={() => setFilter(st)}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 filter === st
                   ? "bg-card text-foreground shadow-xs border border-border"
                   : "text-muted-foreground hover:text-foreground"
@@ -85,7 +90,7 @@ export default function ExecutionsPage() {
           ))}
         </div>
 
-        <form onSubmit={handleSearchSubmit} className="relative w-full sm:w-64">
+        <form onSubmit={handleSearchSubmit} className="relative w-full lg:w-64 shrink-0">
           <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
           <input
             type="text"
@@ -100,7 +105,12 @@ export default function ExecutionsPage() {
       {/* Observability Table */}
       <Card className="overflow-hidden border border-border">
         <CardContent className="p-0 divide-y divide-border">
-          {executions.length === 0 ? (
+          {loading ? (
+            <div className="py-16 text-center text-xs text-muted-foreground space-y-2">
+              <Loader2 className="h-5 w-5 mx-auto animate-spin text-primary" />
+              <div>Loading execution traces...</div>
+            </div>
+          ) : executions.length === 0 ? (
             <div className="py-16 text-center text-xs text-muted-foreground space-y-2">
               <Clock className="h-6 w-6 mx-auto text-muted-foreground/60" />
               <div>No executions recorded matching this criteria.</div>

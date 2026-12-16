@@ -146,12 +146,12 @@ export default function DashboardOverviewPage() {
       {/* Operational Header Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-1">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               Command Studio
             </h1>
-            <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-medium border border-emerald-500/20">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-medium border border-emerald-500/20 whitespace-nowrap shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
               Engine Online
             </span>
           </div>
@@ -204,34 +204,34 @@ export default function DashboardOverviewPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-2.5 text-xs">
-                  <div className="h-5 w-5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[10px] font-bold shrink-0">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-3 text-xs min-w-0">
+                  <div className="h-5 w-5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
                     <Check className="h-3 w-3" />
                   </div>
-                  <div>
-                    <span className="font-semibold text-foreground">1. Verified Integrations</span>
-                    <p className="text-[10px] text-muted-foreground">Tokens & webhooks secured with AES-256 encryption</p>
+                  <div className="min-w-0">
+                    <span className="font-semibold text-foreground block">1. Verified Integrations</span>
+                    <p className="text-[10px] text-muted-foreground leading-relaxed mt-0.5">Tokens & webhooks secured with AES-256 encryption</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-2.5 text-xs">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold shrink-0">
+                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-3 text-xs min-w-0">
+                  <div className="h-5 w-5 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
                     2
                   </div>
-                  <div>
-                    <span className="font-semibold text-foreground">2. Compile Workflow</span>
-                    <p className="text-[10px] text-muted-foreground">Synthesize from prompts or construct visual DAGs</p>
+                  <div className="min-w-0">
+                    <span className="font-semibold text-foreground block">2. Compile Workflow</span>
+                    <p className="text-[10px] text-muted-foreground leading-relaxed mt-0.5">Synthesize from prompts or construct visual DAGs</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-2.5 text-xs">
-                  <div className="h-5 w-5 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-[10px] font-bold shrink-0">
+                <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card/60 p-3 text-xs min-w-0">
+                  <div className="h-5 w-5 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
                     3
                   </div>
-                  <div>
-                    <span className="font-semibold text-foreground">3. Explicit Execution</span>
-                    <p className="text-[10px] text-muted-foreground">Test Run or Run Workflow with in-flight cancel controls</p>
+                  <div className="min-w-0">
+                    <span className="font-semibold text-foreground block">3. Explicit Execution</span>
+                    <p className="text-[10px] text-muted-foreground leading-relaxed mt-0.5">Test Run or Run Workflow with in-flight cancel controls</p>
                   </div>
                 </div>
               </div>
@@ -249,7 +249,7 @@ export default function DashboardOverviewPage() {
               <Clock className="h-3.5 w-3.5 text-muted-foreground" />
             </div>
             <div className="text-2xl font-bold font-mono text-foreground tabular-nums">
-              {data.analytics?.totalExecutions || 0}
+              {loading ? "—" : data.analytics?.totalExecutions || 0}
             </div>
             <p className="text-[10px] text-muted-foreground">All registered DAG pipelines</p>
           </div>
@@ -260,10 +260,10 @@ export default function DashboardOverviewPage() {
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
             </div>
             <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
-              {data.analytics ? `${data.analytics.successRate}%` : "100%"}
+              {loading ? "—" : data.analytics ? `${data.analytics.successRate}%` : "100%"}
             </div>
             <p className="text-[10px] text-muted-foreground">
-              {data.analytics?.successfulExecutions || 0} completed successfully
+              {loading ? "Loading telemetry..." : `${data.analytics?.successfulExecutions || 0} completed successfully`}
             </p>
           </div>
 
@@ -273,7 +273,7 @@ export default function DashboardOverviewPage() {
               <TrendingUp className="h-3.5 w-3.5 text-primary" />
             </div>
             <div className="text-2xl font-bold font-mono text-foreground tabular-nums">
-              {formatDuration(data.analytics?.avgDurationMs || 0)}
+              {loading ? "—" : formatDuration(data.analytics?.avgDurationMs || 0)}
             </div>
             <p className="text-[10px] text-muted-foreground">Topological execution speed</p>
           </div>
@@ -284,7 +284,7 @@ export default function DashboardOverviewPage() {
               <Calendar className="h-3.5 w-3.5 text-primary" />
             </div>
             <div className="text-2xl font-bold font-mono text-foreground tabular-nums">
-              {activeSchedules.length}
+              {loading ? "—" : activeSchedules.length}
             </div>
             <p className="text-[10px] text-muted-foreground">Timezone-aware recurring tasks</p>
           </div>
@@ -379,7 +379,11 @@ export default function DashboardOverviewPage() {
               </Link>
             </CardHeader>
             <CardContent className="divide-y divide-border pt-0">
-              {data.workflows.length === 0 ? (
+              {loading ? (
+                <div className="py-8 text-center text-xs text-muted-foreground">
+                  Loading configured pipelines...
+                </div>
+              ) : data.workflows.length === 0 ? (
                 <div className="py-8 text-center text-xs text-muted-foreground">
                   No workflows created yet. Use the prompt synthesizer above to compile your first pipeline.
                 </div>
@@ -463,7 +467,11 @@ export default function DashboardOverviewPage() {
               </Link>
             </CardHeader>
             <CardContent className="divide-y divide-border pt-0">
-              {data.executions.length === 0 ? (
+              {loading ? (
+                <div className="py-8 text-center text-xs text-muted-foreground">
+                  Loading execution telemetry...
+                </div>
+              ) : data.executions.length === 0 ? (
                 <div className="py-8 text-center text-xs text-muted-foreground">
                   No execution records yet. Click &ldquo;Run&rdquo; on any workflow to start an execution.
                 </div>
@@ -560,7 +568,9 @@ export default function DashboardOverviewPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2.5 pt-0">
-              {activeSchedules.length === 0 ? (
+              {loading ? (
+                <p className="text-xs text-muted-foreground">Loading active schedules...</p>
+              ) : activeSchedules.length === 0 ? (
                 <p className="text-xs text-muted-foreground">No recurring schedules currently active.</p>
               ) : (
                 activeSchedules.map((s) => (

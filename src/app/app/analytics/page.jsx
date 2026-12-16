@@ -117,9 +117,9 @@ export default function AnalyticsPage() {
           <div className="text-2xl font-bold font-mono text-destructive mt-1">
             {metrics.failureRate}%
           </div>
-          <p className="text-[10px] text-muted-foreground font-mono">
-            {metrics.failedExecutions} failed runs
-          </p>
+            <p className="text-[10px] text-muted-foreground font-mono">
+              {metrics.failedExecutions} {metrics.failedExecutions === 1 ? "failed run" : "failed runs"}
+            </p>
         </Card>
 
         <Card className="p-4 space-y-1">
@@ -195,7 +195,7 @@ export default function AnalyticsPage() {
                   <span className="font-medium text-foreground">{w.title}</span>
                 </div>
                 <span className="font-mono text-xs text-muted-foreground">
-                  {w.executionCount} executions
+                  {w.executionCount} {w.executionCount === 1 ? "execution" : "executions"}
                 </span>
               </div>
             ))
