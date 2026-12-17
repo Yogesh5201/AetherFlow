@@ -176,10 +176,13 @@ export default function WorkflowsPage() {
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">
+                  <h2 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors break-words">
                     {wf.title}
                   </h2>
-                  <p className="text-xs text-muted-foreground line-clamp-2 mt-1 leading-relaxed">
+                  <p
+                    title={wf.description || ""}
+                    className="text-xs text-muted-foreground line-clamp-3 mt-1 leading-relaxed break-words"
+                  >
                     {wf.description || "Topological DAG automation pipeline."}
                   </p>
                 </div>

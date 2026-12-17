@@ -152,8 +152,8 @@ export default function ExecutionDetailPage() {
               <ArrowLeft className="h-4 w-4" />
             </Button>
           </Link>
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-lg sm:text-xl font-bold tracking-tight text-foreground font-sans">
                 {execution.workflowTitle}
               </h1>
@@ -176,9 +176,30 @@ export default function ExecutionDetailPage() {
                   : execution.status}
               </Badge>
             </div>
-            <p className="text-xs text-muted-foreground mt-0.5 font-mono">
-              Run: {execution.id} • Trigger: {execution.triggeredBy}
-            </p>
+            {execution.workflow?.description && (
+              <p className="text-xs text-muted-foreground mt-1 max-w-3xl leading-relaxed break-words">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/80 mr-1.5">
+                  Prompt:
+                </span>
+                {execution.workflow.description}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mt-1 font-mono">
+              <span>Run: {execution.id}</span>
+              <span>•</span>
+              <span>Trigger: {execution.triggeredBy}</span>
+              {execution.workflowId && (
+                <>
+                  <span>•</span>
+                  <Link
+                    href={`/app/workflows/${execution.workflowId}`}
+                    className="text-primary hover:underline"
+                  >
+                    Open in DAG Editor
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
 

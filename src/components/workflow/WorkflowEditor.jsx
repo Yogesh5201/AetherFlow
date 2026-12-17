@@ -35,6 +35,8 @@ import {
 export function WorkflowEditor({ initialWorkflow, onSave }) {
   const router = useRouter();
   const [title, setTitle] = useState(initialWorkflow?.title || "Untitled Automation");
+  const [description, setDescription] = useState(initialWorkflow?.description || "");
+  const [promptOpen, setPromptOpen] = useState(false);
   const [isPublished, setIsPublished] = useState(initialWorkflow?.isPublished || false);
 
   const initialNodes = useMemo(() => {
@@ -121,6 +123,7 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
     try {
       await onSave({
         title,
+        description,
         isPublished,
         triggerType: nodes.find((n) => n.type === "trigger")?.data?.type || "MANUAL",
         definition,
@@ -140,6 +143,7 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
       const definition = { nodes, edges };
       const saved = await onSave({
         title,
+        description,
         isPublished,
         triggerType: nodes.find((n) => n.type === "trigger")?.data?.type || "MANUAL",
         definition,
@@ -198,10 +202,23 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
           <input
             type="text"
             value={title}
+            title={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="bg-transparent font-semibold text-xs sm:text-sm text-foreground outline-none border-b border-transparent focus:border-primary px-1.5 py-0.5 rounded-none transition-colors min-w-[110px] w-full max-w-[230px] truncate"
+            className="bg-transparent font-semibold text-xs sm:text-sm text-foreground outline-none border-b border-transparent focus:border-primary px-1.5 py-0.5 rounded-none transition-colors min-w-[120px] w-full max-w-[320px] truncate"
             placeholder="Workflow Name"
           />
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setPromptOpen(!promptOpen)}
+            className={`h-6 px-2 text-[11px] font-mono whitespace-nowrap shrink-0 ${
+              promptOpen ? "bg-popover text-foreground border border-border" : "text-muted-foreground hover:text-foreground"
+            }`}
+            title="View or edit full workflow prompt / description"
+          >
+            {promptOpen ? "Hide Prompt" : "Full Prompt"}
+          </Button>
 
           <Badge
             variant={isPublished ? "success" : "outline"}
@@ -292,6 +309,22 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
           </Button>
         </div>
       </div>
+
+      {/* Collapsible Full Workflow Prompt / Description Panel */}
+      {promptOpen && (
+        <div className="border-b border-border bg-card/90 px-4 py-2.5 flex items-start gap-3 shrink-0 select-text">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground pt-1.5 shrink-0">
+            Workflow Prompt
+          </span>
+          <textarea
+            rows={2}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Describe what this workflow automates..."
+            className="flex-1 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary resize-y leading-relaxed"
+          />
+        </div>
+      )}
 
       {/* Editor Body */}
       <div className="flex flex-1 overflow-hidden relative">

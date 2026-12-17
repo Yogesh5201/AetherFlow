@@ -14,6 +14,7 @@ export async function GET(request, { params }) {
           select: {
             id: true,
             title: true,
+            description: true,
             triggerType: true,
             definition: true,
           },

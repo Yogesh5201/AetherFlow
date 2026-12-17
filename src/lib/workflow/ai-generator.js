@@ -10,17 +10,18 @@ function generateDeterministicWorkflow(prompt) {
   const edges = [];
   const missingConfigs = [];
 
-  // 1. Determine trigger
+  // 1. Determine trigger (word boundaries prevent substrings like "telegram" matching "am")
   let triggerType = "MANUAL";
   let triggerLabel = "Manual Trigger";
   let triggerConfig = {};
 
-  if (p.includes("friday") || p.includes("morning") || p.includes("daily") || p.includes("every") || p.includes("schedule") || p.includes("pm") || p.includes("am")) {
+  const hasTimePattern = /\b\d{1,2}\s*(?:am|pm)\b/i.test(p);
+  if (/\b(friday|morning|daily|every|schedule|scheduled|cron)\b/i.test(p) || hasTimePattern) {
     triggerType = "SCHEDULED";
     let cron = "0 8 * * *";
     let label = "Scheduled Timer";
 
-    const hourMatch = p.match(/(\d{1,2})\s*(am|pm)/i);
+    const hourMatch = p.match(/\b(\d{1,2})\s*(am|pm)\b/i);
     if (hourMatch) {
       let h = parseInt(hourMatch[1], 10);
       const meridiem = hourMatch[2].toLowerCase();
@@ -28,10 +29,10 @@ function generateDeterministicWorkflow(prompt) {
       if (meridiem === "am" && h === 12) h = 0;
       cron = `0 ${h} * * *`;
       label = `Every Day at ${hourMatch[1]}:00 ${hourMatch[2].toUpperCase()}`;
-    } else if (p.includes("friday")) {
+    } else if (/\bfriday\b/i.test(p)) {
       cron = "0 17 * * 5";
       label = "Every Friday at 5:00 PM";
-    } else if (p.includes("morning")) {
+    } else if (/\bmorning\b/i.test(p)) {
       cron = "0 9 * * *";
       label = "Every Morning at 9:00 AM";
     }
@@ -41,11 +42,11 @@ function generateDeterministicWorkflow(prompt) {
       cron,
       timezone: "UTC",
     };
-  } else if (p.includes("webhook") || p.includes("lead") || p.includes("event") || p.includes("incoming")) {
+  } else if (/\b(webhook|incoming event|webhook event)\b/i.test(p)) {
     triggerType = "WEBHOOK";
     triggerLabel = "Inbound Webhook Trigger";
     triggerConfig = { endpoint: "/api/v1/webhook/custom" };
-  } else if (p.includes("upload") || p.includes("file drop")) {
+  } else if (/\b(file upload|file drop|when a file|on upload|csv upload|pdf upload)\b/i.test(p)) {
     triggerType = "FILE_UPLOAD";
     triggerLabel = "On File Upload";
     triggerConfig = { allowedTypes: ["csv", "pdf", "xlsx", "json"] };
@@ -68,11 +69,13 @@ function generateDeterministicWorkflow(prompt) {
   let nodeCount = 2;
   let youtubeNodeId = null;
   let aiNodeId = null;
+  let contentNodeId = null;
 
   // 2. YouTube Action (e.g. "retrieve my latest YouTube video")
   if (p.includes("youtube") || p.includes("video")) {
     const ytId = `node-${nodeCount++}`;
     youtubeNodeId = ytId;
+    contentNodeId = ytId;
     const isSingleVideo = p.includes("video id") || p.includes("details of video");
 
     nodes.push({
@@ -114,6 +117,7 @@ function generateDeterministicWorkflow(prompt) {
 
     edges.push({ id: `e-${prevNodeId}-${ghId}`, source: prevNodeId, target: ghId, animated: true });
     prevNodeId = ghId;
+    contentNodeId = ghId;
     xOffset += 280;
   }
 
@@ -138,6 +142,7 @@ function generateDeterministicWorkflow(prompt) {
 
     edges.push({ id: `e-${prevNodeId}-${fileId}`, source: prevNodeId, target: fileId, animated: true });
     prevNodeId = fileId;
+    contentNodeId = fileId;
     xOffset += 280;
   }
 
@@ -162,6 +167,7 @@ function generateDeterministicWorkflow(prompt) {
     });
     edges.push({ id: `e-${prevNodeId}-${fetchId}`, source: prevNodeId, target: fetchId, animated: true });
     prevNodeId = fetchId;
+    contentNodeId = fetchId;
     xOffset += 280;
 
     if (p.includes("spreadsheet")) {
@@ -173,6 +179,7 @@ function generateDeterministicWorkflow(prompt) {
   if (p.includes("report") || p.includes("generate") || p.includes("summar") || p.includes("digest") || p.includes("pdf")) {
     const aiId = `node-${nodeCount++}`;
     aiNodeId = aiId;
+    contentNodeId = aiId;
     nodes.push({
       id: aiId,
       type: "action",
@@ -181,7 +188,7 @@ function generateDeterministicWorkflow(prompt) {
         label: p.includes("pdf") ? "Generate PDF Report" : "Synthesize AI Summary",
         type: "AI_GENERATE",
         config: {
-          prompt: `Analyze the incoming dataset from ${prevNodeId} and compile an executive summary briefing for: ${prompt}.`,
+          prompt: `Summarize the incoming dataset from ${prevNodeId} into a concise plain-text briefing (3-5 short bullet points focusing only on the key video/data titles, metrics, and insights; do NOT mention Telegram or Email delivery status).`,
           model: "gemini-2.5-flash",
         },
         description: "Synthesizes structured insights with Google Gemini 2.5 Flash.",
@@ -195,13 +202,13 @@ function generateDeterministicWorkflow(prompt) {
   // 7. Telegram Notification
   if (p.includes("telegram")) {
     const tgId = `node-${nodeCount++}`;
-    const ytSource = youtubeNodeId || prevNodeId;
-    const summarySource = aiNodeId || prevNodeId;
+    const ytSource = youtubeNodeId || contentNodeId || prevNodeId;
+    const summarySource = aiNodeId || contentNodeId || prevNodeId;
     const tgMessage = youtubeNodeId
       ? aiNodeId
         ? `🎥 Latest Video Uploaded:\n\n{{${ytSource}.output.latestVideoTitle}}\n{{${ytSource}.output.latestVideoUrl}}\n\nSummary:\n{{${summarySource}.output.text}}`
         : `🎥 Latest Video Uploaded:\n\n{{${ytSource}.output.latestVideoTitle}}\n{{${ytSource}.output.latestVideoUrl}}`
-      : `✅ Automation finished: ${prompt.slice(0, 50)}.\n\nReport:\n{{${summarySource}.output.text}}`;
+      : `✅ Automation finished:\n\n{{${summarySource}.output.text}}`;
 
     nodes.push({
       id: tgId,
@@ -226,6 +233,7 @@ function generateDeterministicWorkflow(prompt) {
   // 8. Discord Notification
   if (p.includes("discord")) {
     const discordId = `node-${nodeCount++}`;
+    const summarySource = aiNodeId || contentNodeId || prevNodeId;
     nodes.push({
       id: discordId,
       type: "action",
@@ -235,7 +243,9 @@ function generateDeterministicWorkflow(prompt) {
         type: "DISCORD_MESSAGE",
         config: {
           webhookUrl: "",
-          message: `🚀 AetherFlow update: ${prompt.slice(0, 60)} completed.\n\n{{${prevNodeId}.output.text}}`,
+          message: youtubeNodeId
+            ? `🚀 Latest YouTube Upload: {{${youtubeNodeId}.output.latestVideoTitle}}\n{{${youtubeNodeId}.output.latestVideoUrl}}\n\n{{${summarySource}.output.text}}`
+            : `🚀 AetherFlow update: ${prompt.slice(0, 60)} completed.\n\n{{${summarySource}.output.text}}`,
         },
         description: "Posts rich notification embed to Discord channel.",
       },
@@ -249,6 +259,7 @@ function generateDeterministicWorkflow(prompt) {
   // 9. Slack Notification
   if (p.includes("slack")) {
     const slackId = `node-${nodeCount++}`;
+    const summarySource = aiNodeId || contentNodeId || prevNodeId;
     nodes.push({
       id: slackId,
       type: "action",
@@ -257,7 +268,7 @@ function generateDeterministicWorkflow(prompt) {
         label: "Post to Slack",
         type: "SLACK_MESSAGE",
         config: {
-          message: `AetherFlow Notification: {{${prevNodeId}.output.text}}`,
+          message: `AetherFlow Notification: {{${summarySource}.output.text}}`,
         },
         description: "Dispatches incoming webhook notification to Slack channel.",
       },
@@ -271,6 +282,11 @@ function generateDeterministicWorkflow(prompt) {
   // 10. Email Notification
   if (p.includes("email") || p.includes("mail")) {
     const emailId = `node-${nodeCount++}`;
+    const summarySource = aiNodeId || contentNodeId || prevNodeId;
+    const emailHtml = youtubeNodeId
+      ? `<p>Hello,</p><p>Here is your latest YouTube update and summary from AetherFlow:</p><div style="padding:14px 16px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;margin:12px 0;"><strong>Latest Video:</strong> {{${youtubeNodeId}.output.latestVideoTitle}}<br/><a href="{{${youtubeNodeId}.output.latestVideoUrl}}" style="color:#4f46e5;">{{${youtubeNodeId}.output.latestVideoUrl}}</a></div><div style="padding:16px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;margin:12px 0;font-family:sans-serif;line-height:1.6;color:#1e293b;white-space:pre-wrap;">{{${summarySource}.output.text}}</div><p style="color:#64748b;font-size:12px;">Dispatched by AetherFlow Intelligent Automation Engine.</p>`
+      : `<p>Hello,</p><p>Please find your automated report from AetherFlow below:</p><div style="padding:16px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;margin:12px 0;font-family:sans-serif;line-height:1.6;color:#1e293b;white-space:pre-wrap;">{{${summarySource}.output.text}}</div><p style="color:#64748b;font-size:12px;">Dispatched by AetherFlow Intelligent Automation Engine.</p>`;
+
     nodes.push({
       id: emailId,
       type: "action",
@@ -280,8 +296,10 @@ function generateDeterministicWorkflow(prompt) {
         type: "SEND_EMAIL",
         config: {
           to: "yk3547074@gmail.com",
-          subject: `Automated Report: ${prompt.slice(0, 30)}`,
-          html: `<p>Hello,</p><p>Please find your automated report from AetherFlow below:</p><div style="padding:16px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;margin:12px 0;font-family:sans-serif;line-height:1.6;color:#1e293b;white-space:pre-wrap;">{{${prevNodeId}.output.text}}</div><p style="color:#64748b;font-size:12px;">Dispatched by AetherFlow Intelligent Automation Engine.</p>`,
+          subject: youtubeNodeId
+            ? `YouTube Digest: {{${youtubeNodeId}.output.latestVideoTitle}}`
+            : `Automated Report: ${prompt.slice(0, 48)}`,
+          html: emailHtml,
         },
         description: "Dispatches formatted HTML card with execution results via Resend/SMTP.",
       },
@@ -313,8 +331,8 @@ function generateDeterministicWorkflow(prompt) {
   }
 
   return {
-    title: prompt.length > 50 ? `${prompt.slice(0, 47)}...` : prompt,
-    description: `Auto-generated workflow for: "${prompt}"`,
+    title: prompt.length > 72 ? `${prompt.slice(0, 69).trimEnd()}...` : prompt,
+    description: prompt,
     triggerType,
     definition: {
       nodes,

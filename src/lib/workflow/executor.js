@@ -38,6 +38,23 @@ function interpolateVariables(template, stepOutputs) {
     }
 
     if (found && curr !== undefined && curr !== null) {
+      // If a notification delivery receipt (.delivered present) is queried for .text/.report/.summary,
+      // prefer the upstream AI/content node text instead of a status receipt like "Telegram message 12 delivered...".
+      const referencedOut = stepOutputs[parts[0]]?.output;
+      const tailKey = parts[parts.length - 1]?.toLowerCase();
+      if (
+        referencedOut &&
+        typeof referencedOut === "object" &&
+        "delivered" in referencedOut &&
+        ["text", "report", "summary"].includes(tailKey)
+      ) {
+        for (const stepKey of Object.keys(stepOutputs).reverse()) {
+          const upstream = stepOutputs[stepKey]?.output;
+          if (upstream && typeof upstream === "object" && !("delivered" in upstream) && upstream.text) {
+            return upstream.text;
+          }
+        }
+      }
       return typeof curr === "object" ? JSON.stringify(curr) : String(curr);
     }
 
