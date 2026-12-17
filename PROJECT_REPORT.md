@@ -6,7 +6,8 @@
 ### **Project Metadata**
 - **Project Title:** AetherFlow: Intelligent Workflow Automation Platform with Topological DAG Execution, In-Flight Cancellation, and Defense-in-Depth Architecture
 - **Tagline:** *"Your work, on autopilot."*
-- **Technology Stack:** Pure Modern JavaScript (ES6+ / JSX), Node.js (v18+), Next.js 14 (App Router), React 18, Prisma ORM, SQLite / PostgreSQL, Tailwind CSS, `@xyflow/react` v12, Recharts, Google Gemini 2.5 Flash, Resend Email API
+- **Technology Stack:** Pure Modern JavaScript (ES6+ / JSX), Node.js (v18+ / v22 LTS), Next.js `14.2.15` (App Router), React `18.3.1`, Prisma ORM `5.21.1`, PostgreSQL (`16+`), Tailwind CSS `3.4.14`, `@xyflow/react` `12.3.5`, Recharts `2.13.0`, Google Gemini `2.5 Flash`, Resend API / Nodemailer `10.2.1`
+- **Cloud Deployment Topology:** Frontend Proxy on **Vercel** (`vercel.json` + `next.config.mjs` `beforeFiles` `/api/*` rewrites) + Backend & Managed PostgreSQL on **Render** (`render.yaml` Blueprint with `/api/health` readiness probe)
 - **Academic Domain:** Distributed Systems, Software Engineering, Cloud Computing, Artificial Intelligence
 - **Implementation Policy:** **Strictly Pure JavaScript (Zero TypeScript)** — Designed for transparent code review, instant local compilation, and zero-friction evaluator inspection.
 
@@ -14,30 +15,30 @@
 
 ## Executive Summary / Abstract
 
-Modern knowledge workers and enterprise teams interact with dozens of disparate cloud applications daily, spending an estimated 30–40% of their time performing repetitive glue tasks: transcribing data, synchronizing databases, monitoring endpoints, compiling summaries, and dispatching alerts. Existing workflow automation tools (e.g., Zapier, Make, n8n) suffer from steep learning curves, brittle visual wireframes, high subscription fees, and vendor lock-in. Furthermore, traditional visual tools lack **natural-language-to-graph compilation**, forcing non-technical users to manually connect complex multi-parameter nodes.
+Modern knowledge workers and engineering teams interact with dozens of disparate cloud applications daily, spending an estimated 30–40% of their time performing repetitive glue tasks: fetching repository metrics, polling video feeds, summarizing updates, and dispatching notifications. Existing workflow automation tools (e.g., Zapier, Make, n8n) often require manual node-by-node wiring, opaque proprietary pricing tiers, or heavy boilerplate before proving automation correctness. Furthermore, traditional builders lack **natural-language-to-graph synthesis**, forcing users to construct multi-parameter graphs manually.
 
-**AetherFlow** solves this paradigm by introducing an intelligent, end-to-end workflow automation platform:
-1. **Natural Language Synthesis:** Users describe workflows in plain English (e.g., *"Query GitHub for facebook/react, analyze development momentum with AI, and alert Discord"*). AetherFlow translates this intent into a validated **Directed Acyclic Graph (DAG)** Abstract Syntax Tree (AST).
-2. **Visual Interactive Canvas:** The graph is displayed on an interactive canvas powered by `@xyflow/react` v12, allowing users to inspect, re-wire, and configure node parameters via a slide-over drawer.
-3. **Algorithmic Topological Execution:** The engine computes in-degrees using **Kahn’s Topological Sorting Algorithm** ($\mathcal{O}(V + E)$), detects and rejects circular dependencies, and executes nodes in topological order with dynamic runtime token interpolation (`{{node-1.output.text}}`).
-4. **Explicit Consent & Run Controls:** Workflows and cron schedules start in an **inactive/draft state** by default (`isPublished: false`, `isActive: false`). Live dispatches with mutating side effects require operator confirmation. Running tasks can be stopped in real-time via a **"Stop Run"** control, which aborts network requests using `AbortController` and halts subsequent DAG nodes.
-5. **Defense-in-Depth Security:** Integration credentials are encrypted with authenticated **AES-256-GCM**, outbound HTTP calls pass through a strict **Server-Side Request Forgery (SSRF) Egress Firewall**, and local file operations are sandboxed to prevent path traversal attacks.
+**AetherFlow** solves this paradigm by delivering an end-to-end, full-stack workflow orchestration platform engineered around five core pillars:
+1. **Natural Language Synthesis:** Users describe workflows in plain English (e.g., *"Every day at 10 PM check my latest YouTube video, generate an AI summary, and send it to Telegram"*). AetherFlow translates this intent into a validated **Directed Acyclic Graph (DAG)** Abstract Syntax Tree (AST) via Google Gemini 2.5 Flash or its deterministic local semantic synthesizer.
+2. **Full-Bleed Visual DAG IDE:** Graphs render inside a dedicated canvas powered by `@xyflow/react` v12 (`#0B0D12` obsidian canvas, custom Trigger/Action/Logic nodes, animated edges, slide-out node palette, and collapsible inspector drawer).
+3. **Algorithmic Topological Execution & Resilient Interpolation:** The engine computes node in-degrees using **Kahn’s Topological Sorting Algorithm** ($\mathcal{O}(V + E)$), detects and rejects circular dependencies prior to execution, and executes nodes topologically with upstream-aware, case-insensitive runtime variable interpolation (`{{node-2.output.latestVideoTitle}}`, `{{node-3.output.text}}`).
+4. **Explicit Consent, Auth Gate & Run Controls:** The Command Studio enforces strict JWT cookie verification (`/api/auth/me`) without auto-login bypasses or prefilled demo passwords. Workflows and cron schedules default to an **inactive/draft state** (`isPublished: false`, `isActive: false`). Running tasks can be stopped in real-time via **"Stop Run"**, aborting outbound HTTP calls through `AbortController` and halting subsequent DAG nodes.
+5. **Defense-in-Depth Security & Verified Vault:** Integration credentials are whitespace-sanitized, verified live against official endpoints (with on-demand **Ping** diagnostics and actionable error feedback) prior to authenticated **AES-256-GCM** encryption in PostgreSQL. Outbound HTTP requests pass through an **SSRF Egress Firewall**, and local file operations are isolated inside `storage/sandbox/`.
 
-The system features a **13/13 automated test suite pass rate** and **zero compilation warnings** across all 29 Next.js App Router endpoints.
+The system passes **13/13 automated engineering verification tests** (`tests/runner.test.js`) and compiles cleanly across all **38 Next.js App Router routes** (`28/28` prerendered static pages + server-rendered API/dynamic routes).
 
 ---
 
 ## Table of Contents
 1. [AetherFlow in Plain English (The Easy Way)](#1-aetherflow-in-plain-english-the-easy-way)
-2. [What is Used (Technology Stack Breakdown)](#2-what-is-used-technology-stack-breakdown)
-3. [How It Works (System Architecture & Execution Lifecycle)](#3-how-it-works-system-architecture--execution-lifecycle)
-4. [How It is Used (Step-by-Step Operator & User Guide)](#4-how-it-is-used-step-by-step-operator--user-guide)
+2. [Technology Stack & Engineering Design System](#2-technology-stack--engineering-design-system)
+3. [System Architecture & Execution Lifecycle](#3-system-architecture--execution-lifecycle)
+4. [Local Setup & Production Cloud Deployment (Vercel + Render)](#4-local-setup--production-cloud-deployment-vercel--render)
 5. [Core Functional Modules](#5-core-functional-modules)
 6. [Security & Defense-in-Depth Architecture](#6-security--defense-in-depth-architecture)
-7. [Database Design & Data Modeling](#7-database-design--data-modeling)
+7. [Database Design & PostgreSQL Schema](#7-database-design--postgresql-schema)
 8. [Algorithmic & Mathematical Foundations](#8-algorithmic--mathematical-foundations)
-9. [Verification, Quality Assurance & Test Results](#9-verification-quality-assurance--test-results)
-10. [Viva Voce & Technical Interview Guide (21 In-Depth Q&As)](#10-viva-voce--technical-interview-guide-21-in-depth-qas)
+9. [Verification, Quality Assurance & Build Audit](#9-verification-quality-assurance--build-audit)
+10. [Viva Voce & Technical Interview Guide (22 In-Depth Q&As)](#10-viva-voce--technical-interview-guide-22-in-depth-qas)
 11. [Limitations & Future Scope](#11-limitations--future-scope)
 12. [Conclusion & Academic References](#12-conclusion--academic-references)
 
@@ -46,66 +47,84 @@ The system features a **13/13 automated test suite pass rate** and **zero compil
 ## 1. AetherFlow in Plain English (The Easy Way)
 
 ### 1.1 The Restaurant Kitchen Analogy
-To understand AetherFlow without getting lost in technical jargon, imagine a high-end restaurant kitchen:
-- **The Customer's Request (Natural Language):** You say: *"I want a fresh tomato pasta delivered to table 5."* You don't specify the 40 individual knife strokes or pan movements.
-- **The Head Chef / AI Synthesizer:** Google Gemini 2.5 Flash breaks your request into a sequential recipe:
-  1. *Step 1 (Trigger):* Customer places order.
-  2. *Step 2 (Action):* Boil pasta and chop tomatoes.
-  3. *Step 3 (Action):* Cook sauce and toss pasta together.
-  4. *Step 4 (Action):* Plate the dish and deliver to table 5.
-- **The Recipe Board (Visual DAG Canvas):** The recipe is drawn on a board with arrows pointing forward. You can see what needs to be cooked first.
-- **The Rule of No Loops (Acyclic Graph):** You can't toss the pasta before boiling it, and you cannot boil pasta using cooked pasta. The recipe must move forward in one direction. Kahn's Algorithm makes sure there are no circular loops.
-- **Passing Ingredients (Variable Interpolation):** The chopped tomatoes from Step 2 are passed directly to Step 3 using a token: `{{step-2.output.tomatoes}}`.
-- **The Emergency "Stop Cooking" Bell (In-Flight Cancellation):** If the customer cancels, the manager rings the bell (`Stop Run`). The stove turns off immediately (`AbortController`), and Chefs 3 and 4 never start.
-- **The Safe Pantry (Security Sandbox):** All kitchen knives and spices are locked in an isolated cabinet (`storage/sandbox/`). Nobody can reach into the manager's private office (`../../etc/passwd`).
+To understand AetherFlow without getting lost in distributed-systems terminology, imagine an automated commercial kitchen:
+- **The Customer's Request (Natural Language):** You say: *"Check my latest YouTube upload every evening, write a short summary, and message me on Telegram."* You don't write boilerplate REST wrappers or cron daemons manually.
+- **The Head Chef / AI Synthesizer:** Google Gemini 2.5 Flash (or the built-in local synthesizer) compiles your request into a clear recipe:
+  1. *Step 1 (Trigger):* Scheduled daily trigger fires at the chosen time.
+  2. *Step 2 (Action):* Fetch latest channel upload title and URL via YouTube Data API v3 / official RSS feed.
+  3. *Step 3 (Action):* Summarize the video metadata using Gemini AI.
+  4. *Step 4 (Action):* Format and send the message via the Telegram Bot API.
+- **The Recipe Board (Full-Bleed DAG Canvas):** The workflow is rendered visually with directional dependency edges showing exact data flow from trigger to delivery.
+- **The Rule of No Loops (Acyclic Graph):** You cannot deliver a dish before cooking it, and you cannot cook an ingredient with itself. Kahn's Algorithm mathematically guarantees zero circular loops before execution starts.
+- **Passing Ingredients (Variable Interpolation):** Upstream outputs (such as `{{node-2.output.latestVideoTitle}}` and `{{node-3.output.text}}`) are dynamically resolved at runtime and injected into downstream parameters.
+- **The Emergency "Stop Cooking" Bell (In-Flight Cancellation):** Ringing **"Stop Run"** broadcasts an `AbortController` signal that cancels active network requests and stops remaining downstream steps.
+- **The Safe Pantry (Security Sandbox):** Local file operations are strictly confined to `storage/sandbox/`, and credential secrets are locked with AES-256-GCM inside PostgreSQL.
 
 ### 1.2 In Short
-AetherFlow allows anyone to type what they want automated in natural English, turns it into a visual flowchart, verifies that it will run properly without breaking, runs it step-by-step across real cloud services, and gives full control to stop, pause, or inspect it at any second.
+AetherFlow allows engineers and operators to write automations in plain English, edit them on a visual node-graph IDE, verify DAG acyclicity with Kahn's Algorithm, dry-run logic without spending quota, and execute real cloud APIs with real-time cancellation, persistent PostgreSQL observability, and split Vercel/Render cloud deployment.
 
 ---
 
-## 2. What is Used (Technology Stack Breakdown)
+## 2. Technology Stack & Engineering Design System
 
-Every layer of AetherFlow is built using pure modern standards without unnecessary wrappers or bloat:
+### 2.1 Core Stack Breakdown
+Every layer of AetherFlow is constructed using pure modern JavaScript standards verified directly against [`package.json`](file:///c:/Users/Yogesh%20Kumar/OneDrive/Documents/Desktop/Aether-Flow/package.json):
 
 | Layer | Technology | Version | Purpose & Rationale |
 | :--- | :--- | :--- | :--- |
-| **Frontend Framework** | **Next.js (App Router)** | `14.2.15` | Hybrid SSR/client architecture with fast server route handlers. |
-| **UI Library** | **React** | `18.3.1` | Declarative component UI and reactive state hooks (`useState`, `useEffect`). |
-| **Language Policy** | **Pure JavaScript (ES6+)** | `ES2022+` | **Zero TypeScript**. Transparent evaluation, rapid build times, no compilation friction. |
-| **Styling & Design** | **Tailwind CSS** | `3.4.1` | Utility-first responsive design following Linear/Stripe aesthetic guidelines. |
-| **Visual Node Canvas** | **`@xyflow/react`** | `12.3.5` | Interactive node graph builder with custom node types, handles, and animated edges. |
-| **Icons & Visuals** | **`lucide-react`** | `0.453.0` | Crisp, accessible SVG iconography. |
-| **Data Visualization** | **Recharts** | `2.13.0` | Responsive SVG charts for execution history, throughput, and wall latency. |
-| **ORM & Database** | **Prisma ORM + SQLite** | `5.21.1` | Type-safe SQL database queries. Zero-dependency local SQLite file (`dev.db`). |
-| **Production DB (Ready)**| **PostgreSQL** | `15+` | Seamless drop-in replacement for enterprise deployments via `DATABASE_URL`. |
-| **Artificial Intelligence**| **Google Gemini 2.5 Flash** | `REST v1` | Natural-language-to-DAG AST generation with automated local heuristic fallback. |
-| **Authentication** | **JWT + bcryptjs** | `2.4.3` | Stateless HTTP-only session cookies and salted password hashing. |
-| **Cryptography** | **Node.js `crypto` module** | `Built-in` | Authenticated **AES-256-GCM** encryption with 12-byte IV and 16-byte auth tags. |
-| **Network & Egress** | **Node.js `fetch` + `AbortController`** | `Native` | Standard HTTP client with IP address validation and real-time request abortion. |
-| **Scheduling Engine** | **Prisma Schedule Model** | `Built-in` | Timezone-aware cron daemons with idempotency reconciliation. |
-| **File Sandbox** | **Node.js `fs/promises`** | `Built-in` | Sandboxed local file I/O restricted to `storage/sandbox/` with path validation. |
-| **Third-Party APIs** | **YouTube, Telegram, GitHub, Resend, Discord, Slack** | `Official` | Official REST & Bot APIs with zero simulated fakes for live execution. |
-| **Testing Harness** | **Node.js `assert` test runner** | `Built-in` | Zero-dependency standalone test suite (`tests/runner.test.js`). |
+| **Frontend Framework** | **Next.js (App Router)** | `14.2.15` | Unified hybrid SSR, static generation, API Route Handlers, and `beforeFiles` reverse-proxy rewrites. |
+| **UI Library** | **React** | `18.3.1` | Declarative component architecture with client hooks (`useState`, `useEffect`) and fast reconciliation. |
+| **Language Policy** | **Pure JavaScript (ES6+)** | `ES2022+` | **Zero TypeScript**. Zero transpile boilerplate, transparent source review, fast builds. |
+| **Styling & Design** | **Tailwind CSS** | `3.4.14` | Utility-first layout backed by HSL + CSS custom property tokens in `globals.css`. |
+| **Visual Node Canvas** | **`@xyflow/react`** | `12.3.5` | Interactive node-graph IDE with custom dark nodes, smoothstep edges, minimap, and zoom controls. |
+| **Motion & UI Utils** | **`framer-motion` / `clsx`** | `11.11.9` | Subtle interface transitions and accessible component class composition (`class-variance-authority`, `tailwind-merge`). |
+| **Icons & Charts** | **`lucide-react` / `recharts`** | `0.453.0` / `2.13.0` | Crisp SVG developer iconography and interactive execution latency/throughput charts. |
+| **ORM & Database** | **Prisma ORM + PostgreSQL** | `5.21.1` / `PG 16+` | Relational persistence (`User`, `Workflow`, `WorkflowVersion`, `Schedule`, `Integration`, `Execution`, `ExecutionStep`, `AuditLog`). |
+| **Artificial Intelligence**| **Google Gemini 2.5 Flash** | `REST v1beta` | Natural-language DAG generation and text synthesis with OpenAI / local deterministic fallback. |
+| **Authentication** | **JWT + bcryptjs + Cookie** | `9.0.2` / `2.4.3` | Stateless HTTP-only `aetherflow_session` cookies and salted password hashing (10 rounds). |
+| **Validation** | **Zod + Hook Form** | `3.23.8` / `7.53.1` | Strict schema validation for DAG definitions and client/server forms. |
+| **Cryptography** | **Node.js `crypto`** | `Built-in` | Authenticated **AES-256-GCM** encryption with 12-byte random IV and 16-byte auth tags. |
+| **Email & Messaging** | **Resend + Nodemailer** | `REST` / `10.2.1` | Live HTML-formatted email delivery (Resend HTTP API & SMTP fallback), plus Telegram, Discord, Slack bots. |
+| **Testing Harness** | **Node.js `assert` Runner** | `Built-in` | Zero-dependency automated suite (`tests/runner.test.js`) validating engine, graph math, security, and APIs. |
+
+### 2.2 Neutral Dark Engineering Design System
+In the December UI redesign, AetherFlow transitioned from generic black-and-bright-purple SaaS templates to a purpose-built developer platform aesthetic (`src/app/globals.css`), combining Linear's typography restraint, Vercel's monochrome clarity, and n8n's workflow canvas prominence:
+
+| Surface / Token | Hex Value | Usage |
+| :--- | :--- | :--- |
+| **Main Canvas (`--af-bg`)** | `#0B0D12` | Primary workspace canvas and marketing/auth obsidian backdrop |
+| **Sidebar (`--af-sidebar`)** | `#10131A` | Fixed left navigation rail and Studio header surfaces |
+| **Card Surface (`--af-surface`)** | `#171B24` | Standard cards, DAG nodes, execution timeline containers |
+| **Elevated Panel (`--af-elevated`)** | `#1D2330` | Popovers, dropdowns, inspector drawers, modal dialogs |
+| **Structural Border (`--af-border`)** | `#303849` | Hairline component and table separators (`1px`) |
+| **Primary / Secondary Ink** | `#F5F7FF` / `#A3AEC1` | High-contrast labels, headings, and muted technical metadata |
+| **Primary / Cyan Accents** | `#8B7CFF` / `#45B8D5` | Active states, primary actions, selected DAG nodes, edge flow highlights |
+| **Semantic Status** | `#35C995` / `#F0B45E` / `#F47782` | `SUCCEEDED` emerald, `WARNING`/`TEST RUN` amber, `FAILED` rose |
+
+Key architectural UI upgrades across routes:
+- **Asymmetric Split Landing Page (`/`)**: Pairs developer-focused hero typography with an interactive live DAG workflow preview centerpiece.
+- **Split Auth Architecture (`/login`, `/signup`)**: Removes prefilled credentials and unauthenticated "instant studio" bypasses; the workspace layout (`src/app/app/layout.jsx`) actively verifies `/api/auth/me` before rendering `/app/*`.
+- **Command Studio (`/app`)**: Integrates the natural-language workflow synthesizer prompt bar directly alongside compact pipeline metrics, quick-start onboarding, active pipelines, and recent runs.
+- **Full-Bleed DAG IDE (`/app/workflows/[id]`, `/app/workflows/new`)**: Removes padded scrolling containers on editor routes (`isEditorRoute` in `src/app/app/layout.jsx`) so the React Flow canvas fills the viewport edge-to-edge with a slide-out node palette and docked property inspector.
 
 ---
 
-## 3. How It Works (System Architecture & Execution Lifecycle)
+## 3. System Architecture & Execution Lifecycle
 
 ### 3.1 Architectural Flowchart
 ```mermaid
 flowchart TD
-    User["User (Natural Language / Canvas)"] --> Prompt["Prompt: 'Check GitHub and alert Discord'"]
+    User["Operator (Natural Language / DAG IDE)"] --> Prompt["Prompt: 'Check latest YouTube upload, summarize, alert Telegram'"]
     Prompt --> Synthesizer["AI Synthesizer (Gemini 2.5 Flash / Local AST)"]
-    Synthesizer --> AST["Validated Graph Definition (Nodes & Edges)"]
-    AST --> Canvas["Interactive Canvas (@xyflow/react)"]
+    Synthesizer --> AST["Validated Graph Definition (Nodes & Edges + Source Tracking)"]
+    AST --> Canvas["Full-Bleed Visual Canvas (@xyflow/react)"]
     
     Canvas --> Validation{"Kahn's DAG Validation"}
     Validation -- "Cycle Detected" --> Reject["Reject with Cycle Error (O(V+E))"]
-    Validation -- "Valid Acyclic DAG" --> SaveDraft["Save as Inactive Draft (isPublished: false)"]
+    Validation -- "Valid Acyclic DAG" --> SaveDraft["Persist Draft in PostgreSQL (isPublished: false)"]
     
     SaveDraft --> TriggerRun{"Operator Triggers Execution"}
-    TriggerRun -- "Test Run (Simulation)" --> SimEngine["Execute Mock Fixtures (0 Quota Spent)"]
+    TriggerRun -- "Test Run (Simulation)" --> SimEngine["Execute Realistic Fixtures (isSimulated: true)"]
     TriggerRun -- "Run Workflow (Live)" --> SideEffectCheck{"External Side-Effects?"}
     
     SideEffectCheck -- "Yes" --> ConfirmModal["Operator Explicit Confirmation"]
@@ -113,90 +132,85 @@ flowchart TD
     SideEffectCheck -- "No" --> ExecEngine
     
     ExecEngine --> Debounce["Idempotency Debounce Check (2s)"]
-    Debounce --> KahnSort["Sort Nodes into Topological Execution Array"]
-    KahnSort --> AbortSetup["Register AbortController in Memory"]
+    Debounce --> DecryptCreds["Decrypt User Vault Keys (AES-256-GCM)"]
+    DecryptCreds --> KahnSort["Topological Sort Sequence (Kahn's Algorithm)"]
+    KahnSort --> AbortSetup["Register AbortController in activeExecutionSignals"]
     
-    AbortSetup --> NodeLoop["For Each Node in Topological Sequence"]
+    AbortSetup --> NodeLoop["For Each Node in Topological Order"]
     NodeLoop --> AbortCheck{"Cancelled by Operator?"}
-    AbortCheck -- "Yes" --> MarkCancelled["Mark Step CANCELLED & Abort Network HTTP"]
+    AbortCheck -- "Yes" --> MarkCancelled["Mark CANCELLED & Abort HTTP Requests"]
     MarkCancelled --> TerminateRun["Execution Status -> CANCELLED"]
     
-    AbortCheck -- "No" --> Interpolate["Interpolate Tokens ({{node-1.output.*}})"]
-    Interpolate --> Dispatch["Dispatch to Real Adapter (GitHub, Telegram, etc.)"]
+    AbortCheck -- "No" --> Interpolate["Interpolate Tokens ({{node-k.output.*}} + Case-Insensitive Fallbacks)"]
+    Interpolate --> Dispatch["Dispatch to Real Adapter (YouTube, AI, Telegram, GitHub, Email, HTTP, File)"]
     Dispatch --> SSRFGuard{"SSRF & Sandbox Egress Filter"}
-    SSRFGuard -- "Private IP / Traversal" --> Block["Throw Security Error"]
-    SSRFGuard -- "Valid" --> API["Execute External Service"]
-    API --> PersistStep["Persist ExecutionStep in SQLite"]
+    SSRFGuard -- "Private IP / Traversal" --> Block["Throw Security Exception"]
+    SSRFGuard -- "Permitted" --> API["Execute External Service / Sandbox I/O"]
+    API --> PersistStep["Persist ExecutionStep Payload & Latency in PostgreSQL"]
     PersistStep --> NodeLoop
     
     NodeLoop -- "All Steps Done" --> Complete["Execution Status -> SUCCEEDED"]
-    Complete --> Telemetry["Update Observability Charts & Latency"]
+    Complete --> Telemetry["Update Execution Trace & Recharts Analytics"]
 ```
 
-### 3.2 The 7-Step Step-by-Step Lifecycle
-
-1. **Step 1: Intent Ingestion & Compilation**
-   The user types an automation prompt or drags nodes onto the canvas. The Natural Language Synthesizer contacts Google Gemini 2.5 Flash (or the local heuristic compiler) to decompose the text into a formal JSON definition containing nodes (`id`, `type`, `config`, `position`) and directed edges (`source`, `target`).
-2. **Step 2: Mathematical Cycle Verification (Kahn's Algorithm)**
-   Before any execution is allowed, the graph definition is validated. The system computes the in-degree of every node. If any circular loop exists ($A \to B \to C \to A$), Kahn's algorithm fails to visit all nodes and immediately returns an error detailing the offending cycle.
-3. **Step 3: Draft Mode Storage (Explicit Consent)**
-   When created or compiled, the workflow is saved with `isPublished: false`. It **never** starts automatically. The user maintains full control over when to publish, edit, or test the pipeline.
-4. **Step 4: Credential Decryption**
-   If running in Live mode, the executor fetches the user's encrypted third-party credentials from SQLite and decrypts them using AES-256-GCM. If running in **Test Run Mode**, realistic fixtures are substituted so the student/evaluator can inspect the workflow without configuring external keys.
-5. **Step 5: Topological Execution Loop**
-   The executor iterates through the sorted node list. For each node:
-   - It checks whether the operator has triggered `cancelExecution`.
-   - It resolves dynamic tokens (`{{node-2.output.videoTitle}}`) using outputs from upstream nodes.
-   - It invokes the dedicated service adapter (`handlers/youtube.js`, `handlers/github.js`, etc.).
-   - It checks outbound network requests against the SSRF filter and local file writes against the sandbox boundary.
-6. **Step 6: Real-Time In-Flight Cancellation**
-   If the operator clicks **"Stop Run"** while a workflow is running:
-   - An abort signal is broadcast via the registered `AbortController`.
-   - Active HTTP fetch calls abort instantly with `AbortError`.
-   - The Kahn execution loop breaks immediately, preventing future steps from starting.
-   - The step and execution records are marked as `CANCELLED`.
-7. **Step 7: Observability & Persistent Auditing**
-   Start timestamps, completion timestamps, wall latencies, input parameters, and output verification data are stored in SQLite and displayed on the Execution Detail page.
+### 3.2 End-to-End 7-Step Lifecycle
+1. **Intent Ingestion & Source-Aware AST Compilation:**
+   The operator enters an English prompt or composes nodes in the visual canvas. `src/lib/workflow/ai-generator.js` compiles nodes and directed edges into JSON, explicitly tracking producer node IDs (`youtubeNodeId`, `aiNodeId`) so downstream notification nodes reference exact upstream metadata (`{{node-2.output.latestVideoTitle}}`, `{{node-2.output.latestVideoUrl}}`, `{{node-3.output.text}}`).
+2. **Mathematical Cycle Verification (Kahn's Algorithm):**
+   `src/lib/workflow/validator.js` runs Zod schema checks (`WorkflowDefinitionSchema`), requires at least one Trigger node, builds adjacency/in-degree maps, and rejects any cycle ($A \to B \to C \to A$) in $\mathcal{O}(V + E)$ time.
+3. **Draft Storage & Auth Gate Enforcement:**
+   New workflows save with `isPublished: false` and schedules with `isActive: false`, preventing unintended background dispatch. Only authenticated users passing JWT session checks (`getSessionUser()`) access Studio endpoints.
+4. **Live Credential Verification & AES-256-GCM Decryption:**
+   When executing live workflows, `executor.js` decrypts the owner's saved credentials from PostgreSQL via `src/lib/crypto.js` and injects them into `telegram`, `youtube`, `email`, and `ai` execution configs alongside environment defaults.
+5. **Topological Execution & Case-Insensitive Variable Resolution:**
+   `interpolateVariables()` resolves direct mustache paths (`{{node-2.output.latestVideoTitle}}`) and falls back case-insensitively across prior `stepOutputs` (`latestVideoTitle`, `videoTitle`, `title`, `items[0].title`, `latestVideoUrl`, `url`, `items[0].url`, `text`) so even legacy workflow definitions interpolate reliably without leaving literal `{{...}}` tokens.
+6. **Real-Time In-Flight Cancellation:**
+   `POST /api/executions/[id]/cancel` triggers `cancelExecution()`, calling `controller.abort()` on the registered `AbortController`. Active `fetch` calls terminate immediately, the execution loop halts remaining steps, and status transitions to `CANCELLED`.
+7. **Persistent Auditing & Execution Inspector:**
+   Every node records exact start/completion timestamps, `durationMs`, interpolated `input` JSON, `output` JSON, and any error diagnostics in PostgreSQL for inspection on `/app/executions/[id]` and `/app/analytics`.
 
 ---
 
-## 4. How It is Used (Step-by-Step Operator & User Guide)
+## 4. Local Setup & Production Cloud Deployment (Vercel + Render)
 
-### 4.1 Running AetherFlow Locally
-1. **Clone & Install:**
+### 4.1 Local Evaluation Setup (PostgreSQL + Next.js)
+1. **Start Local PostgreSQL Container:**
    ```bash
-   git clone <repo-url>
-   cd Aether-Flow
-   npm install
+   docker compose up -d postgres
    ```
-2. **Configure Environment:**
-   Create `.env` with standard defaults (placeholders work immediately):
+   (`docker-compose.yml` provisions `postgres:16-alpine` on port `5432` with database `aetherflow` and optional `redis:7-alpine` on port `6379`.)
+2. **Install Dependencies & Configure `.env`:**
+   ```bash
+   npm install
+   cp .env.example .env
+   ```
+   Required `.env` entries:
    ```env
-   DATABASE_URL="file:./dev.db"
-   JWT_SECRET="aetherflow-jwt-super-secret-key-2026"
-   ENCRYPTION_KEY="aetherflow-aes-256-encryption-k!"
+   DATABASE_URL="postgresql://postgres:postgrespassword@localhost:5432/aetherflow?schema=public"
+   JWT_SECRET="aetherflow_jwt_secret_change_in_production_key_32chars"
+   ENCRYPTION_KEY="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
    PORT=3000
    ```
-3. **Initialize Database & Seed Data:**
+3. **Sync Schema, Seed Workspace & Run Locally:**
    ```bash
+   npx prisma generate
    npx prisma db push
    node prisma/seed.js
-   ```
-4. **Launch Dev Server:**
-   ```bash
    npm run dev
    ```
-   Open **`http://localhost:3000`** in Google Chrome.
+   Access the Studio at **`http://localhost:3000`**.
 
-### 4.2 Navigating the Application
-- **Login:** Navigate to `/login`. Sign in using `demo@aetherflow.dev` / `password123`.
-- **Command Studio (`/app`):** View overall system metrics (Total Runs, 100% Success Rate, Avg Latency), review the Automation Quick Start guide, and compile prompts.
-- **Workflow Canvas (`/app/workflows/[id]`):** Drag and drop nodes, connect handles, and edit configurations.
-- **Testing without External Keys:** Click **"Test Run"** on any workflow to verify DAG variable passing without spending API quota.
-- **Running Live:** Connect credentials in `/app/integrations` and click **"Run Workflow"**.
-- **Stopping a Task:** Go to `/app/executions/[id]` during a run and click **"Stop Run"**.
-- **Managing Cron Jobs (`/app/schedules`):** Click **Resume** to activate a schedule, **Pause** to hold it, **Edit** to modify cron times and timezones, and **Delete** to remove it.
-- **Testing Security (`/app/settings/security`):** Click **"Test Loopback"** to watch the SSRF firewall block `127.0.0.1`.
+### 4.2 Production Cloud Deployment Architecture (Render + Vercel)
+AetherFlow ships ready for separated cloud hosting with zero CORS issues or cross-origin cookie breakage:
+
+1. **Backend & Managed PostgreSQL on Render (`render.yaml` Blueprint):**
+   - Provisions **`aetherflow-db`**: Render Managed PostgreSQL (`databaseName: aetherflow`, `user: aetherflow`).
+   - Provisions **`aetherflow-backend`**: Node.js web service built via `npm install --include=dev && npm run build` (keeping `tailwindcss`, `postcss`, `autoprefixer`, and `prisma` available in production builds), started via `npx prisma db push --skip-generate && node prisma/seed.js && npm start`.
+   - Exposes `GET /api/health` (`src/app/api/health/route.js`), which executes `SELECT 1` via Prisma and returns HTTP `200` (`status: "ok", database: "connected"`) or `503` if PostgreSQL is unreachable.
+   - Auto-generates cryptographic secrets (`JWT_SECRET`, `ENCRYPTION_KEY`) via Render Blueprint `generateValue: true`.
+2. **Frontend Proxy on Vercel (`vercel.json` + `next.config.mjs`):**
+   - Vercel deploys the Next.js App Router frontend configured with `BACKEND_URL=https://<your-render-service>.onrender.com`.
+   - `next.config.mjs` defines a `beforeFiles` rewrite routing all `/api/:path*` browser traffic seamlessly to `${BACKEND_URL}/api/:path*`, keeping `aetherflow_session` cookies same-origin on the Vercel domain while persisting database records and running DAG executions on Render.
 
 ---
 
@@ -204,59 +218,56 @@ flowchart TD
 
 ### 5.1 Natural Language Workflow Synthesizer
 - **Files:** `src/lib/workflow/ai-generator.js`, `src/app/api/ai/generate/route.js`
-- Translates natural human language into structured DAG schemas.
-- If the external Gemini API is unconfigured or rate-limited, an intelligent **Local Semantic Synthesizer** uses regex heuristics to identify trigger types, action categories, and parameters, ensuring continuous demonstration readiness.
+- Compiles plain-English prompts into typed Trigger, Logic, and Action nodes.
+- Uses Gemini 2.5 Flash when configured, falling back automatically to deterministic pattern synthesis with explicit upstream node ID tracking (`youtubeNodeId`, `aiNodeId`) so multi-step templates interpolate accurately out of the box.
 
-### 5.2 Visual Workflow Builder & Canvas
-- **Files:** `src/app/app/workflows/[id]/page.jsx`, `src/components/workflow/*`
-- Built on `@xyflow/react` v12.
-- Supports custom trigger, logic (Delay, Filter), and action nodes with distinct badges and connection handles.
-- Slide-over configuration drawer enables live editing of parameters, prompt templates, and HTTP headers.
+### 5.2 Visual DAG IDE & Config Inspector
+- **Files:** `src/app/app/workflows/[id]/page.jsx`, `src/app/app/workflows/new/page.jsx`, `src/components/workflow/*`
+- Full-bleed `@xyflow/react` v12 editor supporting node drag/connect, real-time cycle validation (**Validate**), explicit **Test Run** simulation vs. confirmed **Run Workflow** live execution, and slide-over node configuration.
 
-### 5.3 Topological Execution Engine & Cancellation Controller
-- **Files:** `src/lib/workflow/executor.js`, `src/app/api/executions/[id]/cancel/route.js`
-- Orchestrates Kahn's topological sort and node dispatches.
-- Houses the `activeExecutionSignals` registry for in-flight request abortion.
-- Implements exponential backoff retry logic (up to 2 attempts) for transient external failures while immediately honoring operator cancellation.
+### 5.3 Topological Executor & Variable Engine
+- **Files:** `src/lib/workflow/executor.js`, `src/app/api/executions/[id]/cancel/route.js`, `src/app/api/executions/[id]/retry/route.js`
+- Runs Kahn's topological execution order, supports retry/backoff (`maxAttempts = 2`), honors real-time cancellation (`activeExecutionSignals`), merges decrypted integration credentials cleanly into node execution context, and interpolates nested variables with case-insensitive upstream fallback matching.
 
-### 5.4 Reusable Integration Registry & Service Handlers
-- **Files:** `src/lib/integrations/registry.js`, `src/lib/handlers/*`
-- Standardized adapters for:
-  - **YouTube:** Channel metadata, video statistics, recent uploads.
-  - **Telegram:** Markdown dispatch to authorized channels.
-  - **GitHub:** Public repo statistics, issue listing, issue creation.
-  - **Email:** Live email dispatch via Resend API / SMTP.
-  - **Discord & Slack:** Rich JSON embeds and Block Kit webhooks.
-  - **Local Storage:** Sandboxed file read, write, and append operations.
-  - **HTTP Client:** Arbitrary REST calls protected by SSRF filtering.
-  - **Gemini AI:** Context-aware text synthesis and executive digest generation.
+### 5.4 Verified Integration Vault & Ping Diagnostics
+- **Files:** `src/app/api/integrations/route.js`, `src/lib/integrations/registry.js`, `src/app/app/integrations/page.jsx`, `src/lib/handlers/*`
+- **Live Verification Before Persistence:** On `SAVE`, `POST /api/integrations` trims all whitespace from input credentials (`sanitizeCredentials`), checks required fields, executes `reg.checkStatus(cleanCredentials)` against the real external provider (e.g., Telegram `getMe`, YouTube Data API v3, Gemini `generateContent`, Resend/SMTP, GitHub, Discord, Slack), returns clear HTTP `400` diagnostic errors if invalid, and only then encrypts and persists the credential in PostgreSQL.
+- **On-Demand Ping (`TEST`) & Disconnect:** Operators can click **Ping** on any connected integration to re-verify live API reachability on demand, or **Disconnect** to remove stored credentials.
+- **10 Modular Action Handlers (`src/lib/handlers/`):**
+  `ai.js` (Gemini / OpenAI / local), `youtube.js` (Data API v3 + public XML RSS fallback on search `401`), `telegram.js` (Bot API `sendMessage`), `github.js` (REST v3 repo/issues), `email.js` (Resend API + Nodemailer SMTP + styled HTML templating), `discord.js`, `slack.js`, `http.js` (SSRF-protected egress), `file.js` (sandboxed filesystem I/O), and `browser.js`.
 
 ---
 
 ## 6. Security & Defense-in-Depth Architecture
 
 ### 6.1 Server-Side Request Forgery (SSRF) Egress Defense
-When workflows execute outbound HTTP requests, malicious users might attempt to target internal network services. AetherFlow enforces strict egress validation in `src/lib/handlers/http.js`:
-- **Loopback Blocking:** Rejects `localhost`, `127.0.0.1`, `::1`.
-- **Private Subnet Blocking:** Rejects RFC 1918 addresses (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`).
-- **Cloud Metadata Blocking:** Rejects `169.254.169.254` (AWS, GCP, Azure, DigitalOcean link-local metadata endpoints).
+In `src/lib/handlers/http.js` and tested interactively at `/app/settings/security` (`/api/security/test-ssrf`):
+- Blocks loopback targets (`localhost`, `127.0.0.1`, `::1`).
+- Blocks private RFC 1918 IP ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`).
+- Blocks link-local cloud metadata endpoints (`169.254.169.254`).
 
-### 6.2 Authenticated AES-256-GCM Encryption
-Third-party credentials are encrypted prior to database insertion in `src/lib/crypto.js`:
-- **Cipher:** `aes-256-gcm` (Authenticated Encryption with Associated Data).
-- **Initialization Vector:** Unique 12-byte cryptographically secure random IV per secret.
-- **Authentication Tag:** 16-byte tag verifying ciphertext integrity. Any tampering causes decryption to fail safely rather than executing unauthorized payloads.
+### 6.2 Authenticated AES-256-GCM Credential Encryption
+Implemented in [`src/lib/crypto.js`](file:///c:/Users/Yogesh%20Kumar/OneDrive/Documents/Desktop/Aether-Flow/src/lib/crypto.js):
+- Normalizes `ENCRYPTION_KEY` via hex decoding (when 64 hex characters are provided) or SHA-256 key derivation.
+- Encrypts every integration credential payload using `aes-256-gcm` with a cryptographically random 12-byte IV (`crypto.randomBytes(12)`) and 16-byte authentication tag (`ivHex:authTagHex:cipherHex`). Any database ciphertext tampering causes authentication-tag verification failure.
 
 ### 6.3 Sandboxed Filesystem Isolation
-Local file operations in `src/lib/handlers/file.js` are strictly restricted:
-- All operations are confined to `<project-root>/storage/sandbox/`.
-- Relative path components (`../`, `..\\`) are resolved and compared against the sandbox root. Path traversal attempts (`../../etc/passwd`) throw immediate security exceptions.
+Implemented in `src/lib/handlers/file.js`:
+- Confines all `LOCAL_FILE_WRITE`, `LOCAL_FILE_READ`, and `LOCAL_FILE_APPEND` operations inside `<project-root>/storage/sandbox/`.
+- Normalizes paths via `path.resolve()` and rejects directory traversal payloads (`../../etc/passwd`) with an immediate security exception.
+
+### 6.4 Authentication & Session Protection
+Implemented in [`src/lib/auth.js`](file:///c:/Users/Yogesh%20Kumar/OneDrive/Documents/Desktop/Aether-Flow/src/lib/auth.js) and [`src/app/app/layout.jsx`](file:///c:/Users/Yogesh%20Kumar/OneDrive/Documents/Desktop/Aether-Flow/src/app/app/layout.jsx):
+- Salted password hashing with `bcryptjs` (10 salt rounds) and strict email/password validation on both client forms and `/api/auth/signup` / `/api/auth/login`.
+- Signed JWTs stored in `httpOnly`, `sameSite: "lax"`, `secure: production` cookies (`aetherflow_session`) with 7-day expiry.
+- Mandatory Studio route guard (`AppLayout` verifies `/api/auth/me`, redirecting unauthenticated visitors to `/login`).
 
 ---
 
-## 7. Database Design & Data Modeling
+## 7. Database Design & PostgreSQL Schema
 
-### 7.1 Entity-Relationship (ER) Diagram
+Verified against [`prisma/schema.prisma`](file:///c:/Users/Yogesh%20Kumar/OneDrive/Documents/Desktop/Aether-Flow/prisma/schema.prisma) (`datasource db { provider = "postgresql" }`):
+
 ```mermaid
 erDiagram
     User ||--o{ Workflow : owns
@@ -273,6 +284,8 @@ erDiagram
         String passwordHash
         String name
         String role
+        DateTime createdAt
+        DateTime updatedAt
     }
 
     Workflow {
@@ -283,6 +296,14 @@ erDiagram
         String triggerType
         String definition
         String userId FK
+    }
+
+    WorkflowVersion {
+        String id PK
+        String workflowId FK
+        Int versionNumber
+        String definition
+        String changelog
     }
 
     Schedule {
@@ -299,8 +320,10 @@ erDiagram
         String id PK
         String userId FK
         String provider
+        String name
         String credentials
         String status
+        DateTime lastSyncAt
     }
 
     Execution {
@@ -329,6 +352,15 @@ erDiagram
         String output
         String errorMessage
     }
+
+    AuditLog {
+        String id PK
+        String userId FK
+        String action
+        String resourceType
+        String resourceId
+        String metadata
+    }
 ```
 
 ---
@@ -336,40 +368,44 @@ erDiagram
 ## 8. Algorithmic & Mathematical Foundations
 
 ### 8.1 Directed Acyclic Graph (DAG) Formulation
-A workflow is modeled as a directed graph $G = (V, E)$, where $V$ represents nodes (Triggers, Actions, Logic) and $E = \{(u, v) \mid u, v \in V\}$ represents directed dependency edges. The graph is valid if and only if it contains no directed cycles:
-$$\forall v \in V, \quad \nexists \text{ path } v \to \dots \to v$$
+A workflow is formalized as a directed graph $G = (V, E)$, where vertices $V$ denote Trigger, Logic, and Action nodes and edges $E = \{(u, v) \mid u, v \in V\}$ represent sequential execution dependencies. A workflow definition is valid iff $G$ contains at least one Trigger node and zero directed cycles:
+$$\forall v \in V, \quad \nexists \text{ non-empty path } v \to \dots \to v$$
 
 ### 8.2 Kahn's Algorithm Pseudocode & Complexity
+Implemented in [`src/lib/workflow/validator.js`](file:///c:/Users/Yogesh%20Kumar/OneDrive/Documents/Desktop/Aether-Flow/src/lib/workflow/validator.js) (104 lines):
 ```text
-Algorithm: Kahn's Topological Sort
+Algorithm: Kahn's Topological Sort & Cycle Detection
 Input: Graph G = (V, E)
-Output: Sorted execution sequence L, or CycleError
+Output: Validated topological sequence or CycleError
 
-1. Compute in-degree deg^-(v) for each v in V
-2. Initialize Queue Q with all v in V where deg^-(v) == 0
-3. Initialize List L = []
-4. While Q is not empty:
-     u = Q.dequeue()
-     Append u to L
-     For each neighbor w where (u, w) in E:
+1. Validate JSON schema via Zod (WorkflowDefinitionSchema)
+2. Verify |triggerNodes| >= 1
+3. Compute in-degree deg^-(v) for each v in V and build adjacency list adj[u]
+4. Initialize Queue Q with all v in V where deg^-(v) == 0
+5. Initialize visitedCount = 0
+6. While Q is not empty:
+     u = Q.shift()
+     visitedCount = visitedCount + 1
+     For each neighbor w in adj[u]:
          deg^-(w) = deg^-(w) - 1
          If deg^-(w) == 0:
-             Q.enqueue(w)
-5. If |L| < |V|:
-     Throw CycleDetectedError("Workflow contains cyclical dependency")
-6. Return L
+             Q.push(w)
+7. If visitedCount < |V|:
+     Report "Workflow contains a cycle or loop dependency. Workflows must be acyclic."
+8. Emit disconnected-node warnings for isolated nodes when |V| > 1
 ```
-- **Time Complexity:** $\mathcal{O}(|V| + |E|)$ — Every vertex is enqueued once, and every edge is traversed once.
-- **Space Complexity:** $\mathcal{O}(|V| + |E|)$ — Storing in-degree maps and adjacency lists.
+- **Time Complexity:** $\mathcal{O}(|V| + |E|)$ — Each node enters the queue at most once and each edge decrements one in-degree counter once.
+- **Space Complexity:** $\mathcal{O}(|V| + |E|)$ — Stores vertex set, adjacency list, and in-degree map.
 
 ---
 
-## 9. Verification, Quality Assurance & Test Results
+## 9. Verification, Quality Assurance & Build Audit
 
-### 9.1 Automated Test Suite (`tests/runner.test.js`)
-The standalone test runner executes 13 rigorous integration tests against the live SQLite database:
+### 9.1 Automated Engineering Test Suite (`npm test`)
+Executed cleanly after all fixes against the live PostgreSQL instance (`13 Passed, 0 Failed`):
 
 ```text
+> aetherflow@1.0.0 test
 > node tests/runner.test.js
 
 🧪 Starting AetherFlow Engineering Test Suite (Pure JavaScript)...
@@ -392,14 +428,15 @@ Test Results: 13 Passed, 0 Failed
 ========================================
 ```
 
-### 9.2 Route Compilation Audit (All 29 App Router Routes)
-Next.js production build (`npm run build`) verifies clean compilation across every endpoint:
+### 9.2 Route Compilation Audit (`npm run build`)
+Verified production bundle output (`prisma generate && next build`) across all **38 App Router routes** (`28/28` prerendered static pages, zero errors):
+
 ```text
 ✓ Compiled successfully
-✓ Generating static pages (29/29)
+✓ Generating static pages (28/28)
 
 Route (app)                              Size     First Load JS
-┌ ○ /                                    48.6 kB         150 kB
+┌ ○ /                                    47.3 kB         149 kB
 ├ ○ /_not-found                          876 B          88.3 kB
 ├ ƒ /api/ai/generate                     0 B                0 B
 ├ ƒ /api/analytics                       0 B                0 B
@@ -411,6 +448,7 @@ Route (app)                              Size     First Load JS
 ├ ƒ /api/executions/[id]                 0 B                0 B
 ├ ƒ /api/executions/[id]/cancel          0 B                0 B
 ├ ƒ /api/executions/[id]/retry           0 B                0 B
+├ ƒ /api/health                          0 B                0 B
 ├ ƒ /api/integrations                    0 B                0 B
 ├ ƒ /api/schedules                       0 B                0 B
 ├ ƒ /api/security/test-ssrf              0 B                0 B
@@ -418,125 +456,117 @@ Route (app)                              Size     First Load JS
 ├ ƒ /api/workflows/[id]                  0 B                0 B
 ├ ƒ /api/workflows/[id]/run              0 B                0 B
 ├ ƒ /api/workflows/[id]/toggle           0 B                0 B
-├ ○ /app                                 7.43 kB         109 kB
+├ ○ /app                                 7.41 kB         109 kB
 ├ ○ /app/analytics                       100 kB          195 kB
-├ ○ /app/executions                      3.71 kB         105 kB
-├ ƒ /app/executions/[id]                 6.2 kB          108 kB
-├ ○ /app/integrations                    6.01 kB         108 kB
-├ ○ /app/schedules                       5.19 kB         107 kB
-├ ○ /app/settings                        4.02 kB         106 kB
-├ ○ /app/settings/security               4.14 kB         106 kB
-├ ○ /app/templates                       5.76 kB         100 kB
-├ ○ /app/workflows                       4.02 kB         106 kB
+├ ○ /app/executions                      3.81 kB         106 kB
+├ ƒ /app/executions/[id]                 6.21 kB         108 kB
+├ ○ /app/integrations                    6.05 kB         108 kB
+├ ○ /app/schedules                       5.17 kB         107 kB
+├ ○ /app/settings                        4.05 kB         106 kB
+├ ○ /app/settings/security               4.13 kB         106 kB
+├ ○ /app/templates                       5.74 kB         100 kB
+├ ○ /app/workflows                       4.05 kB         106 kB
 ├ ƒ /app/workflows/[id]                  696 B           177 kB
 ├ ○ /app/workflows/new                   642 B           177 kB
-├ ○ /docs                                6.98 kB         109 kB
-├ ○ /features                            6.2 kB          108 kB
-├ ○ /integrations                        5.88 kB         108 kB
-├ ○ /login                               3.56 kB         105 kB
-├ ○ /pricing                             4.53 kB         106 kB
-└ ○ /signup                              3.6 kB          105 kB
+├ ○ /docs                                6.96 kB         109 kB
+├ ○ /features                            6.16 kB         108 kB
+├ ○ /integrations                        5.85 kB         108 kB
+├ ○ /login                               4.02 kB         106 kB
+├ ○ /pricing                             4.47 kB         106 kB
+└ ○ /signup                              4.19 kB         105 kB
 ```
 
 ---
 
-## 10. Viva Voce & Technical Interview Guide (21 In-Depth Q&As)
+## 10. Viva Voce & Technical Interview Guide (22 In-Depth Q&As)
 
-These questions cover everything external examiners, technical interviewers, and faculty evaluators frequently ask:
-
-### Q1: What is AetherFlow in one simple paragraph?
-**Answer:** AetherFlow is a modern, AI-powered workflow automation platform built in Pure JavaScript. It allows non-technical users to describe workflows in plain English, converts those prompts into visual Directed Acyclic Graphs (DAGs), validates that the workflow has no infinite loops using Kahn’s Algorithm, and executes the actions sequentially across real cloud APIs (YouTube, GitHub, Telegram, Resend) with real-time cancellation controls and enterprise security.
+### Q1: What is AetherFlow in one concise paragraph?
+**Answer:** AetherFlow is a Pure JavaScript AI workflow automation platform powered by Next.js, Prisma, PostgreSQL, and `@xyflow/react`. Operators describe automations in plain English, edit the compiled Directed Acyclic Graph (DAG) inside a full-bleed canvas IDE, validate acyclicity via Kahn's Algorithm ($\mathcal{O}(V+E)$), and run workflows across verified integrations (YouTube, Gemini AI, Telegram, GitHub, Resend/SMTP, Discord, Slack) with real-time cancellation controls, AES-256-GCM encrypted credentials, and SSRF protection.
 
 ### Q2: Why did you choose Kahn’s Algorithm over Depth-First Search (DFS) for topological sorting?
-**Answer:** Both Kahn's Algorithm and DFS run in $\mathcal{O}(V + E)$ time. However, Kahn’s algorithm uses an iterative in-degree BFS approach rather than recursion. In Node.js, deep recursive DFS calls on large graphs risk exceeding the call stack limit (`RangeError: Maximum call stack size exceeded`). Furthermore, Kahn's algorithm identifies cycles naturally: if the number of visited nodes is less than $|V|$, a cycle exists. This makes Kahn's algorithm safer, easier to debug, and ideal for workflow scheduling.
+**Answer:** Both run in $\mathcal{O}(V + E)$ time, but Kahn's algorithm uses an iterative in-degree BFS loop rather than recursion, avoiding call-stack overflow on deep workflows in Node.js while detecting cycles automatically whenever `visitedCount < nodes.length`.
 
 ### Q3: How do you detect and handle cyclical dependencies (loops)?
-**Answer:** A workflow must be acyclic. In `src/lib/workflow/validator.js`, Kahn's algorithm initializes a queue of nodes that have zero incoming dependencies (in-degree = 0). When a node is processed, the in-degree of its dependent neighbors is decremented. If a directed loop exists (e.g., $A \to B \to C \to A$), none of those nodes will ever reach an in-degree of zero, leaving them unprocessed. If the processed count is less than the total node count, AetherFlow aborts and reports an explicit error before any step executes.
+**Answer:** `validateWorkflow()` in `src/lib/workflow/validator.js` calculates each node's in-degree from directed edges and peels zero-in-degree vertices iteratively. Any cycle ($A \to B \to C \to A$) keeps non-zero in-degrees, causing `visitedCount < nodes.length` and immediately aborting with an explicit cycle error before execution.
 
 ### Q4: What is Server-Side Request Forgery (SSRF) and how does AetherFlow prevent it?
-**Answer:** SSRF occurs when an attacker tricks a backend server into making HTTP requests to internal, private network addresses that are not accessible from the public internet (such as `127.0.0.1` or AWS cloud metadata at `169.254.169.254`). In `src/lib/handlers/http.js`, AetherFlow inspects every target URL before dispatch, resolves its hostname, and denies requests targeting loopback addresses, private RFC 1918 subnets (`10.x`, `172.16.x`, `192.168.x`), and link-local cloud metadata endpoints.
+**Answer:** SSRF exploits server-side HTTP calls to reach internal loopback or cloud metadata services. `src/lib/handlers/http.js` parses and validates destination URLs before egress, blocking loopback addresses (`localhost`, `127.0.0.1`, `::1`), RFC 1918 private networks, and cloud metadata IPs (`169.254.169.254`). Evaluators can test this live on `/app/settings/security`.
 
-### Q5: How are third-party credentials protected in your database?
-**Answer:** We never store API keys or bot tokens in plain text. In `src/lib/crypto.js`, we use **AES-256-GCM** (Galois/Counter Mode). For each encrypted secret, a unique 12-byte cryptographically secure random Initialization Vector (IV) is generated. The cipher produces both ciphertext and a 16-byte authentication tag. The authentication tag ensures integrity: if an attacker modifies even a single bit in the database, decryption fails and raises an alarm.
+### Q5: How are third-party credentials protected in PostgreSQL?
+**Answer:** Credentials are encrypted in `src/lib/crypto.js` using authenticated **AES-256-GCM** with a unique 12-byte cryptographic random IV and a 16-byte integrity auth tag (`ivHex:authTagHex:cipherHex`). Secrets are also trimmed and verified live against external APIs before persistence so broken keys fail fast with clear error messages.
 
-### Q6: How does variable passing work between nodes (e.g., `{{node-2.output.videoTitle}}`)?
-**Answer:** In `src/lib/workflow/executor.js`, we maintain an in-memory dictionary `stepOutputs` during the execution run. When node $k$ executes, the `interpolateConfig` function scans its configuration fields using regular expressions for `{{nodeId.output.property}}` patterns. It resolves the path by traversing the output object of the referenced upstream node, replacing the mustache token with the actual string or JSON object before passing it to the action handler.
+### Q6: How does variable passing between nodes work — and how do you handle mismatched upstream node IDs or casing?
+**Answer:** `src/lib/workflow/executor.js` maintains a `stepOutputs` dictionary indexed by node ID. `interpolateVariables()` first checks direct paths (`{{node-2.output.latestVideoTitle}}`). If a token targets an intermediate node (such as an AI summary node sitting between YouTube and Telegram) or uses mismatched casing, case-insensitive fallbacks scan upstream `stepOutputs` for `latestVideoTitle`, `videoTitle`, `title`, `items[0].title`, `latestVideoUrl`, `url`, `items[0].url`, and synthesized `text`. Additionally, `src/lib/workflow/ai-generator.js` explicitly binds YouTube metadata references to the YouTube producer node ID.
 
 ### Q7: What is the difference between "Test Run" and "Run Workflow"?
-**Answer:**
-- **Test Run (Simulation Mode):** Used to test DAG flow, variable interpolation, and logic without needing external credentials or spending API quotas. Realistic fixtures flow through the nodes, and the run is tagged with an amber `TEST RUN` badge.
-- **Run Workflow (Live Mode):** Executes live third-party network APIs using credentials stored in the database. If credentials are missing, it fails honestly with clear error diagnostics rather than pretending to succeed.
+**Answer:** **Test Run** executes the DAG in simulation mode (`isSimulation: true`), passing realistic structured payloads between nodes to verify graph ordering and variable interpolation without spending external API quotas or dispatching real messages. **Run Workflow** executes live external HTTP/API handlers using encrypted user vault credentials and fails honestly if credentials are missing or invalid.
 
 ### Q8: How does in-flight execution cancellation work?
-**Answer:** When an execution starts, a native Node.js `AbortController` is created and stored in an active map (`activeExecutionSignals.set(executionId, controller)`). If the operator clicks **"Stop Run"** (`POST /api/executions/[id]/cancel`), `controller.abort()` is invoked. Any in-flight `fetch` call that received the abort signal cancels immediately with an `AbortError`. Before each DAG step, the loop checks `signal.aborted`. If true, the loop terminates immediately, and the execution transitions to `CANCELLED` status.
+**Answer:** Each live run registers an `AbortController` inside `activeExecutionSignals`. Clicking **"Stop Run"** calls `POST /api/executions/[id]/cancel` -> `cancelExecution()`, firing `controller.abort()`. Active HTTP dispatches abort immediately, the topological loop stops before launching subsequent steps, and PostgreSQL persists the `CANCELLED` state.
 
 ### Q9: Why did you build this in Pure JavaScript rather than TypeScript?
-**Answer:** For an academic capstone and placement project, Pure Modern JavaScript (ES6+ with React JSX) ensures that evaluators can clone, inspect, and run the project immediately without TypeScript compiler overhead (`tsc`), transpile caching artifacts, or type definition version mismatches. It demonstrates mastery of core JavaScript fundamentals, asynchronous event loops, and standard DOM/Node.js APIs.
+**Answer:** Pure Modern JavaScript (ES6+ with React JSX + Zod runtime schemas) lets examiners inspect source modules directly, avoids type-transpile overhead during deployment builds, and keeps local/CI execution deterministic.
 
-### Q10: Why did you use SQLite and can this platform scale to PostgreSQL?
-**Answer:** SQLite is embedded, serverless, and stores data in a single local file (`dev.db`). This allows evaluators to run the platform immediately with **zero database configuration**. Because we use Prisma ORM, switching to enterprise PostgreSQL requires changing only one line in `prisma/schema.prisma` (`provider = "postgresql"`).
+### Q10: How does AetherFlow handle database persistence across local development and cloud production?
+**Answer:** `prisma/schema.prisma` targets **PostgreSQL** (`provider = "postgresql"`). Locally, `docker-compose.yml` launches `postgres:16-alpine` on port 5432; in production on Render, `render.yaml` provisions managed `aetherflow-db` and injects `DATABASE_URL` automatically while running `prisma db push` and idempotent seeding on startup.
 
-### Q11: How does Natural Language workflow synthesis work? What if Gemini API is offline?
-**Answer:** In `src/lib/workflow/ai-generator.js`, the user prompt is sent to Google Gemini 2.5 Flash with a system prompt detailing the strict JSON DAG schema. If the Gemini API key is missing or the service is rate-limited, an automatic **Local Semantic Synthesizer** parses the text using keyword and intent extraction algorithms, generating a valid DAG deterministically without network calls.
+### Q11: How does Natural Language workflow synthesis work when Gemini API is offline or unconfigured?
+**Answer:** `src/lib/workflow/ai-generator.js` queries Google Gemini 2.5 Flash using strict JSON DAG instructions when a Gemini key (env or saved Integration Vault key) is available. If unconfigured or rate-limited, an automatic **Local Semantic Synthesizer** compiles prompts deterministically using intent extraction and explicit producer-node wiring.
 
-### Q12: How do you prevent accidental duplicate execution if a user double-clicks "Run"?
-**Answer:** In `src/app/api/workflows/[id]/run/route.js`, an idempotency check queries SQLite for any execution belonging to the same workflow that is currently in `RUNNING` status and was created within the last 2 seconds. If detected, the route rejects the request with HTTP `409 Conflict`, preventing duplicate external side effects.
+### Q12: How do you prevent duplicate executions from double-clicks?
+**Answer:** `src/app/api/workflows/[id]/run/route.js` checks PostgreSQL for any active `RUNNING` execution created within the last 2 seconds for the same `workflowId` and returns `409 Conflict` if detected.
 
-### Q13: How does the Cron Scheduler ensure explicit user consent?
-**Answer:** By design, new recurring schedules are created with `isActive: false`. A schedule will never fire automatically until the operator explicitly clicks **"Resume"**. Furthermore, schedules store `lastRunAt` and calculate `nextRunAt` to ensure idempotency even across machine restarts.
+### Q13: How does the Cron Scheduler enforce explicit user consent?
+**Answer:** Newly created schedules default to `isActive: false`. They never fire automatically until an operator explicitly activates them via **Resume** in `/app/schedules`.
 
-### Q14: How does AetherFlow handle third-party API rate limits and transient errors?
-**Answer:** The executor wraps action execution in a retry loop with exponential backoff (max 2 retries, 400ms backoff). For public endpoints like GitHub REST API v3 (subject to a 60 req/hour unauthenticated IP limit), the GitHub handler includes fallback metadata caching so the demo continues smoothly without disruption.
+### Q14: How does AetherFlow handle transient external API failures?
+**Answer:** `executor.js` executes each action inside a bounded retry loop (`maxAttempts = 2`) with exponential delay while aborting immediately if `abortController.signal.aborted` becomes true.
 
-### Q15: How does user authentication work without third-party services like NextAuth?
-**Answer:** We implemented custom JWT authentication in `src/lib/auth.js`. Passwords are salted and hashed using `bcryptjs`. On login, a signed JSON Web Token (JWT) is generated and set as an `httpOnly`, `sameSite: "lax"` cookie. Server route handlers verify the JWT cookie on incoming requests.
+### Q15: How does user authentication work and how is the Control Studio protected?
+**Answer:** `src/lib/auth.js` hashes passwords with `bcryptjs` (10 rounds) and issues signed JWTs inside `httpOnly`, `sameSite: "lax"` cookies (`aetherflow_session`). Both `/login` and `/signup` have no prefilled passwords or auto-login shortcuts, and `src/app/app/layout.jsx` verifies `/api/auth/me` before rendering any `/app/*` workspace route.
 
 ### Q16: What is the time and space complexity of Kahn's Algorithm?
-**Answer:** Time complexity is $\mathcal{O}(|V| + |E|)$ where $|V|$ is the number of workflow nodes and $|E|$ is the number of edges. Space complexity is $\mathcal{O}(|V| + |E|)$ to store the in-degree array and adjacency lists. This is optimal for graph topological sorting.
+**Answer:** Both time and space complexity are $\mathcal{O}(|V| + |E|)$, where $|V|$ is vertex count and $|E|$ is directed edge count.
 
 ### Q17: How does the filesystem sandbox prevent path traversal attacks?
-**Answer:** In `src/lib/handlers/file.js`, user-specified file paths are resolved using `path.resolve(SANDBOX_DIR, userPath)`. The code verifies that the resolved target path starts with the absolute path of `storage/sandbox/`. Any attempt to climb up directories (such as `../../etc/passwd`) fails the prefix check and throws a `Path traversal blocked` exception.
+**Answer:** `src/lib/handlers/file.js` resolves target paths relative to `storage/sandbox/` via `path.resolve()` and throws a security error if the resolved path leaves the sandbox prefix.
 
-### Q18: What are the main limitations and future improvements for this project?
-**Answer:**
-1. **Worker Queues:** Currently, executions run asynchronously within Next.js route handlers. In enterprise high-throughput setups, this should be offloaded to dedicated Redis BullMQ workers.
-2. **Inbound Webhooks:** Outbound webhooks are fully functional; dynamic inbound webhook listeners with HMAC-SHA256 signature verification are planned for the next release.
-3. **Conditional Branching:** Adding conditional "If/Else" router nodes to prune branches dynamically based on boolean expressions.
+### Q18: How does Integration verification & Ping work?
+**Answer:** In `src/app/api/integrations/route.js`, `POST` trims every credential value and executes `reg.checkStatus()` against the provider API *before* saving to PostgreSQL, preventing broken tokens from showing `CONNECTED`. Clicking **Ping** runs a live health check on demand.
 
-### Q19: How are User Signup and Login validated against invalid or malicious inputs?
-**Answer:** AetherFlow implements a **Dual-Layer Validation Architecture**:
-- **Layer 1 (Client-Side in React):** In `src/app/signup/page.jsx` and `src/app/login/page.jsx`, inputs are sanitized before dispatch. Emails are auto-trimmed, normalized to lowercase, and verified against the standard RFC regex (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`). Passwords must be at least 6 characters and cannot contain any spaces (`/\s/`).
-- **Layer 2 (Server-Side in API Route Handlers):** In `src/app/api/auth/signup/route.js` and `src/app/api/auth/login/route.js`, server endpoints strictly enforce email regex, trim whitespace, and hash passwords using `bcryptjs` with 10 salt rounds. Direct raw POST requests via tools like Postman cannot bypass these checks.
+### Q19: How are Login and Signup inputs validated?
+**Answer:** React client forms sanitize emails (trim + lowercase) and validate email regex and password rules cleanly, while `/api/auth/login` and `/api/auth/signup` enforce server-side validation and `bcryptjs` verification so API callers cannot bypass constraints.
 
-### Q20: How does the YouTube integration avoid Google's recent 401 "API keys not supported on search" restriction?
-**Answer:** Google recently restricted `youtube.v3.V3DataSearchService.List` from accepting standard API keys without full OAuth 2.0 user login. In `src/lib/handlers/youtube.js`, AetherFlow implements a resilient multi-tier resolver: if an API search returns 401 or no key is configured, it automatically queries the channel's official public XML feed (`https://www.youtube.com/feeds/videos.xml?channel_id=...`) and parses entries via regular expressions. This retrieves live, authentic video titles, IDs, and publication timestamps with zero 401 errors, zero quota burnout, and zero OAuth popups.
+### Q20: How does YouTube integration handle Google's 401 search-endpoint API-key restriction?
+**Answer:** In `src/lib/handlers/youtube.js`, if YouTube Data API search returns HTTP 401 ("API keys not supported on search"), the handler falls back to the channel's official public YouTube RSS/Atom XML feed (`https://www.youtube.com/feeds/videos.xml?channel_id=...`), extracting authentic video titles, IDs, and links reliably.
 
-### Q21: If the examiner asks to open a code file and explain it, which file should I open?
-**Answer:** Open **`src/lib/workflow/validator.js`** (exactly 104 lines). It contains a single main function (`validateWorkflow`) that implements **Kahn's Algorithm for Topological Sort & Cycle Detection** ($\mathcal{O}(V + E)$). It demonstrates pure Data Structures & Algorithms (Graph Theory) directly applied to a production full-stack automation engine.
+### Q21: Why do you deploy Frontend on Vercel and Backend on Render instead of keeping everything on one server?
+**Answer:** Vercel serves edge-cached static Next.js frontend assets globally, while Render runs a persistent Node.js server connected to Managed PostgreSQL (`aetherflow-db`) for long-lived DAG runs and database connection stability. Using Next.js `beforeFiles` rewrites in `next.config.mjs` forwards `/api/*` from Vercel to Render seamlessly, preserving same-origin session cookies without CORS headaches.
+
+### Q22: If the examiner asks to open one core algorithmic file and explain it, which file should I open?
+**Answer:** Open **`src/lib/workflow/validator.js`** (104 lines). Its `validateWorkflow()` function cleanly implements **Kahn's Topological Sort & Cycle Detection** ($\mathcal{O}(V + E)$) over real workflow DAG definitions.
 
 ---
 
 ## 11. Limitations & Future Scope
 
-1. **Database Write Concurrency:** SQLite is ideal for demonstration and local workloads (<100 writes/sec). For multi-tenant cloud SaaS with thousands of concurrent executions, migrating to PostgreSQL is recommended.
-2. **OAuth Automated Code Exchange:** Integrations currently authenticate via secure API keys, bot tokens, and webhooks. Automated OAuth2 browser popups for Google accounts require a public domain with HTTPS callback URLs.
-3. **Distributed Worker Decoupling:** Offloading long-running jobs to a separate Node.js cluster using BullMQ and Redis.
+1. **Dedicated Queue Workers (`BullMQ` / Redis):** `docker-compose.yml` already provisions Redis 7 (`redis:7-alpine`), enabling future offloading of high-concurrency background DAG runs from Next.js route handlers to distributed worker processes.
+2. **Full OAuth2 Authorization Code Flow:** Integrations currently authenticate via validated API keys, Bot tokens, App Passwords (SMTP), and Webhooks. Adding browser OAuth2 consent callbacks for Google Workspace / Slack workspaces is planned when a fixed custom domain is attached.
+3. **Conditional Branching Nodes:** Adding `IF / ELSE` expression router nodes to skip or fork execution branches dynamically at runtime.
 
 ---
 
 ## 12. Conclusion & Academic References
 
-AetherFlow bridges the gap between natural human thought and deterministic backend software execution. By replacing tedious manual visual wiring with natural-language graph synthesis, enforcing cycle-free execution via Kahn’s algorithm, and hardening the network perimeter against SSRF and directory traversal attacks, AetherFlow represents a significant leap forward in workflow automation technology.
+AetherFlow connects natural-language intent cleanly to deterministic, observable workflow execution. By combining AI/heuristic DAG synthesis, Kahn's topological validation, case-insensitive runtime variable interpolation, live credential verification, authenticated AES-256-GCM encryption, SSRF egress filtering, and a separated PostgreSQL/Render/Vercel cloud topology, the platform satisfies both university capstone academic rigor and production deployment standards.
 
-The project fulfills all requirements for university computer science engineering capstones: transparent and clean **Pure JavaScript (ES6+)** codebase, zero artificial mocking, 13/13 automated test coverage, and a modern, high-performance user experience.
-
-### Academic References:
+### Academic & Technical References:
 1. **Kahn, A. B. (1962).** *"Topological sorting of large networks."* Communications of the ACM, 5(11), 558–562.
 2. **National Institute of Standards and Technology (NIST).** *Special Publication 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM).*
 3. **OWASP Foundation.** *OWASP Top 10: Server-Side Request Forgery (SSRF).* https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/
-4. **Google DeepMind.** *Gemini 2.5 Flash Model Documentation & API Reference.* https://ai.google.dev/
-5. **Prisma Technologies.** *Prisma ORM Architecture and Query Engine.* https://www.prisma.io/docs
-6. **React Flow / xyflow.** *Custom Node Graphs and State Synchronization in React 18.* https://reactflow.dev/
+4. **Google DeepMind / AI Studio.** *Gemini 2.5 Flash Model Documentation & REST API.* https://ai.google.dev/
+5. **Prisma Technologies.** *Prisma ORM Architecture & PostgreSQL Connector.* https://www.prisma.io/docs
+6. **xyflow / React Flow.** *Custom Node Graphs & Interactive DAG Canvas Documentation.* https://reactflow.dev/
 
 ---
-*Report compiled for academic submission and technical evaluation. All code, algorithms, and diagrams correspond directly to the active AetherFlow repository.*
+*Updated report synchronized with commit history through `35b1608` (PostgreSQL + Render/Vercel cloud topology, Neutral Dark Engineering UI redesign, Auth Guard, Integration Vault Ping & live verification, and YouTube/Telegram interpolation fixes).*
