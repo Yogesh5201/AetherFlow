@@ -89,39 +89,72 @@ export async function handleYouTubeAction(config, context) {
       }
 
       let items = [];
+      const signalOpt = context?.signal ? { signal: context.signal } : {};
 
-      // 1. Try official YouTube REST API search if key/token provided
+      // 1. Try official YouTube REST API (playlistItems via uploads playlist uses 1 quota unit and works with API keys; fallback search)
       if (accessToken || (apiKey && apiKey.length > 5)) {
         try {
-          const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${cleanChannelId}&order=date&type=video&maxResults=${maxResults}${keyParam}`;
-          const res = await fetch(url, { headers: { ...authHeader, Accept: "application/json" } });
-
-          if (res.ok) {
-            const data = await res.json();
-            items = (data.items || []).map((item) => {
-              const vId = item.id?.videoId;
-              return {
-                id: vId,
-                url: `https://www.youtube.com/watch?v=${vId}`,
-                title: item.snippet?.title,
-                description: item.snippet?.description,
-                publishedAt: item.snippet?.publishedAt,
-                thumbnail: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.default?.url,
-              };
-            });
+          if (cleanChannelId.startsWith("UC") && cleanChannelId.length === 24) {
+            const uploadsPlaylistId = `UU${cleanChannelId.slice(2)}`;
+            const plUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploadsPlaylistId}&maxResults=${maxResults}${keyParam}`;
+            const plRes = await fetch(plUrl, { ...signalOpt, headers: { ...authHeader, Accept: "application/json" } });
+            if (plRes.ok) {
+              const plData = await plRes.json();
+              items = (plData.items || [])
+                .map((item) => {
+                  const vId = item.snippet?.resourceId?.videoId;
+                  if (!vId) return null;
+                  return {
+                    id: vId,
+                    url: `https://www.youtube.com/watch?v=${vId}`,
+                    title: item.snippet?.title,
+                    description: item.snippet?.description || "",
+                    publishedAt: item.snippet?.publishedAt,
+                    thumbnail: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.default?.url,
+                  };
+                })
+                .filter(Boolean);
+            }
           }
-        } catch (_) {
+
+          if (items.length === 0) {
+            const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${cleanChannelId}&order=date&type=video&maxResults=${maxResults}${keyParam}`;
+            const res = await fetch(url, { ...signalOpt, headers: { ...authHeader, Accept: "application/json" } });
+
+            if (res.ok) {
+              const data = await res.json();
+              items = (data.items || []).map((item) => {
+                const vId = item.id?.videoId;
+                return {
+                  id: vId,
+                  url: `https://www.youtube.com/watch?v=${vId}`,
+                  title: item.snippet?.title,
+                  description: item.snippet?.description || "",
+                  publishedAt: item.snippet?.publishedAt,
+                  thumbnail: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.default?.url,
+                };
+              });
+            }
+          }
+        } catch (err) {
+          if (err?.name === "AbortError") throw err;
           // Fall through to official YouTube RSS feed below
         }
       }
 
-      // 2. If search failed (e.g. Google 401: API keys not supported on search without OAuth) or no items yet:
+      const browserHeaders = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        Accept: "application/atom+xml,application/xml,text/xml,text/html;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+      };
+
+      // 2. If API search/playlist failed (e.g. Google 401 without OAuth) or returned 0 items, fetch official YouTube RSS XML feed
       if (items.length === 0) {
         try {
           const feedUrl = cleanChannelId.startsWith("UC") || cleanChannelId.length >= 20
             ? `https://www.youtube.com/feeds/videos.xml?channel_id=${cleanChannelId}`
             : `https://www.youtube.com/feeds/videos.xml?user=${cleanChannelId}`;
-          const feedRes = await fetch(feedUrl);
+          const feedRes = await fetch(feedUrl, { ...signalOpt, headers: browserHeaders });
           if (feedRes.ok) {
             const xml = await feedRes.text();
             for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
@@ -145,8 +178,76 @@ export async function handleYouTubeAction(config, context) {
               }
             }
           }
-        } catch (_) {
-          // Handled below
+        } catch (err) {
+          if (err?.name === "AbortError") throw err;
+          // Fall through to public channel page parser
+        }
+      }
+
+      // 3. Final resilient fallback: extract latest videos from YouTube channel /videos ytInitialData JSON
+      if (items.length === 0) {
+        try {
+          const videosPageUrl = cleanChannelId.startsWith("@")
+            ? `https://www.youtube.com/${cleanChannelId}/videos`
+            : cleanChannelId.startsWith("UC")
+              ? `https://www.youtube.com/channel/${cleanChannelId}/videos`
+              : `https://www.youtube.com/@${cleanChannelId}/videos`;
+          const pageRes = await fetch(videosPageUrl, {
+            ...signalOpt,
+            headers: browserHeaders,
+          });
+          if (pageRes.ok) {
+            const html = await pageRes.text();
+            const dataMatch = html.match(/var ytInitialData = (\{.*?\});<\/script>/);
+            if (dataMatch) {
+              const initialData = JSON.parse(dataMatch[1]);
+              const tabs = initialData?.contents?.twoColumnBrowseResultsRenderer?.tabs || [];
+              const videosTab = tabs.find((t) => t.tabRenderer?.content?.richGridRenderer);
+              const gridItems = videosTab?.tabRenderer?.content?.richGridRenderer?.contents || [];
+              for (const entry of gridItems) {
+                const content = entry?.richItemRenderer?.content;
+                if (!content) continue;
+
+                // Support both legacy videoRenderer and newer lockupViewModel
+                const vr = content.videoRenderer;
+                const lv = content.lockupViewModel;
+
+                let vId = vr?.videoId || lv?.contentId;
+                if (!vId) continue;
+
+                let title = "";
+                let desc = "";
+                let publishedAt = "";
+                let thumbnail = `https://i.ytimg.com/vi/${vId}/hqdefault.jpg`;
+
+                if (vr) {
+                  title = vr.title?.runs?.map((r) => r.text).join("") || vr.title?.simpleText || `YouTube Video (${vId})`;
+                  desc = vr.descriptionSnippet?.runs?.map((r) => r.text).join("") || "";
+                  publishedAt = vr.publishedTimeText?.simpleText || new Date().toISOString();
+                } else if (lv) {
+                  const metaVm = lv.metadata?.lockupMetadataViewModel;
+                  title = metaVm?.title?.content || `YouTube Video (${vId})`;
+                  const metaParts = metaVm?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts || [];
+                  const metaText = metaParts.map((p) => p.text?.content).filter(Boolean).join(" • ");
+                  publishedAt = metaParts[1]?.text?.content || metaText || new Date().toISOString();
+                  desc = metaText ? `Channel activity: ${metaText}` : "";
+                  thumbnail = lv.contentImage?.thumbnailViewModel?.image?.sources?.slice(-1)?.[0]?.url || thumbnail;
+                }
+
+                items.push({
+                  id: vId,
+                  url: `https://www.youtube.com/watch?v=${vId}`,
+                  title,
+                  description: desc,
+                  publishedAt,
+                  thumbnail,
+                });
+                if (items.length >= maxResults) break;
+              }
+            }
+          }
+        } catch (err) {
+          if (err?.name === "AbortError") throw err;
         }
       }
 
