@@ -36,7 +36,9 @@ export function WorkflowEditor({ initialWorkflow, onSave }) {
   const router = useRouter();
   const [title, setTitle] = useState(initialWorkflow?.title || "Untitled Automation");
   const [description, setDescription] = useState(initialWorkflow?.description || "");
-  const [promptOpen, setPromptOpen] = useState(false);
+  const [promptOpen, setPromptOpen] = useState(
+    Boolean(initialWorkflow?.description && initialWorkflow?.title?.endsWith("..."))
+  );
   const [isPublished, setIsPublished] = useState(initialWorkflow?.isPublished || false);
 
   const initialNodes = useMemo(() => {
